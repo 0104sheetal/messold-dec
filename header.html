@@ -1,0 +1,105 @@
+<!--
+  MESSOLD GLOBAL HEADER (the only copy of the header markup)
+  Loaded into <div data-ms-header> by header.js on every page, or pasted inside that div by a server-side include.
+  Edit links here once; every page picks the change up.
+  Each nav link carries data-ms-key: a page marks itself active with <div data-ms-header data-ms-page="KEY">.
+-->
+<header class="ms-header" style="background: #000;" data-ms-header-root>
+  <svg class="ms-header__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <!-- the logo file is white on a black square; this turns its black into transparency so it sits cleanly on any dark surface -->
+    <filter id="ms-header-logo-alpha" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.2126 0.7152 0.0722 0 0"/>
+    </filter>
+  </svg>
+
+  <div class="ms-header__bar">
+    <a class="ms-header__logo" href="/" data-ms-key="home" aria-label="Messold Technologies, home">
+      <span class="ms-header__logo-crop">
+        <img src="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/messold-logo-black.png" alt="Messold Technologies" width="4500" height="1445" decoding="async">
+      </span>
+    </a>
+
+    <button class="ms-header__trigger" type="button" aria-expanded="false" aria-controls="ms-menu" aria-label="Open menu" data-ms-trigger>
+      <span class="ms-header__word" aria-hidden="true">
+        <span class="ms-header__word-in"><span>Menu</span><span>Close</span></span>
+      </span>
+      <span class="ms-header__lines" aria-hidden="true"><span class="ms-header__line ms-header__line--a"></span><span class="ms-header__line ms-header__line--b"></span></span>
+    </button>
+  </div>
+
+  <div class="ms-menu" id="ms-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-ms-menu>
+    <div class="ms-menu__curtain ms-menu__curtain--a" aria-hidden="true"></div>
+    <div class="ms-menu__curtain ms-menu__curtain--b" aria-hidden="true"></div>
+    <div class="ms-menu__atmos" aria-hidden="true"></div>
+
+    <div class="ms-menu__layout">
+      <nav class="ms-nav" aria-label="Main">
+        <ol class="ms-nav__list">
+          <li class="ms-nav__item" style="--ms-i:0">
+            <span class="ms-nav__num" aria-hidden="true">01</span>
+            <a class="ms-nav__link" href="/" data-ms-key="home"><span class="ms-nav__mask"><span class="ms-nav__text">Home</span></span></a>
+          </li>
+          <li class="ms-nav__item" style="--ms-i:1">
+            <span class="ms-nav__num" aria-hidden="true">02</span>
+            <a class="ms-nav__link" href="/work.html" data-ms-key="work"><span class="ms-nav__mask"><span class="ms-nav__text">Our Work</span></span></a>
+          </li>
+          <li class="ms-nav__item ms-nav__item--group" style="--ms-i:2">
+            <span class="ms-nav__num" aria-hidden="true">03</span>
+            <button class="ms-nav__link ms-nav__toggle" type="button" aria-expanded="false" aria-controls="ms-nav-services" data-ms-group>
+              <span class="ms-nav__mask"><span class="ms-nav__text">Services</span></span>
+              <span class="ms-nav__sign" aria-hidden="true"></span>
+            </button>
+            <div class="ms-nav__sub" id="ms-nav-services" data-ms-sub>
+              <ul class="ms-nav__sub-list">
+                <li class="ms-nav__sub-item" style="--ms-j:0"><a class="ms-nav__sub-link" href="/website-service.html" data-ms-key="website-development">Website Development</a></li>
+                <li class="ms-nav__sub-item" style="--ms-j:1"><a class="ms-nav__sub-link" href="/performance-marketing.html" data-ms-key="performance-marketing">Performance Marketing</a></li>
+                <li class="ms-nav__sub-item" style="--ms-j:2"><a class="ms-nav__sub-link" href="/ugc-management.html" data-ms-key="ugc-management">UGC Management</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="ms-nav__item ms-nav__item--group" style="--ms-i:3">
+            <span class="ms-nav__num" aria-hidden="true">04</span>
+            <button class="ms-nav__link ms-nav__toggle" type="button" aria-expanded="false" aria-controls="ms-nav-products" data-ms-group>
+              <span class="ms-nav__mask"><span class="ms-nav__text">Products</span></span>
+              <span class="ms-nav__sign" aria-hidden="true"></span>
+            </button>
+            <div class="ms-nav__sub" id="ms-nav-products" data-ms-sub>
+              <ul class="ms-nav__sub-list">
+                <li class="ms-nav__sub-item" style="--ms-j:0"><a class="ms-nav__sub-link" href="https://parallels.messold.com" data-ms-key="parallels">Parallels</a></li>
+                <li class="ms-nav__sub-item" style="--ms-j:1"><a class="ms-nav__sub-link" href="https://www.gocollab.io" data-ms-key="gocollab">GoCollab</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="ms-nav__item" style="--ms-i:4">
+            <span class="ms-nav__num" aria-hidden="true">05</span>
+            <a class="ms-nav__link" href="/about.html" data-ms-key="about"><span class="ms-nav__mask"><span class="ms-nav__text">About Us</span></span></a>
+          </li>
+          <li class="ms-nav__item" style="--ms-i:5">
+            <span class="ms-nav__num" aria-hidden="true">06</span>
+            <a class="ms-nav__link" href="/careers.html" data-ms-key="careers"><span class="ms-nav__mask"><span class="ms-nav__text">Careers</span></span></a>
+          </li>
+          <li class="ms-nav__item" style="--ms-i:6">
+            <span class="ms-nav__num" aria-hidden="true">07</span>
+            <a class="ms-nav__link" href="/contact.html" data-ms-key="contact"><span class="ms-nav__mask"><span class="ms-nav__text">Contact Us</span></span></a>
+          </li>
+        </ol>
+      </nav>
+
+      <aside class="ms-menu__side" aria-label="About Messold">
+        <p class="ms-menu__id"><span class="ms-menu__dot" aria-hidden="true"></span>Messold Technologies — New Delhi</p>
+        <p class="ms-menu__statement"><span>Digital experiences.</span> <span>Built to move brands.</span></p>
+        <a class="ms-menu__contact" href="mailto:hello@messold.com">
+          <span class="ms-menu__contact-label">Start a project</span>
+          <span class="ms-menu__contact-value">hello@messold.com</span>
+        </a>
+      </aside>
+
+      <div class="ms-menu__foot">
+        <a class="ms-menu__foot-link" href="mailto:hello@messold.com">hello@messold.com</a>
+        <a class="ms-menu__foot-link" href="https://in.linkedin.com/company/messold" rel="noopener" target="_blank">LinkedIn<span class="ms-menu__sr"> (opens in a new tab)</span></a>
+        <a class="ms-menu__foot-link" href="https://www.instagram.com/messold_official/" rel="noopener" target="_blank">Instagram<span class="ms-menu__sr"> (opens in a new tab)</span></a>
+        <p class="ms-menu__copy">© <span data-ms-year>2026</span> Messold Technologies</p>
+      </div>
+    </div>
+  </div>
+</header>

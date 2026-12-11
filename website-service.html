@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Website Development</title>
+<meta name="claude:search" content="Black-and-white, scroll-driven service page for a Shopify development studio: immersive storefront hero, oversized typographic statement, horizontal project gallery, Shopify expertise studio with an eight-part expertise strip, four build principles on one product page, one storefront across laptop, tablet and phone, project-journey progress track, full-bleed principles visual, structured commerce-system diagram, layered technology composition, editorial statistics, FAQ and a closing statement in an outlined storefront window.">
+<!-- PREVIEW WRAPPER ONLY — on your site, load the CSS/JS and paste the <main class="swd-page"> block. -->
+<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="website-service.css">
+</head>
+<body style="margin:0">
+
+<!-- =====================================================================
+     SWD · Shopify Website Development — service page (v7)
+     Everything lives inside .swd-page; every class and id uses swd-.
+     Compositions, in order: immersive hero · typographic manifesto ·
+     horizontal gallery · pinned expertise scene · oversized index ·
+     device showcase · vertical timeline · full-bleed visual · network ·
+     layered interface · number composition · accordion · closing statement.
+     ===================================================================== -->
+<main class="swd-page" id="swd-page">
+  <script src="header.js" data-page="home" defer></script>
+
+  <!-- 01 · HERO ======================================================== -->
+  <!-- Hero video: a scroll-through of kraftsmiths.com, a Messold Shopify build (captured from the live store). -->
+  <section class="swd-section swd-hero" id="swd-hero" aria-labelledby="swd-hero-title">
+    <div class="swd-container">
+      <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">01</span><span class="swd-chapter__label">Shopify Website Development</span></p>
+      <h1 class="swd-hero__title" id="swd-hero-title" data-swd-split>
+        <span class="swd-hero__line" data-swd-drift="-0.015">Commerce experiences,</span>
+        <span class="swd-hero__line swd-hero__line--indent" data-swd-drift="0.02">built to move</span>
+        <span class="swd-hero__line" data-swd-drift="-0.0075">brands forward.</span>
+      </h1>
+      <div class="swd-hero__sub">
+        <p class="swd-lead swd-reveal" style="--swd-d:.45s">We create thoughtful Shopify storefronts that combine distinctive design, intelligent development and seamless shopping experiences.</p>
+        <div class="swd-cta-row swd-reveal" style="--swd-d:.55s">
+          <a class="swd-button" id="swd-hero-cta-work" href="#swd-projects"><span>Explore Our Work</span><span class="swd-button__arrow" aria-hidden="true">→</span></a>
+          <a class="swd-text-link" id="swd-hero-cta-start" href="#swd-final-cta">Start a Project</a>
+        </div>
+      </div>
+    </div>
+    <div class="swd-hero__stage" data-swd-hero-stage>
+      <div class="swd-browser swd-hero__browser">
+        <div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">kraftsmiths.com</span></div>
+        <div class="swd-browser__screen">
+          <video class="swd-video swd-hero__video" id="swd-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kraftsmiths-poster.webp" aria-label="Scrolling through the Kraftsmiths jewellery storefront: hero banner, product categories and customer reviews" data-swd-video>
+            <source src="assets/video/kraftsmiths.mp4" type="video/mp4">
+          </video>
+        </div>
+        <button class="swd-motion-toggle" id="swd-hero-video-toggle" type="button" aria-pressed="false" aria-controls="swd-hero-video" data-swd-video-toggle>Pause video</button>
+      </div>
+      <p class="swd-hero__caption"><span>Kraftsmiths</span><span>Jewellery · Shopify development</span></p>
+    </div>
+  </section>
+
+  <!-- 02 · THE COMMERCE STATEMENT — oversized typography ================ -->
+  <section class="swd-section swd-section--grey swd-manifesto" id="swd-introduction" aria-labelledby="swd-manifesto-title">
+    <div class="swd-container">
+      <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">02</span><span class="swd-chapter__label">Point of view</span></p>
+      <h2 class="swd-manifesto__title" id="swd-manifesto-title" data-swd-fill>A storefront is more than a place to sell.</h2>
+      <p class="swd-manifesto__intro swd-reveal">It is four things at once — and customers judge all of them in the same visit.</p>
+      <ol class="swd-manifesto__lines">
+        <li class="swd-manifesto__line" data-swd-lit><span class="swd-manifesto__word" data-swd-drift="0.0125">Brand identity</span><span class="swd-manifesto__note">The first impression, kept consistent on every page.</span></li>
+        <li class="swd-manifesto__line swd-manifesto__line--r" data-swd-lit><span class="swd-manifesto__word" data-swd-drift="-0.015">Customer experience</span><span class="swd-manifesto__note">Every step from landing to delivery.</span></li>
+        <li class="swd-manifesto__line swd-manifesto__line--c" data-swd-lit><span class="swd-manifesto__word" data-swd-drift="0.0175">Technology</span><span class="swd-manifesto__note">Speed and stability nobody notices — until they fail.</span></li>
+        <li class="swd-manifesto__line swd-manifesto__line--r swd-manifesto__line--end" data-swd-lit><span class="swd-manifesto__word" data-swd-drift="-0.01">Conversion.</span><span class="swd-manifesto__note">Where all of it shows up as revenue.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 · SELECTED WORK — horizontal gallery ============================ -->
+  <!-- Real projects from the Messold portfolio. Visuals are captures of the live stores. -->
+  <section class="swd-section swd-gallery" id="swd-projects" aria-labelledby="swd-gallery-title" data-swd-gallery>
+    <div class="swd-gallery__pin">
+      <div class="swd-gallery__rail">
+        <header class="swd-gallery__head">
+          <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">03</span><span class="swd-chapter__label">Selected work</span></p>
+          <h2 class="swd-gallery__title" id="swd-gallery-title" data-swd-split><span class="swd-block">Different brands.</span> <span class="swd-block swd-muted-text">Distinctive digital experiences.</span></h2>
+          <p class="swd-gallery__hint swd-reveal"><span class="swd-gallery__hint-desk">Keep scrolling</span><span class="swd-gallery__hint-touch">Swipe</span> to move through three projects <span aria-hidden="true">→</span></p>
+        </header>
+        <div class="swd-gallery__track" tabindex="0" role="region" aria-label="Selected projects">
+          <article class="swd-proj swd-proj--lune" id="swd-project-lune" aria-labelledby="swd-project-lune-name" data-index="0">
+            <div class="swd-proj__media"><div class="swd-browser swd-proj__frame"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com</span></div><div class="swd-browser__screen"><video class="swd-video" id="swd-lune-video" muted loop playsinline preload="none" poster="assets/video/udd-poster.webp" aria-label="Scrolling through the Udd Studio storefront: seasonal banners, shop by category and the stylist's pick" data-swd-video data-src="assets/video/udd.mp4"></video></div></div></div>
+            <div class="swd-proj__meta">
+              <span class="swd-proj__index">01</span>
+              <h3 class="swd-proj__name" id="swd-project-lune-name">Udd Studio</h3>
+              <dl class="swd-proj__facts"><div><dt>Industry</dt><dd>Fashion &amp; Apparel</dd></div><div><dt>Scope</dt><dd>Shopify development · Performance marketing</dd></div></dl>
+              <a class="swd-arrow-link swd-proj__link" id="swd-project-lune-link" href="udd.html" aria-label="Read the case study: Udd Studio"><span>Read case study</span><span class="swd-arrow-link__icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="swd-proj swd-proj--halden" id="swd-project-halden" aria-labelledby="swd-project-halden-name" data-index="1">
+            <div class="swd-proj__media"><div class="swd-browser swd-proj__frame"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">bunastudio.com</span></div><div class="swd-browser__screen" data-swd-gpan><img src="assets/shots/buna-desktop-full-xl.webp" width="1800" height="3136" loading="lazy" decoding="async" alt="Buna Studio storefront: The Sky Within campaign hero, brand story, new arrivals and new collections"></div></div></div>
+            <div class="swd-proj__meta">
+              <span class="swd-proj__index">02</span>
+              <h3 class="swd-proj__name" id="swd-project-halden-name">Buna Studio</h3>
+              <dl class="swd-proj__facts"><div><dt>Industry</dt><dd>Fashion &amp; Apparel</dd></div><div><dt>Scope</dt><dd>Shopify development</dd></div></dl>
+              <a class="swd-arrow-link swd-proj__link" id="swd-project-halden-link" href="https://www.bunastudio.com/" target="_blank" rel="noopener" aria-label="Visit website: Buna Studio (opens in a new tab)"><span>Visit website</span><span class="swd-arrow-link__icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="swd-proj swd-proj--field" id="swd-project-field" aria-labelledby="swd-project-field-name" data-index="2">
+            <div class="swd-proj__media"><div class="swd-proj__stage"><div class="swd-phone"><div class="swd-phone__screen" data-swd-gpan><img src="assets/shots/weavingcult-mobile-full.webp" width="600" height="3560" loading="lazy" decoding="async" alt="Weaving Cult storefront on a phone: campaign hero, new arrivals and shop by collection"></div></div></div></div>
+            <div class="swd-proj__meta">
+              <span class="swd-proj__index">03</span>
+              <h3 class="swd-proj__name" id="swd-project-field-name">Weaving Cult</h3>
+              <dl class="swd-proj__facts"><div><dt>Industry</dt><dd>Fashion &amp; Apparel</dd></div><div><dt>Scope</dt><dd>Shopify development · Performance marketing</dd></div></dl>
+              <a class="swd-arrow-link swd-proj__link" id="swd-project-field-link" href="https://www.weavingcult.com/" target="_blank" rel="noopener" aria-label="Visit website: Weaving Cult (opens in a new tab)"><span>Visit website</span><span class="swd-arrow-link__icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <div class="swd-gallery__end">
+            <p class="swd-gallery__end-text">Every project starts with how the brand needs to feel — and what the store needs to do.</p>
+            <a class="swd-text-link" id="swd-projects-all" href="/our-work">View all projects</a>
+          </div>
+        </div>
+      </div>
+      <div class="swd-gallery__progress" aria-hidden="true"><span class="swd-gallery__count"><span data-swd-gallery-count>01</span> / 03</span><span class="swd-gallery__bar"><i></i></span></div>
+    </div>
+  </section>
+
+  <!-- 04 · SHOPIFY EXPERTISE STUDIO — dark; one storefront as the stable
+       anchor, four annotations, an eight-part expertise strip ============ -->
+  <section class="swd-section swd-section--dark swd-experts" id="swd-expertise" aria-labelledby="swd-experts-title" data-swd-expand>
+    <div class="swd-container swd-experts__intro">
+      <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">04</span><span class="swd-chapter__label">Shopify development expertise</span></p>
+      <h2 class="swd-experts__title" id="swd-experts-title" data-swd-split><span class="swd-block">We're Shopify experts.</span> <span class="swd-block swd-muted-text">Not just website builders.</span></h2>
+      <p class="swd-lead swd-experts__lead swd-reveal">We understand the platform beyond its visual layer. From custom storefront architecture to complex integrations, we build Shopify experiences designed to perform and scale.</p>
+    </div>
+
+    <div class="swd-experts__scene" data-swd-experts>
+      <div class="swd-experts__sticky">
+        <div class="swd-container swd-experts__stage">
+          <div class="swd-studio">
+            <div class="swd-studio__frame" data-swd-reveal>
+              <div class="swd-studio__canvas">
+              <div class="swd-browser swd-studio__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">esmecrystal.com</span></div><div class="swd-browser__screen"><img src="assets/shots/esme-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Esme Crystal storefront homepage: announcement bar, navigation, a bestsellers banner of ear cuffs and The Daily Edit"></div></div>
+              <div class="swd-studio__map" aria-hidden="true">
+                <span class="swd-studio__lead swd-studio__lead--l" style="--swd-y:8.7;--swd-tx:27"><i></i><b>1</b></span>
+                <span class="swd-studio__lead swd-studio__lead--l" style="--swd-y:30;--swd-tx:26.5"><i></i><b>2</b></span>
+                <span class="swd-studio__lead swd-studio__lead--r" style="--swd-y:42.5;--swd-tx:57"><i></i><b>3</b></span>
+                <span class="swd-studio__lead swd-studio__lead--r" style="--swd-y:8.7;--swd-tx:95"><i></i><b>4</b></span>
+              </div>
+              <div class="swd-studio__inset" aria-hidden="true">
+                <div class="swd-browser swd-browser--dark"><div class="swd-browser__bar"><i></i><i></i><i></i><span class="swd-browser__url">admin.shopify.com</span></div>
+                  <div class="swd-browser__screen swd-studio__screens">
+                    <img class="swd-studio__shot is-active" src="assets/ui/editor-kraftsmiths.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="0">
+                    <img class="swd-studio__shot" src="assets/ui/code.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="1">
+                    <img class="swd-studio__shot" src="assets/ui/plus.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="2">
+                    <img class="swd-studio__shot" src="assets/ui/api.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="3">
+                    <img class="swd-studio__shot" src="assets/ui/migration.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="4">
+                    <img class="swd-studio__shot" src="assets/ui/apps.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="5">
+                    <img class="swd-studio__shot" src="assets/ui/perf.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="6">
+                    <img class="swd-studio__shot" src="assets/ui/changelog.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="7">
+                  </div>
+                </div>
+              </div>
+              </div>
+              <ul class="swd-studio__notes" aria-label="What the storefront is built on">
+              <li class="swd-studio__note swd-studio__note--l" style="--swd-y:8.7"><span class="swd-studio__note-num" aria-hidden="true">1</span>Custom theme architecture</li>
+              <li class="swd-studio__note swd-studio__note--l" style="--swd-y:30"><span class="swd-studio__note-num" aria-hidden="true">2</span>Shopify Liquid</li>
+              <li class="swd-studio__note swd-studio__note--r" style="--swd-y:42.5"><span class="swd-studio__note-num" aria-hidden="true">3</span>Storefront functionality</li>
+              <li class="swd-studio__note swd-studio__note--r" style="--swd-y:8.7"><span class="swd-studio__note-num" aria-hidden="true">4</span>Platform integrations</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="swd-experts__strip">
+            <p class="swd-experts__count" aria-hidden="true"><span data-swd-xp-count>01</span> / 08</p>
+            <ol class="swd-experts__list" aria-label="Eight areas of Shopify expertise">
+              <li class="swd-xp is-active" id="swd-xp-1" data-index="0">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-1" aria-describedby="swd-xp-text-1"><span class="swd-xp__num">01</span><span class="swd-xp__title">Store Development</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-1">New stores built on Online Store 2.0, with templates your team can rearrange without a developer.</p><p class="swd-xp__stack"><span>Built with</span> JSON templates · Sections everywhere · Metafields</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-2" data-index="1">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-2" aria-describedby="swd-xp-text-2"><span class="swd-xp__num">02</span><span class="swd-xp__title">Theme Development</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-2">Bespoke themes written from a clean base — not a marketplace theme with overrides piled on top.</p><p class="swd-xp__stack"><span>Built with</span> Liquid · Theme blocks · Shopify CLI and Git</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-3" data-index="2">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-3" aria-describedby="swd-xp-text-3"><span class="swd-xp__num">03</span><span class="swd-xp__title">Shopify Plus</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-3">B2B catalogues, checkout extensions, Functions and Shopify Markets for brands that have outgrown standard Shopify or are selling internationally.</p><p class="swd-xp__stack"><span>Built with</span> B2B · Checkout Extensibility · Shopify Markets</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-4" data-index="3">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-4" aria-describedby="swd-xp-text-4"><span class="swd-xp__num">04</span><span class="swd-xp__title">Custom Functionality</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-4">Configurators, bundles and custom logic — inside the theme where possible, as a custom app where it isn't.</p><p class="swd-xp__stack"><span>Built with</span> Metaobjects · App blocks · Custom apps</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-5" data-index="4">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-5" aria-describedby="swd-xp-text-5"><span class="swd-xp__num">05</span><span class="swd-xp__title">Migration</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-5">Products, customers, orders and URLs moved from WooCommerce, Magento or BigCommerce, with every redirect mapped.</p><p class="swd-xp__stack"><span>Built with</span> Bulk import · 301 redirect maps · SEO checks</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-6" data-index="5">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-6" aria-describedby="swd-xp-text-6"><span class="swd-xp__num">06</span><span class="swd-xp__title">Integrations</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-6">ERP and inventory, payment gateways, shipping, WhatsApp and support tools connected, with Flow automating the routine work.</p><p class="swd-xp__stack"><span>Built with</span> Admin API · Webhooks · Shopify Flow</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-7" data-index="6">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-7" aria-describedby="swd-xp-text-7"><span class="swd-xp__num">07</span><span class="swd-xp__title">Optimisation</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-7">Measured against Core Web Vitals and real checkout data, then fixed where it matters most.</p><p class="swd-xp__stack"><span>Built with</span> Core Web Vitals · Theme profiling · A/B testing</p></div>
+              </li>
+              <li class="swd-xp" id="swd-xp-8" data-index="7">
+                <button class="swd-xp__label" type="button" id="swd-xp-trigger-8" aria-describedby="swd-xp-text-8"><span class="swd-xp__num">08</span><span class="swd-xp__title">Support</span></button>
+                <div class="swd-xp__body"><p class="swd-xp__text" id="swd-xp-text-8">Monthly releases, theme updates and fixes — with a changelog, so you always know what changed.</p><p class="swd-xp__stack"><span>Built with</span> Staging themes · Version control · Release notes</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · HOW WE BUILD — one storefront, four principles ============== -->
+  <section class="swd-section swd-build" id="swd-capabilities" aria-labelledby="swd-build-title">
+    <div class="swd-container">
+      <header class="swd-build__head">
+        <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">05</span><span class="swd-chapter__label">How we build</span></p>
+        <h2 class="swd-build__title" id="swd-build-title" data-swd-split>The right technology for the right commerce experience.</h2>
+        <p class="swd-build__intro swd-reveal">Four principles sit behind every storefront we develop. Here they are on one product page.</p>
+      </header>
+      <div class="swd-build__show" data-swd-build>
+        <div class="swd-build__stage" data-active="0" data-swd-reveal>
+          <div class="swd-build__desk">
+            <div class="swd-browser swd-build__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">kraftsmiths.com/products/meera-emerald-pearl-choker-set</span></div>
+              <div class="swd-browser__screen"><img src="assets/ui/kraftsmiths-pdp.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kraftsmiths product page for the Meera Jadau and Pearl Choker Set: gallery, rating, price, product highlights, quantity and add to cart"><span class="swd-build__focus" aria-hidden="true"></span></div>
+            </div>
+          </div>
+          <div class="swd-build__mobile"><div class="swd-phone"><div class="swd-phone__screen"><img src="assets/shots/kraftsmiths-mobile-pdp.webp" width="600" height="2334" loading="lazy" decoding="async" alt="The same Kraftsmiths product page on a phone, with the product image first, then price, highlights and add to cart"></div></div></div>
+          <p class="swd-build__readout" aria-hidden="true"><span data-swd-build-num>01</span><span data-swd-build-note>Add to cart, with delivery and payment reassurance</span></p>
+        </div>
+        <ol class="swd-build__list">
+          <li class="swd-bp is-active" id="swd-bp-1" data-index="0" data-note="Add to cart, with delivery and payment reassurance" data-box="49.5,85,44.2,10">
+            <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-1" aria-pressed="true" aria-describedby="swd-bp-text-1"><span class="swd-bp__num">01</span><span class="swd-bp__title">Conversion-focused</span></button></h3>
+            <p class="swd-bp__text" id="swd-bp-text-1">Every interaction should help customers navigate, understand and purchase with confidence.</p>
+          </li>
+          <li class="swd-bp" id="swd-bp-2" data-index="1" data-note="The main image: the heaviest asset on the page" data-box="10.8,18.9,34.4,55.1">
+            <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-2" aria-pressed="false" aria-describedby="swd-bp-text-2"><span class="swd-bp__num">02</span><span class="swd-bp__title">Performance-first</span></button></h3>
+            <p class="swd-bp__text" id="swd-bp-text-2">Fast-loading, efficient storefronts that minimise unnecessary complexity.</p>
+          </li>
+          <li class="swd-bp" id="swd-bp-3" data-index="2" data-note="The same page at 390 px" data-box="phone">
+            <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-3" aria-pressed="false" aria-describedby="swd-bp-text-3"><span class="swd-bp__num">03</span><span class="swd-bp__title">Mobile-first</span></button></h3>
+            <p class="swd-bp__text" id="swd-bp-text-3">Experiences designed around the way customers actually browse and shop.</p>
+          </li>
+          <li class="swd-bp" id="swd-bp-4" data-index="3" data-note="One template serves every product" data-box="49.5,43,44.2,31">
+            <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-4" aria-pressed="false" aria-describedby="swd-bp-text-4"><span class="swd-bp__num">04</span><span class="swd-bp__title">Scalable architecture</span></button></h3>
+            <p class="swd-bp__text" id="swd-bp-text-4">Flexible development that supports future features and business growth.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 06 · RESPONSIVE — one storefront, three screens ==================== -->
+  <section class="swd-section swd-section--grey swd-responsive" id="swd-responsive" aria-labelledby="swd-responsive-title" data-swd-responsive>
+    <div class="swd-responsive__pin">
+      <div class="swd-container swd-responsive__inner">
+        <header class="swd-responsive__head">
+          <div>
+            <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">06</span><span class="swd-chapter__label">Responsive</span></p>
+            <h2 class="swd-heading swd-responsive__title" id="swd-responsive-title" data-swd-split><span class="swd-block">One storefront.</span> <span class="swd-block">Every screen.</span></h2>
+          </div>
+          <p class="swd-responsive__readout" aria-hidden="true"><span class="swd-responsive__px" data-swd-readout>1440</span><span class="swd-responsive__unit">px</span><span class="swd-responsive__name" data-swd-readout-name>Desktop</span></p>
+        </header>
+        <div class="swd-devices" data-swd-devices role="img" aria-label="The Buna Studio storefront on a laptop, a tablet and a phone, each with a layout adapted to its screen">
+          <div class="swd-device swd-device--laptop" data-device="laptop">
+            <div class="swd-device__body"><div class="swd-device__screen" data-vw="1440"><div class="swd-sf swd-sf--live" style="--sf-font:&quot;General Sans&quot;, &quot;Geist&quot;, &quot;Inter&quot;, sans-serif" data-vw="1440" aria-hidden="true">
+<div class="swd-sf__announce">Shipping worldwide · Free international shipping above INR 80,000</div>
+<div class="swd-sf__header"><div class="swd-sf__nav"><span>Home</span><span>New Arrivals</span><span>Shop</span><span>Most Loved</span><span>Kids</span></div><span class="swd-sf__menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span>
+<span class="swd-sf__logo">BUNA</span>
+<div class="swd-sf__icons"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span><span class="swd-sf__bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></span></div></div>
+<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
+<div class="swd-sf__section"><div class="swd-sf__head"><h3 class="swd-sf__h2">New Arrivals</h3><span class="swd-sf__link">View all products</span></div>
+<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
+<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/buna-story.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="swd-sf__story-copy"><span class="swd-sf__eyebrow">The slow way of life</span><h3 class="swd-sf__h2">Rooted in culture, craft and community.</h3><p>Natural heritage fabrics, hand-embroidered details and block prints — each garment made to order.</p><span class="swd-sf__link">Know more</span></div></div>
+<ul class="swd-sf__usps"><li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Shipping worldwide</span></li><li><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Made to order</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Handwoven textiles</span></li></ul>
+<div class="swd-sf__footer"><div class="swd-sf__footer-news"><span class="swd-sf__h2">Newsletter</span><span>Sign up to our newsletter to receive exclusive offers.</span><span class="swd-sf__input"><span>E-mail</span><span>→</span></span></div>
+<div><strong>Get to know us</strong><ul><li>About Us</li><li>Our Textiles &amp; Crafts</li><li>Why Made to Order</li></ul></div>
+<div><strong>Useful links</strong><ul><li>Check Order Status</li><li>Size Guide</li><li>Gift Card</li></ul></div>
+<div><strong>Policies</strong><ul><li>Privacy Policy</li><li>Shipping &amp; Returns</li><li>Terms &amp; Conditions</li></ul></div></div>
+</div></div></div>
+            <div class="swd-device__base" aria-hidden="true"></div>
+            <p class="swd-device__label" aria-hidden="true">Desktop · 1440 px</p>
+          </div>
+          <div class="swd-device swd-device--tablet" data-device="tablet">
+            <div class="swd-device__body"><div class="swd-device__screen" data-vw="820"><div class="swd-sf swd-sf--live" style="--sf-font:&quot;General Sans&quot;, &quot;Geist&quot;, &quot;Inter&quot;, sans-serif" data-vw="820" aria-hidden="true">
+<div class="swd-sf__announce">Shipping worldwide · Free international shipping above INR 80,000</div>
+<div class="swd-sf__header"><div class="swd-sf__nav"><span>Home</span><span>New Arrivals</span><span>Shop</span><span>Most Loved</span><span>Kids</span></div><span class="swd-sf__menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span>
+<span class="swd-sf__logo">BUNA</span>
+<div class="swd-sf__icons"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span><span class="swd-sf__bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></span></div></div>
+<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
+<div class="swd-sf__section"><div class="swd-sf__head"><h3 class="swd-sf__h2">New Arrivals</h3><span class="swd-sf__link">View all products</span></div>
+<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
+<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/buna-story.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="swd-sf__story-copy"><span class="swd-sf__eyebrow">The slow way of life</span><h3 class="swd-sf__h2">Rooted in culture, craft and community.</h3><p>Natural heritage fabrics, hand-embroidered details and block prints — each garment made to order.</p><span class="swd-sf__link">Know more</span></div></div>
+<ul class="swd-sf__usps"><li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Shipping worldwide</span></li><li><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Made to order</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Handwoven textiles</span></li></ul>
+<div class="swd-sf__footer"><div class="swd-sf__footer-news"><span class="swd-sf__h2">Newsletter</span><span>Sign up to our newsletter to receive exclusive offers.</span><span class="swd-sf__input"><span>E-mail</span><span>→</span></span></div>
+<div><strong>Get to know us</strong><ul><li>About Us</li><li>Our Textiles &amp; Crafts</li><li>Why Made to Order</li></ul></div>
+<div><strong>Useful links</strong><ul><li>Check Order Status</li><li>Size Guide</li><li>Gift Card</li></ul></div>
+<div><strong>Policies</strong><ul><li>Privacy Policy</li><li>Shipping &amp; Returns</li><li>Terms &amp; Conditions</li></ul></div></div>
+</div></div></div>
+            <p class="swd-device__label" aria-hidden="true">Tablet · 820 px</p>
+          </div>
+          <div class="swd-device swd-device--phone" data-device="phone">
+            <div class="swd-device__body"><span class="swd-device__island" aria-hidden="true"></span><div class="swd-device__screen" data-vw="390"><div class="swd-sf swd-sf--live" style="--sf-font:&quot;General Sans&quot;, &quot;Geist&quot;, &quot;Inter&quot;, sans-serif" data-vw="390" aria-hidden="true">
+<div class="swd-sf__announce">Shipping worldwide · Free international shipping above INR 80,000</div>
+<div class="swd-sf__header"><div class="swd-sf__nav"><span>Home</span><span>New Arrivals</span><span>Shop</span><span>Most Loved</span><span>Kids</span></div><span class="swd-sf__menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span>
+<span class="swd-sf__logo">BUNA</span>
+<div class="swd-sf__icons"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span><span class="swd-sf__bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></span></div></div>
+<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
+<div class="swd-sf__section"><div class="swd-sf__head"><h3 class="swd-sf__h2">New Arrivals</h3><span class="swd-sf__link">View all products</span></div>
+<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
+<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/buna-story.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="swd-sf__story-copy"><span class="swd-sf__eyebrow">The slow way of life</span><h3 class="swd-sf__h2">Rooted in culture, craft and community.</h3><p>Natural heritage fabrics, hand-embroidered details and block prints — each garment made to order.</p><span class="swd-sf__link">Know more</span></div></div>
+<ul class="swd-sf__usps"><li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Shipping worldwide</span></li><li><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Made to order</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Handwoven textiles</span></li></ul>
+<div class="swd-sf__footer"><div class="swd-sf__footer-news"><span class="swd-sf__h2">Newsletter</span><span>Sign up to our newsletter to receive exclusive offers.</span><span class="swd-sf__input"><span>E-mail</span><span>→</span></span></div>
+<div><strong>Get to know us</strong><ul><li>About Us</li><li>Our Textiles &amp; Crafts</li><li>Why Made to Order</li></ul></div>
+<div><strong>Useful links</strong><ul><li>Check Order Status</li><li>Size Guide</li><li>Gift Card</li></ul></div>
+<div><strong>Policies</strong><ul><li>Privacy Policy</li><li>Shipping &amp; Returns</li><li>Terms &amp; Conditions</li></ul></div></div>
+</div></div></div>
+            <p class="swd-device__label" aria-hidden="true">Mobile · 390 px</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · OUR APPROACH — a project journey on a progress track =========== -->
+  <!-- Stage visuals use Udd Studio, a Messold Shopify build; the wireframe and QA grid are illustrations. -->
+  <section class="swd-section swd-process" id="swd-process" aria-labelledby="swd-process-title">
+    <div class="swd-journey" data-swd-process>
+      <div class="swd-journey__pin">
+        <div class="swd-container">
+          <header class="swd-process__head">
+            <div>
+              <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">07</span><span class="swd-chapter__label">Our approach</span></p>
+              <h2 class="swd-process__title" id="swd-process-title" data-swd-split><span class="swd-block">A thoughtful process.</span> <span class="swd-block swd-muted-text">A better-built storefront.</span></h2>
+            </div>
+            <p class="swd-process__count" aria-hidden="true">Stage <span data-swd-stage-count>01</span> / 05</p>
+          </header>
+          <div class="swd-timeline" data-swd-timeline>
+            <div class="swd-timeline__track" aria-hidden="true"><span class="swd-timeline__fill"></span></div>
+            <ol class="swd-timeline__list">
+              <li class="swd-stage is-active" id="swd-stage-1" data-index="0">
+                <button class="swd-stage__marker" type="button" id="swd-stage-trigger-1" aria-controls="swd-stage-panel-1" aria-current="step"><span class="swd-stage__node" aria-hidden="true"></span><span class="swd-stage__mnum" aria-hidden="true">01</span><span class="swd-stage__mname"><span class="swd-visually-hidden">Stage 1: </span>Discovery</span></button>
+                <div class="swd-stage__panel" id="swd-stage-panel-1">
+                  <div class="swd-stage__copy">
+                    <p class="swd-stage__num" aria-hidden="true">01</p>
+                    <h3 class="swd-stage__title"><span class="swd-visually-hidden">Stage 1: </span>Discovery</h3>
+                    <p class="swd-stage__text">Understanding the brand, audience, business requirements and objectives.</p>
+                    <p class="swd-stage__out"><span>You get</span>Requirements, technical scope and a project plan</p>
+                  </div>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com/collections/all</span></div><div class="swd-browser__screen"><img src="assets/shots/udd-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div><figcaption class="swd-stage__cap">Discovery starts with the catalogue and how customers move through it</figcaption></figure>
+                </div>
+              </li>
+              <li class="swd-stage" id="swd-stage-2" data-index="1">
+                <button class="swd-stage__marker" type="button" id="swd-stage-trigger-2" aria-controls="swd-stage-panel-2"><span class="swd-stage__node" aria-hidden="true"></span><span class="swd-stage__mnum" aria-hidden="true">02</span><span class="swd-stage__mname"><span class="swd-visually-hidden">Stage 2: </span>Strategy and Design</span></button>
+                <div class="swd-stage__panel" id="swd-stage-panel-2">
+                  <div class="swd-stage__copy">
+                    <p class="swd-stage__num" aria-hidden="true">02</p>
+                    <h3 class="swd-stage__title"><span class="swd-visually-hidden">Stage 2: </span>Strategy and Design</h3>
+                    <p class="swd-stage__text">Defining the storefront structure, user journey and visual direction.</p>
+                    <p class="swd-stage__out"><span>You get</span>Sitemap, wireframes, design system and key templates</p>
+                  </div>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">figma — home page wireframe</span></div><div class="swd-browser__screen"><div class="swd-wire" aria-hidden="true"><span class="swd-wire__nav"><i></i><b></b><i></i></span><span class="swd-wire__hero"><i></i><i></i><b></b></span><span class="swd-wire__row"><i></i><i></i><i></i><i></i></span><span class="swd-wire__note swd-wire__note--a">Hero · one message</span><span class="swd-wire__note swd-wire__note--b">Collection grid · 4 up</span></div></div></div><figcaption class="swd-stage__cap">Homepage wireframe: one message, then the collection</figcaption></figure>
+                </div>
+              </li>
+              <li class="swd-stage" id="swd-stage-3" data-index="2">
+                <button class="swd-stage__marker" type="button" id="swd-stage-trigger-3" aria-controls="swd-stage-panel-3"><span class="swd-stage__node" aria-hidden="true"></span><span class="swd-stage__mnum" aria-hidden="true">03</span><span class="swd-stage__mname"><span class="swd-visually-hidden">Stage 3: </span>Development</span></button>
+                <div class="swd-stage__panel" id="swd-stage-panel-3">
+                  <div class="swd-stage__copy">
+                    <p class="swd-stage__num" aria-hidden="true">03</p>
+                    <h3 class="swd-stage__title"><span class="swd-visually-hidden">Stage 3: </span>Development</h3>
+                    <p class="swd-stage__text">Building the Shopify storefront, custom functionality and integrations — ERP and inventory, payments and shipping.</p>
+                    <p class="swd-stage__out"><span>You get</span>Theme code, custom features and integrations on a staging store</p>
+                  </div>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">admin.shopify.com</span></div><div class="swd-browser__screen"><img src="assets/ui/editor-udd.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div><figcaption class="swd-stage__cap">The Udd Studio home page in the Shopify theme editor</figcaption></figure>
+                </div>
+              </li>
+              <li class="swd-stage" id="swd-stage-4" data-index="3">
+                <button class="swd-stage__marker" type="button" id="swd-stage-trigger-4" aria-controls="swd-stage-panel-4"><span class="swd-stage__node" aria-hidden="true"></span><span class="swd-stage__mnum" aria-hidden="true">04</span><span class="swd-stage__mname"><span class="swd-visually-hidden">Stage 4: </span>Testing and Optimisation</span></button>
+                <div class="swd-stage__panel" id="swd-stage-panel-4">
+                  <div class="swd-stage__copy">
+                    <p class="swd-stage__num" aria-hidden="true">04</p>
+                    <h3 class="swd-stage__title"><span class="swd-visually-hidden">Stage 4: </span>Testing and Optimisation</h3>
+                    <p class="swd-stage__text">Testing responsiveness, performance, usability and functionality.</p>
+                    <p class="swd-stage__out"><span>You get</span>Device and browser QA, accessibility checks, performance fixes</p>
+                  </div>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">qa · staging theme</span></div><div class="swd-browser__screen"><div class="swd-qa" aria-hidden="true"><div class="swd-qa__grid"><span></span><span>390</span><span>820</span><span>1440</span><span>Safari</span><i></i><i></i><i></i><span>Chrome</span><i></i><i></i><i></i><span>Firefox</span><i></i><i></i><i></i><span>Edge</span><i></i><i></i><i class="swd-qa__run"></i></div><p class="swd-qa__foot"><span>Accessibility</span><span>Core Web Vitals</span><span>Checkout</span></p></div></div></div><figcaption class="swd-stage__cap">Every template checked across browsers and screen sizes</figcaption></figure>
+                </div>
+              </li>
+              <li class="swd-stage" id="swd-stage-5" data-index="4">
+                <button class="swd-stage__marker" type="button" id="swd-stage-trigger-5" aria-controls="swd-stage-panel-5"><span class="swd-stage__node" aria-hidden="true"></span><span class="swd-stage__mnum" aria-hidden="true">05</span><span class="swd-stage__mname"><span class="swd-visually-hidden">Stage 5: </span>Launch and Support</span></button>
+                <div class="swd-stage__panel" id="swd-stage-panel-5">
+                  <div class="swd-stage__copy">
+                    <p class="swd-stage__num" aria-hidden="true">05</p>
+                    <h3 class="swd-stage__title"><span class="swd-visually-hidden">Stage 5: </span>Launch and Support</h3>
+                    <p class="swd-stage__text">Taking the store live and supporting its continued growth.</p>
+                    <p class="swd-stage__out"><span>You get</span>Launch plan, redirects, monitoring and ongoing support</p>
+                  </div>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com</span></div><div class="swd-browser__screen"><img src="assets/shots/udd-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><span class="swd-stage__live">Live</span></div></div><figcaption class="swd-stage__cap">Udd Studio, live</figcaption></figure>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · THE EXPERIENCE BEHIND THE STOREFRONT — full-bleed visual (dark) -->
+  <section class="swd-section swd-section--dark swd-principles" id="swd-philosophy" aria-labelledby="swd-principles-title">
+    <h2 class="swd-visually-hidden" id="swd-principles-title">Beautiful is the beginning. Performance makes it work.</h2>
+    <div class="swd-container">
+      <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">08</span><span class="swd-chapter__label">Principles</span></p>
+      <p class="swd-principles__line swd-principles__line--top" aria-hidden="true" data-swd-split><span data-swd-drift="0.015" class="swd-block">Beautiful is the beginning.</span></p>
+    </div>
+    <figure class="swd-principles__media" data-swd-open>
+      <div class="swd-principles__frame"><img src="assets/shots/kraftsmiths-grid-xl.webp" width="2160" height="1080" loading="lazy" decoding="async" alt="Kraftsmiths choker sets collection: product cards with photography, prices and add-to-cart buttons"></div>
+    </figure>
+    <div class="swd-container">
+      <p class="swd-principles__line swd-principles__line--bottom" aria-hidden="true" data-swd-split><span data-swd-drift="-0.015" class="swd-block">Performance makes it work.</span></p>
+      <ol class="swd-principles__list" data-swd-principles>
+        <li class="swd-principle" style="--swd-i:0">
+          <span class="swd-principle__rule" aria-hidden="true"><i></i></span>
+          <span class="swd-principle__index">01</span>
+          <h3 class="swd-principle__title">Conversion-focused design</h3>
+          <p class="swd-principle__text">Every template is designed around the next step a customer needs to take.</p>
+          <div class="swd-principle__token swd-token-buy" aria-hidden="true"><span class="swd-token-buy__btn">Add to cart — ₹3,999</span><span class="swd-token-buy__alt">Express checkout</span></div>
+        </li>
+        <li class="swd-principle" style="--swd-i:1">
+          <span class="swd-principle__rule" aria-hidden="true"><i></i></span>
+          <span class="swd-principle__index">02</span>
+          <h3 class="swd-principle__title">Performance-first development</h3>
+          <p class="swd-principle__text">Fast on a mid-range phone on a mobile network — not just on our laptops.</p>
+          <div class="swd-principle__token swd-token-meter" aria-hidden="true"><span class="swd-token-meter__bar"><i></i></span><span class="swd-token-meter__legend"><span>Largest Contentful Paint</span><span>Target ≤ 2.5 s</span></span></div>
+        </li>
+        <li class="swd-principle" style="--swd-i:2">
+          <span class="swd-principle__rule" aria-hidden="true"><i></i></span>
+          <span class="swd-principle__index">03</span>
+          <h3 class="swd-principle__title">Mobile-first thinking</h3>
+          <p class="swd-principle__text">Designed at 390 pixels first, then expanded — never a desktop layout squeezed down.</p>
+          <div class="swd-principle__token swd-token-screens" aria-hidden="true"><span class="swd-token-screens__phone">390</span><span class="swd-token-screens__arrow">→</span><span class="swd-token-screens__desk">1440</span></div>
+        </li>
+        <li class="swd-principle" style="--swd-i:3">
+          <span class="swd-principle__rule" aria-hidden="true"><i></i></span>
+          <span class="swd-principle__index">04</span>
+          <h3 class="swd-principle__title">Scalable architecture</h3>
+          <p class="swd-principle__text">Reusable sections and structured data, ready for more products, markets and people.</p>
+          <div class="swd-principle__token swd-token-code" aria-hidden="true"><code>{%- render 'product-card', product: product -%}</code></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 09 · THE COMMERCE ECOSYSTEM — a structured system diagram ========= -->
+  <section class="swd-section swd-ecosystem" id="swd-integrations" aria-labelledby="swd-eco-title">
+    <div class="swd-container">
+      <div class="swd-ecosystem__head">
+        <div>
+          <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">09</span><span class="swd-chapter__label">The commerce ecosystem</span></p>
+          <h2 class="swd-ecosystem__title" id="swd-eco-title" data-swd-split><span class="swd-block">Everything connected.</span> <span class="swd-block swd-muted-text">Everything working together.</span></h2>
+        </div>
+        <p class="swd-ecosystem__lead swd-reveal">Your storefront is part of a larger system. We connect the tools, services and platforms that keep your commerce operations running smoothly.</p>
+      </div>
+      <div class="swd-eco" data-swd-eco>
+        <ol class="swd-eco__row swd-eco__row--top">
+            <li class="swd-eco__node" id="swd-eco-payments" data-index="0">
+              <span class="swd-eco__stem" aria-hidden="true"><i></i></span>
+              <span class="swd-eco__num" aria-hidden="true">01</span>
+              <h3 class="swd-eco__title">Payments and Checkout</h3>
+              <p class="swd-eco__text">Razorpay, Cashfree, PayU, PayPal and GoKwik checkout, set up around how your customers pay.</p>
+              <p class="swd-eco__flow"><span class="swd-visually-hidden">Data exchanged: </span>Payments · refunds · payouts</p>
+            </li>
+            <li class="swd-eco__node" id="swd-eco-shipping" data-index="1">
+              <span class="swd-eco__stem" aria-hidden="true"><i></i></span>
+              <span class="swd-eco__num" aria-hidden="true">02</span>
+              <h3 class="swd-eco__title">Shipping and Fulfilment</h3>
+              <p class="swd-eco__text">Orders routed to Shiprocket or your own warehouse, with tracking sent back to the customer.</p>
+              <p class="swd-eco__flow"><span class="swd-visually-hidden">Data exchanged: </span>Orders out · tracking back</p>
+            </li>
+            <li class="swd-eco__node" id="swd-eco-reviews" data-index="2">
+              <span class="swd-eco__stem" aria-hidden="true"><i></i></span>
+              <span class="swd-eco__num" aria-hidden="true">03</span>
+              <h3 class="swd-eco__title">Reviews and Customer Experience</h3>
+              <p class="swd-eco__text">Reviews, returns and support desks such as Freshworks, working from the same customer and order data.</p>
+              <p class="swd-eco__flow"><span class="swd-visually-hidden">Data exchanged: </span>Reviews · tickets · returns</p>
+            </li>
+        </ol>
+        <span class="swd-eco__bus swd-eco__bus--top" aria-hidden="true"></span>
+        <div class="swd-eco__hub">
+          <span class="swd-eco__port swd-eco__port--top" aria-hidden="true"></span>
+          <div class="swd-eco__store">
+            <div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">yourstore.com</span></div><div class="swd-browser__screen"><img src="assets/shots/esme-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A Shopify storefront collection page (Esme Crystal) at the centre of the diagram"></div></div>
+            <p class="swd-eco__store-label">Your Shopify store</p>
+          </div>
+          <span class="swd-eco__port swd-eco__port--bottom" aria-hidden="true"></span>
+        </div>
+        <span class="swd-eco__bus swd-eco__bus--bottom" aria-hidden="true"></span>
+        <ol class="swd-eco__row swd-eco__row--bottom" start="4">
+            <li class="swd-eco__node" id="swd-eco-marketing" data-index="3">
+              <span class="swd-eco__stem" aria-hidden="true"><i></i></span>
+              <span class="swd-eco__num" aria-hidden="true">04</span>
+              <h3 class="swd-eco__title">Marketing Automation</h3>
+              <p class="swd-eco__text">Store events feed your WhatsApp, email and SMS flows, so messages follow what customers actually do.</p>
+              <p class="swd-eco__flow"><span class="swd-visually-hidden">Data exchanged: </span>Events · segments · flows</p>
+            </li>
+            <li class="swd-eco__node" id="swd-eco-crm" data-index="4">
+              <span class="swd-eco__stem" aria-hidden="true"><i></i></span>
+              <span class="swd-eco__num" aria-hidden="true">05</span>
+              <h3 class="swd-eco__title">CRM and Customer Data</h3>
+              <p class="swd-eco__text">Customers, orders and consent kept in step with your CRM, in both directions.</p>
+              <p class="swd-eco__flow"><span class="swd-visually-hidden">Data exchanged: </span>Customers · orders · consent</p>
+            </li>
+            <li class="swd-eco__node" id="swd-eco-analytics" data-index="5">
+              <span class="swd-eco__stem" aria-hidden="true"><i></i></span>
+              <span class="swd-eco__num" aria-hidden="true">06</span>
+              <h3 class="swd-eco__title">Analytics and Tracking</h3>
+              <p class="swd-eco__text">Google Analytics, server-side events and clean attribution, so reports match what happened in the store.</p>
+              <p class="swd-eco__flow"><span class="swd-visually-hidden">Data exchanged: </span>Events · attribution · reports</p>
+            </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · UNDER THE HOOD — layered interface composition (dark) ========= -->
+  <section class="swd-section swd-section--dark swd-tech" id="swd-platform" aria-labelledby="swd-tech-title" data-swd-tech>
+    <div class="swd-container">
+      <div class="swd-tech__head">
+        <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">10</span><span class="swd-chapter__label">Under the hood</span></p>
+        <h2 class="swd-tech__title" id="swd-tech-title" data-swd-split><span class="swd-block">Powerful technology.</span> <span class="swd-block swd-muted-text">Seamless customer experiences.</span></h2>
+      </div>
+    </div>
+    <div class="swd-layers" data-swd-layers role="img" aria-label="The Udd Studio collection page and the kind of code behind it: the product grid is a Liquid section, placed by a JSON template and kept in stock by an API webhook">
+      <div class="swd-layers__base">
+        <div class="swd-browser swd-layers__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com/collections/all</span></div><div class="swd-browser__screen"><img src="assets/shots/udd-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div>
+        <span class="swd-layers__outline" aria-hidden="true"><span class="swd-layers__outline-tag">section · featured-collection</span></span>
+      </div>
+      <div class="swd-layers__frag swd-layers__frag--liquid" aria-hidden="true">
+        <p class="swd-layers__file"><span>01</span>sections/featured-collection.liquid</p>
+<pre><code><span class="swd-k">{%- for</span> product <span class="swd-k">in</span> section.settings.collection.products
+    <span class="swd-k">limit:</span> section.settings.limit <span class="swd-k">-%}</span>
+  <span class="swd-k">{%- render</span> <span class="swd-s">'product-card'</span>,
+      product: product,
+      lazy: forloop.index &gt; 2 <span class="swd-k">-%}</span>
+<span class="swd-k">{%- endfor -%}</span></code></pre>
+      </div>
+      <div class="swd-layers__frag swd-layers__frag--json" aria-hidden="true">
+        <p class="swd-layers__file"><span>02</span>templates/index.json</p>
+<pre><code><span class="swd-s">"new-arrivals"</span>: {
+  <span class="swd-s">"type"</span>: <span class="swd-s">"featured-collection"</span>,
+  <span class="swd-s">"settings"</span>: {
+    <span class="swd-s">"collection"</span>: <span class="swd-s">"new-arrivals"</span>,
+    <span class="swd-s">"limit"</span>: 4
+  }
+}</code></pre>
+      </div>
+      <div class="swd-layers__frag swd-layers__frag--api" aria-hidden="true">
+        <p class="swd-layers__file"><span>03</span>webhook · inventory_levels/update</p>
+<pre><code>ERP  →  Shopify Admin API
+<span class="swd-k">sku</span> SKU-0142   <span class="swd-k">available</span> 12
+<span class="swd-s">200 OK</span> · synced in 240 ms</code></pre>
+      </div>
+    </div>
+    <div class="swd-container">
+      <ol class="swd-tech__caps">
+        <li class="swd-cap swd-reveal" style="--swd-d:0.0s"><span class="swd-cap__num">01</span><h3 class="swd-cap__title">Shopify Liquid and theme architecture</h3><p class="swd-cap__text">Templates organised so new pages and products never need a rebuild.</p></li>
+        <li class="swd-cap swd-reveal" style="--swd-d:0.1s"><span class="swd-cap__num">02</span><h3 class="swd-cap__title">HTML, CSS and JavaScript</h3><p class="swd-cap__text">Lean, accessible front-end code without heavy libraries slowing the store.</p></li>
+        <li class="swd-cap swd-reveal" style="--swd-d:0.2s"><span class="swd-cap__num">03</span><h3 class="swd-cap__title">Custom sections and reusable components</h3><p class="swd-cap__text">Blocks your team can add, reorder and edit in the theme editor.</p></li>
+        <li class="swd-cap swd-reveal" style="--swd-d:0.0s"><span class="swd-cap__num">04</span><h3 class="swd-cap__title">Shopify APIs and integrations</h3><p class="swd-cap__text">Admin, Storefront and Functions APIs connect the store to your other systems.</p></li>
+        <li class="swd-cap swd-reveal" style="--swd-d:0.1s"><span class="swd-cap__num">05</span><h3 class="swd-cap__title">Responsive and performance-focused development</h3><p class="swd-cap__text">Built and tested on real phones, measured against Core Web Vitals.</p></li>
+        <li class="swd-cap swd-reveal" style="--swd-d:0.2s"><span class="swd-cap__num">06</span><h3 class="swd-cap__title">Scalable store architecture</h3><p class="swd-cap__text">Metafields and metaobjects that support more products, markets and channels.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 11 · EXPERIENCE AND IMPACT ========================================= -->
+  <!-- Figures counted from the published Messold portfolio (Our Work page data). Edit data-swd-count and the visible text together. -->
+  <section class="swd-section swd-numbers" id="swd-statistics" aria-labelledby="swd-numbers-title">
+    <div class="swd-container">
+      <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">11</span><span class="swd-chapter__label">Experience and impact</span></p>
+      <h2 class="swd-visually-hidden" id="swd-numbers-title">Experience and impact</h2>
+      <dl class="swd-numbers__grid">
+        <div class="swd-stat swd-stat--lead swd-reveal"><dt class="swd-stat__label">Brands<span>in our published portfolio</span></dt><dd class="swd-stat__value" data-swd-drift="0.0075"><span data-swd-count="55">55</span></dd></div>
+        <div class="swd-stat swd-reveal" style="--swd-d:0s"><dt class="swd-stat__label">Shopify builds<span>stores we designed and developed</span></dt><dd class="swd-stat__value"><span data-swd-count="37">37</span></dd></div>
+        <div class="swd-stat swd-reveal" style="--swd-d:.1s"><dt class="swd-stat__label">Case studies<span>with published results</span></dt><dd class="swd-stat__value"><span data-swd-count="16">16</span></dd></div>
+        <div class="swd-stat swd-reveal" style="--swd-d:.2s"><dt class="swd-stat__label">Industries<span>from jewellery to kids and toys</span></dt><dd class="swd-stat__value"><span data-swd-count="8">8</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 12 · FAQ — full-width accordion ===================================== -->
+  <section class="swd-section swd-section--grey swd-faq" id="swd-faq" aria-labelledby="swd-faq-title">
+    <div class="swd-container">
+      <div class="swd-faq__head">
+        <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">12</span><span class="swd-chapter__label">FAQ</span></p>
+        <h2 class="swd-faq__title" id="swd-faq-title" data-swd-split>Good questions. Straight answers.</h2>
+        <a class="swd-text-link swd-faq__ask swd-reveal" id="swd-faq-ask" href="#swd-final-cta">Ask us something else</a>
+      </div>
+      <div class="swd-accordion" data-swd-accordion>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q1" aria-expanded="false" aria-controls="swd-faq-a1"><span class="swd-accordion__num" aria-hidden="true">01</span><span class="swd-accordion__q">How long does a Shopify website take to develop?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a1" role="region" aria-labelledby="swd-faq-q1"><div><p>Most new stores take 8–14 weeks from discovery to launch. Theme customisation can take 2–4 weeks; Shopify Plus and migration projects usually take longer. You get a fixed timeline after discovery.</p></div></div>
+        </div>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q2" aria-expanded="false" aria-controls="swd-faq-a2"><span class="swd-accordion__num" aria-hidden="true">02</span><span class="swd-accordion__q">Can you build custom Shopify functionality?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a2" role="region" aria-labelledby="swd-faq-q2"><div><p>Yes — product configurators, bundles, subscriptions, custom data and checkout logic. We build inside the theme where possible, and as a custom app or Shopify Function where it isn't.</p></div></div>
+        </div>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q3" aria-expanded="false" aria-controls="swd-faq-a3"><span class="swd-accordion__num" aria-hidden="true">03</span><span class="swd-accordion__q">Can you customise an existing Shopify theme?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a3" role="region" aria-labelledby="swd-faq-q3"><div><p>Yes. We add sections, rework templates and clean up code in your current theme. If the theme is holding the store back, we'll tell you and explain the alternative.</p></div></div>
+        </div>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q4" aria-expanded="false" aria-controls="swd-faq-a4"><span class="swd-accordion__num" aria-hidden="true">04</span><span class="swd-accordion__q">Do you work with Shopify Plus?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a4" role="region" aria-labelledby="swd-faq-q4"><div><p>Yes: B2B and wholesale, checkout extensions, Shopify Functions, Flow automation and multi-market setups.</p></div></div>
+        </div>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q5" aria-expanded="false" aria-controls="swd-faq-a5"><span class="swd-accordion__num" aria-hidden="true">05</span><span class="swd-accordion__q">Can you migrate an existing store to Shopify?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a5" role="region" aria-labelledby="swd-faq-q5"><div><p>Yes, from WooCommerce, Magento, BigCommerce and others. We map your current design patterns first, so the brand stays recognisable, then move products, customers, order history and content with a full redirect map, so you keep search rankings and customer accounts.</p></div></div>
+        </div>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q6" aria-expanded="false" aria-controls="swd-faq-a6"><span class="swd-accordion__num" aria-hidden="true">06</span><span class="swd-accordion__q">Can you integrate third-party tools?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a6" role="region" aria-labelledby="swd-faq-q6"><div><p>Payments, shipping, reviews, email and SMS, CRM, ERP and analytics. If a tool has an API, we can usually connect it.</p></div></div>
+        </div>
+        <div class="swd-accordion__item">
+          <h3><button class="swd-accordion__trigger" type="button" id="swd-faq-q7" aria-expanded="false" aria-controls="swd-faq-a7"><span class="swd-accordion__num" aria-hidden="true">07</span><span class="swd-accordion__q">Do you provide ongoing Shopify support?</span><span class="swd-plus" aria-hidden="true"></span></button></h3>
+          <div class="swd-accordion__panel" id="swd-faq-a7" role="region" aria-labelledby="swd-faq-q7"><div><p>Yes. Monthly support plans cover updates, fixes, new features, sale-season preparation and performance monitoring, with a changelog of every release.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · CLOSING STATEMENT — an outlined storefront window ============ -->
+  <section class="swd-section swd-section--dark swd-final" id="swd-final-cta" aria-labelledby="swd-final-title">
+    <div class="swd-container">
+      <div class="swd-final__window" data-swd-window data-swd-reveal="frame">
+        <div class="swd-final__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-final__url"><span data-swd-url>yourstore.com</span><span class="swd-final__caret"></span></span><span class="swd-final__load"></span></div>
+        <div class="swd-final__body">
+          <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">13</span><span class="swd-chapter__label">Have a project in mind?</span></p>
+          <h2 class="swd-final__title" id="swd-final-title" data-swd-split>Let's create something worth experiencing.</h2>
+          <div class="swd-final__row">
+            <p class="swd-lead swd-final__lead swd-reveal">Whether you're building a new Shopify store or taking an existing one further, let's create a commerce experience that moves your business forward.</p>
+            <a class="swd-final__cta swd-reveal" style="--swd-d:.2s" id="swd-final-cta-button" href="/contact-form"><span class="swd-final__cta-label">Start a Project</span><span class="swd-final__cta-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+ <script src="footer.js" defer></script>
+
+<script src="website-service.js" defer></script>
+</body>
+</html>

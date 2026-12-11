@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UGC Management Services — Messold Technologies</title>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="assets/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style-new.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <!-- load last so the page's own styles win over the site-wide sheet -->
+    <link rel="stylesheet" href="ugc-management.css">
+  </head>
+  <body style="margin: 0;">
+    <div id="ms-hdr-unique-app-root"></div>
+
+    <!-- =====================================================================
+         UGC MANAGEMENT
+         Everything lives inside .ugc-page; every class and id uses ugc-.
+         ===================================================================== -->
+    <main class="ugc-page" id="ugc-page">
+    <script>(function(){var p=document.getElementById("ugc-page");p.classList.add("ugc-js");if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){p.classList.add("ugc-motion");}})();</script>
+    <div class="ugc-prog" id="ugc-prog" aria-hidden="true"></div>
+
+
+    <!-- ============ HERO ============ -->
+    <section class="ugc-sec ugc-hero" id="ugc-top">
+      <div class="ugc-wrap">
+        <div class="ugc-htop">
+          <div class="ugc-label">Managed UGC Services</div>
+          <div class="ugc-hstat ugc-rv" data-d="1">
+            <div>
+              <div class="ugc-v">
+                <span class="ugc-ct" data-to="4200" data-sep="1">0</span>+
+              </div>
+              <div class="ugc-k">Assets shipped</div>
+            </div>
+            <div>
+              <div class="ugc-v"><span class="ugc-ct" data-to="180">0</span>+</div>
+              <div class="ugc-k">Brands run</div>
+            </div>
+            <div>
+              <div class="ugc-v"><span class="ugc-ct" data-to="14">0</span>d</div>
+              <div class="ugc-k">Brief to cut</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ugc-hgrid">
+          <div>
+            <h1 class="ugc-h1">We run your creator content so you don't.</h1>
+            <p
+              class="ugc-lede ugc-rv"
+              data-d="3"
+            >
+              Sourcing, briefs, contracts, revisions, rights, delivery. One
+              producer owns the whole chain and hands you edit-ready assets on a
+              fixed cadence. Your only job is one pass of comments.
+            </p>
+            <div class="ugc-actions">
+                <a href="contact.html" target="_blank" class="ugc-btn ugc-btn--solid">BOOK A CONSULTATION</a>
+                <a href="#ugc-work" class="ugc-btn ugc-btn--ghost">SEE OUR WORK</a>
+            </div>
+          </div>
+
+          <div class="ugc-vwrap" id="ugc-vwrap">
+            <div class="ugc-vstage">
+              <video
+                id="ugc-hvid"
+                muted
+                loop
+                playsinline
+                autoplay
+                preload="metadata"
+                poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/Ninobello-poster.jpg"
+              >
+                <source
+                  id="ugc-hsrc"
+                  src="https://cdn.shopify.com/videos/c/o/v/d8686803a5034f6aabd807bb98359acb.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <div class="ugc-grade"></div>
+              <div class="ugc-vmeta">
+                <div class="ugc-c" id="ugc-vcat">Footwear · Ninobello</div>
+                <div class="ugc-t" id="ugc-vttl">Ninobello UGC Ad</div>
+              </div>
+              <div class="ugc-vbar">
+                <div class="ugc-vbtns">
+                  <button class="ugc-vbtn" id="ugc-vmute" aria-label="Toggle sound">
+                    ♪
+                  </button>
+                  <button
+                    class="ugc-vbtn"
+                    id="ugc-vplay"
+                    aria-label="Pause video"
+                  >
+                    ❚❚
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="ugc-vtabs" id="ugc-vtabs">
+              <button
+                class="ugc-vtab on"
+                data-cat="Footwear · Ninobello"
+                data-ttl="Ninobello UGC Ad"
+                data-src="https://cdn.shopify.com/videos/c/o/v/d8686803a5034f6aabd807bb98359acb.mp4"
+                data-poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/Ninobello-poster.jpg"
+              >
+                Ninobello
+              </button>
+              <button
+                class="ugc-vtab"
+                data-cat="Apparel · Udd Studio"
+                data-ttl="Udd Studio Showcase"
+                data-src="https://cdn.shopify.com/videos/c/o/v/2020506566e8473db92afea0a2701ce0.mp4"
+                data-poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/Udd-poster.jpg"
+              >
+                Udd Studio
+              </button>
+              <button
+                class="ugc-vtab"
+                data-cat="Health and Wellness · Nutrealis Wellness"
+                data-ttl="Nutrealis Wellness Reel"
+                data-src="https://cdn.shopify.com/videos/c/o/v/96f06518b36c447487a6d4df35d118c1.mp4"
+                data-poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/Ninobello-poster.jpg"
+              >
+                Nutrealis
+              </button>
+              <button
+                class="ugc-vtab"
+                data-cat="Jewellery · Esme Crystals"
+                data-ttl="Esme Crystals Ad"
+                data-src="https://cdn.shopify.com/videos/c/o/v/3c980e0f8209498b90f5a0b4b872757a.mp4"
+                data-poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/Esme-poster.jpg"
+              >
+                Esme Crystals
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ugc-strip">
+        <div class="ugc-strip-row ugc-a" id="ugc-sr1"></div>
+        <div class="ugc-strip-row ugc-b" id="ugc-sr2"></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 SCOPE ============ -->
+    <section class="ugc-sec" id="ugc-scope">
+      <div class="ugc-wrap">
+        <div class="ugc-shead">
+          <div>
+            <div class="ugc-label">01 / Scope</div>
+          </div>
+          <div>
+            <h2 class="ugc-h2">
+              <span class="ugc-ml"><i>Six jobs.</i></span
+              ><span class="ugc-ml"
+                ><i class="ugc-soft">One Person Accountable.</i></span
+              >
+            </h2>
+            <p class="ugc-lede ugc-rv" data-d="2">
+              Most brands don't need more creators — they need someone owning
+              the part where creators, briefs, revisions, rights and deadlines
+              all have to line up at once.
+            </p>
+          </div>
+        </div>
+
+        <div class="ugc-scope">
+          <div class="ugc-sidx" id="ugc-sidx">
+            <button class="ugc-sitem on" data-i="0">
+              <span class="ugc-n">A01</span
+              ><span class="ugc-l">Creator sourcing &amp; vetting</span
+              ><span class="ugc-d"></span>
+            </button>
+            <button class="ugc-sitem" data-i="1">
+              <span class="ugc-n">A02</span
+              ><span class="ugc-l">Concepts &amp; hook writing</span
+              ><span class="ugc-d"></span>
+            </button>
+            <button class="ugc-sitem" data-i="2">
+              <span class="ugc-n">A03</span
+              ><span class="ugc-l">Contracts &amp; usage rights</span
+              ><span class="ugc-d"></span>
+            </button>
+            <button class="ugc-sitem" data-i="3">
+              <span class="ugc-n">A04</span><span class="ugc-l">Production chase</span
+              ><span class="ugc-d"></span>
+            </button>
+            <button class="ugc-sitem" data-i="4">
+              <span class="ugc-n">A05</span
+              ><span class="ugc-l">Edit &amp; ratio delivery</span
+              ><span class="ugc-d"></span>
+            </button>
+            <button class="ugc-sitem" data-i="5">
+              <span class="ugc-n">A06</span
+              ><span class="ugc-l">Performance read-back</span
+              ><span class="ugc-d"></span>
+            </button>
+          </div>
+
+          <div class="ugc-spanel" id="ugc-spanel">
+            <div class="ugc-sp on">
+              <div class="ugc-kv">A01 — Sourcing</div>
+              <h3 class="ugc-h3">We shortlist on fit, not follower count.</h3>
+              <p>
+                Creators are matched to your category, price point and on-camera
+                range. Every one shoots a paid sample before they join a slate,
+                so nobody's first delivery is also their audition.
+              </p>
+              <div class="ugc-facts">
+                <div>
+                  <div class="ugc-v">40+</div>
+                  <div class="ugc-k">Shortlisted per slate</div>
+                </div>
+                <div>
+                  <div class="ugc-v">3</div>
+                  <div class="ugc-k">Sample rounds</div>
+                </div>
+                <div>
+                  <div class="ugc-v">9</div>
+                  <div class="ugc-k">Categories covered</div>
+                </div>
+              </div>
+              <div class="ugc-own">
+                <span class="ugc-av"
+                  ><img
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=70"
+                    alt=""
+                    loading="lazy" /></span
+                >Owned by your producer, start to finish
+              </div>
+            </div>
+            <div class="ugc-sp">
+              <div class="ugc-kv">A02 — Concepts</div>
+              <h3 class="ugc-h3">Hooks written per concept, not per batch.</h3>
+              <p>
+                The first three seconds get drafted individually and kept as
+                variants of each other, so when one outperforms you learn
+                something instead of guessing which of six differences did it.
+              </p>
+              <div class="ugc-facts">
+                <div>
+                  <div class="ugc-v">4</div>
+                  <div class="ugc-k">Hooks per concept</div>
+                </div>
+                <div>
+                  <div class="ugc-v">2×</div>
+                  <div class="ugc-k">Angles per product</div>
+                </div>
+                <div>
+                  <div class="ugc-v">48h</div>
+                  <div class="ugc-k">Concept turnaround</div>
+                </div>
+              </div>
+              <div class="ugc-own">
+                <span class="ugc-av"
+                  ><img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&q=70"
+                    alt=""
+                    loading="lazy" /></span
+                >Written in-house, reviewed with you
+              </div>
+            </div>
+            <div class="ugc-sp">
+              <div class="ugc-kv">A03 — Rights</div>
+              <h3 class="ugc-h3">Licences cleared before shoot day.</h3>
+              <p>
+                Paid-media rights, whitelisting permission and renewal dates are
+                signed before a camera turns on — not chased once an asset is
+                already spending. Renewals get flagged 30 days out.
+              </p>
+              <div class="ugc-facts">
+                <div>
+                  <div class="ugc-v">12mo</div>
+                  <div class="ugc-k">Standard licence</div>
+                </div>
+                <div>
+                  <div class="ugc-v">30d</div>
+                  <div class="ugc-k">Renewal warning</div>
+                </div>
+                <div>
+                  <div class="ugc-v">0</div>
+                  <div class="ugc-k">Mid-flight takedowns</div>
+                </div>
+              </div>
+              <div class="ugc-own">
+                <span class="ugc-av"
+                  ><img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=70"
+                    alt=""
+                    loading="lazy" /></span
+                >Templates reviewed by counsel annually
+              </div>
+            </div>
+            <div class="ugc-sp">
+              <div class="ugc-kv">A04 — Production</div>
+              <h3 class="ugc-h3">Nothing waits on an unanswered message.</h3>
+              <p>
+                Shoot dates, product dispatch, reshoots and revision rounds are
+                tracked daily against the calendar. If a creator goes quiet, a
+                backup is already briefed rather than sourced from scratch.
+              </p>
+              <div class="ugc-facts">
+                <div>
+                  <div class="ugc-v">2</div>
+                  <div class="ugc-k">Backups per slot</div>
+                </div>
+                <div>
+                  <div class="ugc-v">24h</div>
+                  <div class="ugc-k">Response SLA</div>
+                </div>
+                <div>
+                  <div class="ugc-v">96%</div>
+                  <div class="ugc-k">On-time delivery</div>
+                </div>
+              </div>
+              <div class="ugc-own">
+                <span class="ugc-av"
+                  ><img
+                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=70"
+                    alt=""
+                    loading="lazy" /></span
+                >Daily standup on active slates
+              </div>
+            </div>
+            <div class="ugc-sp">
+              <div class="ugc-kv">A05 — Delivery</div>
+              <h3 class="ugc-h3">Files land ready to upload.</h3>
+              <p>
+                Raw plus cut, in 9:16, 4:5 and 1:1, captioned and named to your
+                ad account's convention. Nothing needs renaming, re-cropping or
+                re-captioning between the folder and the campaign.
+              </p>
+              <div class="ugc-facts">
+                <div>
+                  <div class="ugc-v">3</div>
+                  <div class="ugc-k">Ratios per asset</div>
+                </div>
+                <div>
+                  <div class="ugc-v">2</div>
+                  <div class="ugc-k">Caption styles</div>
+                </div>
+                <div>
+                  <div class="ugc-v">100%</div>
+                  <div class="ugc-k">Raw footage included</div>
+                </div>
+              </div>
+              <div class="ugc-own">
+                <span class="ugc-av"
+                  ><img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=60&q=70"
+                    alt=""
+                    loading="lazy" /></span
+                >Delivered to your drive, not a portal
+              </div>
+            </div>
+            <div class="ugc-sp">
+              <div class="ugc-kv">A06 — Read-back</div>
+              <h3 class="ugc-h3">The next brief starts from the last result.</h3>
+              <p>
+                Two weeks post-launch we read hook retention and thumb-stop from
+                your ad account, then brief the following slate off what
+                actually held attention — not off a blank page.
+              </p>
+              <div class="ugc-facts">
+                <div>
+                  <div class="ugc-v">14d</div>
+                  <div class="ugc-k">Post-launch read</div>
+                </div>
+                <div>
+                  <div class="ugc-v">3s</div>
+                  <div class="ugc-k">Retention window</div>
+                </div>
+                <div>
+                  <div class="ugc-v">1</div>
+                  <div class="ugc-k">Page, not a deck</div>
+                </div>
+              </div>
+              <div class="ugc-own">
+                <span class="ugc-av"
+                  ><img
+                    src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=70"
+                    alt=""
+                    loading="lazy" /></span
+                >Read from your account, shared as-is
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 CADENCE ============ -->
+    <div class="ugc-dark" id="ugc-process">
+      <section class="ugc-sec">
+        <div class="ugc-wrap">
+          <div class="ugc-shead">
+            <div>
+              <div class="ugc-label">02 / Cadence</div>
+            </div>
+            <div>
+              <h2 class="ugc-h2">
+                <span class="ugc-ml"><i>Four Weeks In,</i></span
+                ><span class="ugc-ml"
+                  ><i class="ugc-soft">Four Weeks Out.</i></span
+                >
+              </h2>
+              <p class="ugc-lede ugc-rv" data-d="2">
+                The same loop every month. Two of these weeks need something
+                from you — the other two don't. Here's exactly which.
+              </p>
+            </div>
+          </div>
+
+          <div class="ugc-cad">
+            <div class="ugc-cad-dial">
+              <div class="ugc-dialwrap">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="ugc-dial-tr" cx="50" cy="50" r="42"></circle>
+                  <circle
+                    class="ugc-dial-pg"
+                    id="ugc-dialpg"
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    stroke-dasharray="263.9"
+                    stroke-dashoffset="263.9"
+                  ></circle>
+                  <line
+                    class="ugc-dial-tick"
+                    data-t="0"
+                    x1="50"
+                    y1="4"
+                    x2="50"
+                    y2="12"
+                  ></line>
+                  <line
+                    class="ugc-dial-tick"
+                    data-t="1"
+                    x1="96"
+                    y1="50"
+                    x2="88"
+                    y2="50"
+                  ></line>
+                  <line
+                    class="ugc-dial-tick"
+                    data-t="2"
+                    x1="50"
+                    y1="96"
+                    x2="50"
+                    y2="88"
+                  ></line>
+                  <line
+                    class="ugc-dial-tick"
+                    data-t="3"
+                    x1="4"
+                    y1="50"
+                    x2="12"
+                    y2="50"
+                  ></line>
+                </svg>
+                <div class="ugc-dial-c">
+                  <div class="ugc-wk" id="ugc-dialwk">Week</div>
+                  <div class="ugc-no" id="ugc-dialno">01</div>
+                  <div class="ugc-of">of four</div>
+                </div>
+              </div>
+              <div class="ugc-cad-note">
+                <b id="ugc-dialside">Needs 40 minutes from you</b>
+                <span id="ugc-dialtxt"
+                  >A kickoff call and a product list. After that the week runs
+                  without you.</span
+                >
+              </div>
+            </div>
+
+            <div>
+              <div class="ugc-cad-line" id="ugc-cadline">
+                <article
+                  class="ugc-crow on"
+                  data-i="0"
+                  data-side="Needs 40 minutes from you"
+                  data-txt="A kickoff call and a product list. After that the week runs without you."
+                >
+                  <div class="ugc-stamp">
+                    <div class="ugc-w">Week</div>
+                    <div class="ugc-d">01</div>
+                  </div>
+                  <div class="ugc-body">
+                    <h3 class="ugc-ttl">Slate &amp; concept lock</h3>
+                    <p class="ugc-txt">
+                      You send products, past winners, and any claim we can't
+                      legally make. We come back with a creator slate and a
+                      concept board — angle, hook, format, and who shoots it.
+                    </p>
+                    <div class="ugc-split">
+                      <div class="ugc-sc ugc-you">
+                        <h6>You do</h6>
+                        <ul>
+                          <li>One 20-minute kickoff call</li>
+                          <li>Share past winners and claims to avoid</li>
+                          <li>Approve the concept board</li>
+                        </ul>
+                      </div>
+                      <div class="ugc-sc">
+                        <h6>We do</h6>
+                        <ul>
+                          <li>Shortlist 40+ creators, sample the top 8</li>
+                          <li>Draft angles and hooks per product</li>
+                          <li>Build the shoot calendar</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article
+                  class="ugc-crow"
+                  data-i="1"
+                  data-side="Nothing needed from you"
+                  data-txt="Briefs are out and shoots are running. You'll hear from us only if a product hasn't reached a creator."
+                >
+                  <div class="ugc-stamp">
+                    <div class="ugc-w">Week</div>
+                    <div class="ugc-d">02</div>
+                  </div>
+                  <div class="ugc-body">
+                    <h3 class="ugc-ttl">Briefs out, shoots live</h3>
+                    <p class="ugc-txt">
+                      Each creator gets a written brief with the hook line, shot
+                      list and what not to say. Products ship, dates confirm,
+                      and we hold the calendar so you don't have to.
+                    </p>
+                    <div class="ugc-split">
+                      <div class="ugc-sc ugc-you">
+                        <h6>You do</h6>
+                        <ul>
+                          <li>
+                            Nothing — unless a product needs dispatching from
+                            your warehouse
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="ugc-sc">
+                        <h6>We do</h6>
+                        <ul>
+                          <li>Write and send every brief</li>
+                          <li>Confirm shoot dates, track dispatch</li>
+                          <li>Brief backups for any slot at risk</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article
+                  class="ugc-crow"
+                  data-i="2"
+                  data-side="Needs one review pass"
+                  data-txt="Cuts land in a shared folder. One pass of timestamped comments from you, then we run the revisions."
+                >
+                  <div class="ugc-stamp">
+                    <div class="ugc-w">Week</div>
+                    <div class="ugc-d">03</div>
+                  </div>
+                  <div class="ugc-body">
+                    <h3 class="ugc-ttl">One review round</h3>
+                    <p class="ugc-txt">
+                      Cuts land in a shared folder with timestamped comments.
+                      You leave notes in a single pass; we run revisions with
+                      creators directly and close the loop.
+                    </p>
+                    <div class="ugc-split">
+                      <div class="ugc-sc ugc-you">
+                        <h6>You do</h6>
+                        <ul>
+                          <li>One pass of comments on the folder</li>
+                          <li>Flag anything legal needs to see</li>
+                        </ul>
+                      </div>
+                      <div class="ugc-sc">
+                        <h6>We do</h6>
+                        <ul>
+                          <li>Run every revision with creators</li>
+                          <li>Collect signed usage licences</li>
+                          <li>Reshoot anything that misses the brief</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article
+                  class="ugc-crow"
+                  data-i="3"
+                  data-side="Nothing needed from you"
+                  data-txt="Files land ready to upload. Two weeks after launch we read what held attention and brief the next slate off it."
+                >
+                  <div class="ugc-stamp">
+                    <div class="ugc-w">Week</div>
+                    <div class="ugc-d">04</div>
+                  </div>
+                  <div class="ugc-body">
+                    <h3 class="ugc-ttl">Delivery &amp; read-back</h3>
+                    <p class="ugc-txt">
+                      Final files arrive named, captioned and cut to ratio. Two
+                      weeks post-launch we read retention from your account,
+                      then the next slate gets briefed off the result — not off
+                      a blank page.
+                    </p>
+                    <div class="ugc-split">
+                      <div class="ugc-sc ugc-you">
+                        <h6>You do</h6>
+                        <ul>
+                          <li>Nothing — upload when you're ready</li>
+                          <li>Read a one-page summary if you want to</li>
+                        </ul>
+                      </div>
+                      <div class="ugc-sc">
+                        <h6>We do</h6>
+                        <ul>
+                          <li>Deliver cuts, raw footage and captions</li>
+                          <li>Read hook retention and thumb-stop</li>
+                          <li>Draft next month's slate from the result</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="ugc-cad-end ugc-rv">
+                <div class="ugc-lp">
+                  Then it starts again — with a shorter brief, because we
+                  already know what worked.
+                </div>
+                <a href="contact.html" target="_blank" class="ugc-btn ugc-btn--ghost"
+                  >Get a quote <span class="ugc-btn__arrow">→</span></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 03 NUMBERS ============ -->
+    <section class="ugc-sec">
+      <div class="ugc-wrap">
+        <div class="ugc-shead">
+          <div>
+            <div class="ugc-label">03 / Record</div>
+          </div>
+          <h2 class="ugc-h2">
+            <span class="ugc-ml"><i>Volume Matters —</i></span
+            ><span class="ugc-ml"
+              ><i class="ugc-soft">But Only What Ships.</i></span
+            >
+          </h2>
+        </div>
+        <div class="ugc-nums">
+          <div class="ugc-num ugc-rv">
+            <div class="ugc-v">
+              <span class="ugc-ct" data-to="4200" data-sep="1">0</span
+              ><span class="ugc-sf">+</span>
+            </div>
+            <div class="ugc-k">Creator assets delivered</div>
+          </div>
+          <div class="ugc-num ugc-rv" data-d="1">
+            <div class="ugc-v">
+              <span class="ugc-ct" data-to="180">0</span><span class="ugc-sf">+</span>
+            </div>
+            <div class="ugc-k">Brands managed across D2C and retail</div>
+          </div>
+          <div class="ugc-num ugc-rv" data-d="2">
+            <div class="ugc-v">
+              <span class="ugc-ct" data-to="14">0</span><span class="ugc-sf">d</span>
+            </div>
+            <div class="ugc-k">Median turnaround, brief to first cut</div>
+          </div>
+          <div class="ugc-num ugc-rv" data-d="3">
+            <div class="ugc-v">
+              <span class="ugc-ct" data-to="92">0</span><span class="ugc-sf">%</span>
+            </div>
+            <div class="ugc-k">Assets approved in the first review round</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 WORK ============ -->
+    <div class="ugc-dark" id="ugc-work">
+      <section class="ugc-sec">
+        <div class="ugc-wrap">
+          <div class="ugc-shead">
+            <div>
+              <div class="ugc-label">04 / Selected work</div>
+            </div>
+            <h2 class="ugc-h2">
+              <span class="ugc-ml"><i>Assets that ran,</i></span
+              ><span class="ugc-ml"
+                ><i class="ugc-soft">and what they moved.</i></span
+              >
+            </h2>
+          </div>
+        </div>
+
+        <div class="ugc-rail" id="ugc-rail">
+          <div class="ugc-rail-move" id="ugc-railmove"></div>
+        </div>
+
+        <div class="ugc-wrap ugc-railctl">
+          <div class="ugc-caps ugc-rv">Swipe or use arrows · click to open the case</div>
+          <div class="ugc-railbtns ugc-rv" data-d="1">
+            <button class="ugc-rbtn" id="ugc-rprev" aria-label="Scroll left">←</button>
+            <button class="ugc-rbtn" id="ugc-rnext" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 05 CLIENTS ============ -->
+    <section class="ugc-sec ugc-warm" id="ugc-voices">
+      <div class="ugc-wrap">
+        <div class="ugc-shead">
+          <div>
+            <div class="ugc-label">05 / Clients</div>
+          </div>
+          <div>
+            <h2 class="ugc-h2">
+              <span class="ugc-ml"><i>What Changed</i></span
+              ><span class="ugc-ml"><i class="ugc-soft">On Their Side.</i></span>
+            </h2>
+            <p class="ugc-lede ugc-rv" data-d="2">
+              Four clients, in their own words. Tap any one to play with sound.
+            </p>
+          </div>
+        </div>
+
+        <div class="ugc-vc ugc-rv" id="ugc-vc">
+          <div class="ugc-vc-view" id="ugc-vcview">
+            <div class="ugc-vc-move" id="ugc-vcmove">
+              <article class="ugc-vt" data-i="0">
+                <div class="ugc-vt-med">
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/pooja-ps.png"
+                  >
+                    <source
+                      src="https://cdn.shopify.com/videos/c/o/v/4a803f50587d41db9a78c9f3cd1c4ec8.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <div class="ugc-grade"></div>
+                  <span class="ugc-vt-cat">Fashion</span>
+                  <span class="ugc-vt-dur">0:48</span>
+                  <button
+                    class="ugc-vt-play"
+                    aria-label="Play testimonial from Founder"
+                  >
+                    &#9654;
+                  </button>
+                  <button class="ugc-vt-sound" aria-label="Unmute">&#9834;</button>
+                  <div class="ugc-vt-line"><i></i></div>
+                </div>
+                <div class="ugc-vt-cap">
+                  <div class="ugc-by">
+                    <span
+                      ><span class="ugc-nm">Dr. Pooja Malhotra</span
+                      ><br><span class="ugc-rl">Founder</span></span
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="ugc-vt" data-i="1">
+                <div class="ugc-vt-med">
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/aayushi.png"
+                  >
+                    <source
+                      src="https://cdn.shopify.com/videos/c/o/v/3919a0774ab744acb272b5fb46764f3b.mov"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <div class="ugc-grade"></div>
+                  <span class="ugc-vt-cat">Fashion</span>
+                  <span class="ugc-vt-dur">1:12</span>
+                  <button
+                    class="ugc-vt-play"
+                    aria-label="Play testimonial from Founder"
+                  >
+                    &#9654;
+                  </button>
+                  <button class="ugc-vt-sound" aria-label="Unmute">&#9834;</button>
+                  <div class="ugc-vt-line"><i></i></div>
+                </div>
+                <div class="ugc-vt-cap">
+                  <div class="ugc-by">
+                    <span
+                      ><span class="ugc-nm">Aayushi Jain</span
+                      ><br><span class="ugc-rl">Founder</span></span
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="ugc-vt" data-i="2">
+                <div class="ugc-vt-med">
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/adib_rais.png"
+                  >
+                    <source
+                      src="https://cdn.shopify.com/videos/c/o/v/d7649d4dc9ff4f20974fe9862cb263a3.mov"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <div class="ugc-grade"></div>
+                  <span class="ugc-vt-cat">Fashion</span>
+                  <span class="ugc-vt-dur">0:56</span>
+                  <button
+                    class="ugc-vt-play"
+                    aria-label="Play testimonial from Founder"
+                  >
+                    &#9654;
+                  </button>
+                  <button class="ugc-vt-sound" aria-label="Unmute">&#9834;</button>
+                  <div class="ugc-vt-line"><i></i></div>
+                </div>
+                <div class="ugc-vt-cap">
+                  <div class="ugc-by">
+                    <span
+                      ><span class="ugc-nm">Adeeb Rais</span
+                      ><br><span class="ugc-rl">Founder-Actor-Director, Love A Lot</span></span
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="ugc-vt" data-i="3">
+                <div class="ugc-vt-med">
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster="https://cdn.shopify.com/s/files/1/0522/6178/1673/files/yuti.png"
+                  >
+                    <source
+                      src="https://cdn.shopify.com/videos/c/o/v/4a803f50587d41db9a78c9f3cd1c4ec8.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <div class="ugc-grade"></div>
+                  <span class="ugc-vt-cat">Fashion</span>
+                  <span class="ugc-vt-dur">1:04</span>
+                  <button
+                    class="ugc-vt-play"
+                    aria-label="Play testimonial from Founder"
+                  >
+                    &#9654;
+                  </button>
+                  <button class="ugc-vt-sound" aria-label="Unmute">&#9834;</button>
+                  <div class="ugc-vt-line"><i></i></div>
+                </div>
+                <div class="ugc-vt-cap">
+                  <div class="ugc-by">
+                    <span
+                      ><span class="ugc-nm">Yuti Edward</span
+                      ><br><span class="ugc-rl">Founder, Udd Studio</span></span
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="ugc-vc-foot">
+            <div class="ugc-vc-track" id="ugc-vctrack">
+              <span class="ugc-vc-seg on"></span><span class="ugc-vc-seg"></span
+              ><span class="ugc-vc-seg"></span><span class="ugc-vc-seg"></span>
+            </div>
+            <div class="ugc-vc-hint">Drag or use arrows</div>
+            <div class="ugc-vc-nav">
+              <span class="ugc-vc-count" id="ugc-vccount">01 / 04</span>
+              <span class="ugc-vc-arrows">
+                <button class="ugc-vabtn" id="ugc-vcprev" aria-label="Previous">
+                  &#8592;
+                </button>
+                <button class="ugc-vabtn" id="ugc-vcnext" aria-label="Next">
+                  &#8594;
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 WHAT LANDS ============ -->
+    <div class="ugc-dark">
+      <section class="ugc-sec">
+        <div class="ugc-wrap">
+          <div class="ugc-shead">
+            <div>
+              <div class="ugc-label">06 / Delivery</div>
+            </div>
+            <div>
+              <h2 class="ugc-h2">
+                <span class="ugc-ml"><i>What Actually Lands</i></span
+                ><span class="ugc-ml"
+                  ><i class="ugc-soft">In Your Folder.</i></span
+                >
+              </h2>
+              <p class="ugc-lede ugc-rv" data-d="2">
+                Every slate delivers the same package, so nobody on your side
+                has to ask what's included this month.
+              </p>
+            </div>
+          </div>
+          <div class="ugc-deliver">
+            <div class="ugc-dcell ugc-rv">
+              <div class="ugc-ic">01</div>
+              <div class="ugc-t">Edited cuts</div>
+              <div class="ugc-s">
+                Colour-matched, captioned, cut to 9:16, 4:5 and 1:1.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv" data-d="1">
+              <div class="ugc-ic">02</div>
+              <div class="ugc-t">Raw footage</div>
+              <div class="ugc-s">
+                Every take, unedited, so your team can recut later.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv" data-d="2">
+              <div class="ugc-ic">03</div>
+              <div class="ugc-t">Hook variants</div>
+              <div class="ugc-s">
+                Alternate openers on the same body, ready to test.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv" data-d="3">
+              <div class="ugc-ic">04</div>
+              <div class="ugc-t">Signed licences</div>
+              <div class="ugc-s">
+                Usage terms and expiry dates, one PDF per creator.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv">
+              <div class="ugc-ic">05</div>
+              <div class="ugc-t">Caption files</div>
+              <div class="ugc-s">
+                Burned-in and .srt, in English plus one regional language.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv" data-d="1">
+              <div class="ugc-ic">06</div>
+              <div class="ugc-t">Naming convention</div>
+              <div class="ugc-s">
+                Files named to your ad account so uploads need no renaming.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv" data-d="2">
+              <div class="ugc-ic">07</div>
+              <div class="ugc-t">Thumbnail frames</div>
+              <div class="ugc-s">
+                Three stills pulled per asset for static and carousel use.
+              </div>
+            </div>
+            <div class="ugc-dcell ugc-rv" data-d="3">
+              <div class="ugc-ic">08</div>
+              <div class="ugc-t">Read-back page</div>
+              <div class="ugc-s">
+                One page on what held attention. Not a forty-slide deck.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 07 FAQ ============ -->
+    <section class="ugc-sec" id="ugc-faq">
+      <div class="ugc-wrap">
+        <div class="ugc-shead">
+          <div>
+            <div class="ugc-label">07 / Questions</div>
+          </div>
+          <h2 class="ugc-h2">
+            <span class="ugc-ml"><i>Answered Before You Ask.</i></span
+          >
+          </h2>
+        </div>
+        <div class="ugc-rv" data-d="1">
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              Do we own the footage after delivery?<span class="ugc-pm"></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                You own the delivered cuts and the raw files outright. What
+                varies is the creator's usage licence for paid media — twelve
+                months is standard, and perpetual rights can be bought per
+                creator at booking. Organic reposting on your own channels is
+                unrestricted.
+              </div>
+            </div>
+          </div>
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              What if a creator's footage doesn't work?<span class="ugc-pm"></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                Every asset includes one revision round. If a cut still misses
+                after revisions, we reshoot with a different creator at no cost
+                — the brief was ours, so the miss is ours. Reshoots caused by a
+                changed brief on your side get quoted separately.
+              </div>
+            </div>
+          </div>
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              Can you work with creators we already use?<span class="ugc-pm"></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                Yes. We take over briefing, scheduling, contracts and revisions
+                for creators already on your roster and blend them into the same
+                slate as new ones. Their rates stay whatever you agreed — we
+                manage the relationship rather than re-negotiate it.
+              </div>
+            </div>
+          </div>
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              Do you run the ads too, or only make the content?<span
+                class="ugc-pm"
+              ></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                We deliver edit-ready assets and read performance back from
+                whichever ad account they run in. Media buying is a separate
+                engagement — plenty of clients keep it in house and use the
+                read-back to brief the next slate themselves.
+              </div>
+            </div>
+          </div>
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              How much of our time does this actually take?<span
+                class="ugc-pm"
+              ></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                Roughly two hours a month: a kickoff call, one pass of comments
+                on the review folder, and a look at the read-back. Everything
+                between those three points sits with the producer running your
+                slate.
+              </div>
+            </div>
+          </div>
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              How soon can a slate start?<span class="ugc-pm"></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                We open a new slate roughly every fortnight. From signed brief
+                to first cut in your folder is fourteen days at median —
+                sourcing runs in parallel with concept lock, so the calendar
+                never waits on casting.
+              </div>
+            </div>
+          </div>
+          <div class="ugc-fq">
+            <button class="ugc-fq-q" aria-expanded="false">
+              What does it cost?<span class="ugc-pm"></span>
+            </button>
+            <div class="ugc-fq-a">
+              <div class="ugc-in">
+                Cost moves with creator rates in your category, how long you
+                need the usage rights, and whether you need regional language
+                variants — so an average would mislead more than it helps. Tell
+                us the product and the spend you're working with, and you'll
+                have a real number in two working days.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 CTA ============ -->
+    <div class="ugc-dark" id="ugc-contact">
+      <div class="ugc-cta">
+        <div class="ugc-wrap ugc-cta-h">
+          <div class="ugc-label">
+            Next slate opens in 9 days
+          </div>
+          <h2 class="ugc-h2">
+            <span class="ugc-ml"><i>Send one product.</i></span>
+            <span class="ugc-ml"><i class="ugc-soft">Get a slate back.</i></span>
+          </h2>
+          <p
+            class="ugc-lede ugc-rv"
+            data-d="2"
+          >
+            A 20-minute call, a concept board within three days, a quote in two.
+            No commitment until you've seen all three.
+          </p>
+          <div class="ugc-actions">
+                <a href="contact.html" target="_blank" class="ugc-btn ugc-btn--solid">GET A QUOTE</a>
+                <a href="#ugc-work" class="ugc-btn ugc-btn--ghost">SEE OUR WORK</a>
+            </div>
+        </div>
+      </div>
+    </div>
+    </main>
+
+    <div id="footer-container"></div>
+     <script src="footer.js" defer></script>
+
+    <script src="ugc-management.js" defer></script>
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
+  </body>
+</html>

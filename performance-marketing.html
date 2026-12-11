@@ -1,0 +1,3131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Performance Marketing</title>
+    <meta
+      name="claude:search"
+      content="Performance marketing service page v7: campaign canvas hero, the growth gap (attention, the gap, sustainable growth — one image story), orbital growth engine, editorial service index, inside the commerce experience (pinned storefront from ad to order), the advertising editorial (one dominant ad creative, two supporting), the conversion lens, performance intelligence (one illustrative analytics report), engagement timeline, industries, FAQ, closing CTA. GSAP + ScrollTrigger, monochrome."
+    />
+    <!-- PREVIEW WRAPPER ONLY — on your site, load the CSS and the three scripts, then paste the <main class="pm-page"> block. -->
+    <link
+      rel="preload"
+      href="assets/fonts/GeneralSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="performance-marketing.css" />
+  </head>
+  <body style="margin: 0">
+    <!-- =====================================================================
+     PM · Performance Marketing — v3 (ten experiences)
+     Everything lives inside .pm-page; every class and id uses pm-.
+     Scripts: assets/vendor/gsap.min.js, assets/vendor/ScrollTrigger.min.js,
+     pm-service.js — all deferred. The page is complete without them.
+     ===================================================================== -->
+    <main class="pm-page" id="pm-page">
+      <script>
+        document.getElementById("pm-page").classList.add("pm-intro");
+      </script>
+      <script src="header.js" data-page="home" defer></script>
+
+      <nav class="pm-rail" aria-label="Page sections" data-pm-rail>
+        <ol>
+          <li>
+            <a href="#pm-hero" data-pm-rail-link><span>Opening</span></a>
+          </li>
+          <li>
+            <a href="#pm-problem" data-pm-rail-link
+              ><span>The real problem</span></a
+            >
+          </li>
+          <li>
+            <a href="#pm-engine" data-pm-rail-link
+              ><span>Growth engine</span></a
+            >
+          </li>
+          <li>
+            <a href="#pm-services" data-pm-rail-link><span>What we do</span></a>
+          </li>
+          <li>
+            <a href="#pm-shopify" data-pm-rail-link><span>Shopify</span></a>
+          </li>
+          <li>
+            <a href="#pm-studio" data-pm-rail-link
+              ><span>Creative strategy</span></a
+            >
+          </li>
+          <li>
+            <a href="#pm-scope" data-pm-rail-link><span>Conversion</span></a>
+          </li>
+          <li>
+            <a href="#pm-data" data-pm-rail-link><span>Measurement</span></a>
+          </li>
+          <li>
+            <a href="#pm-work" data-pm-rail-link><span>How we work</span></a>
+          </li>
+          <li>
+            <a href="#pm-final" data-pm-rail-link><span>Next step</span></a>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- 01 · OPENING — the campaign canvas ================================ -->
+      <!-- Built from Udd Studio, a Messold client: the video is a capture of uddstudio.com, the creative is their product photography. -->
+      <section
+        class="pm-hero"
+        id="pm-hero"
+        data-pm-bg="light"
+        data-pm-chapter="Opening"
+        aria-labelledby="pm-hero-title"
+      >
+        <div class="pm-wrap pm-hero__intro">
+          <p class="pm-label" data-pm-intro>
+            <span class="pm-label__num">01</span
+            ><span>Performance marketing</span>
+          </p>
+          <h1
+            class="pm-hero__title"
+            id="pm-hero-title"
+            data-pm-intro
+            data-pm-words
+          >
+            Performance marketing, with growth at its core.
+          </h1>
+          <div class="pm-hero__aside">
+            <p class="pm-hero__copy" data-pm-intro>
+              From the first impression to the final purchase, we connect
+              strategy, creative, media and commerce to make every marketing
+              decision work harder.
+            </p>
+            <div class="pm-hero__ctas" data-pm-intro>
+              <a
+                class="pm-cta"
+                id="pm-hero-cta-approach"
+                href="#pm-engine"
+                data-pm-magnetic
+                ><span class="pm-cta__text">Explore our approach</span
+                ><span class="pm-arrow" aria-hidden="true"
+                  ><svg viewBox="0 0 20 20">
+                    <path d="M3 10h13M11 5l5 5-5 5" /></svg></span
+              ></a>
+              <a class="pm-link" id="pm-hero-cta-talk" href="#pm-final"
+                ><span>Let&#8217;s talk growth</span
+                ><span class="pm-arrow" aria-hidden="true"
+                  ><svg viewBox="0 0 20 20">
+                    <path d="M3 10h13M11 5l5 5-5 5" /></svg></span
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="pm-canvas" data-pm-canvas>
+          <div class="pm-canvas__stage" data-pm-canvas-stage>
+            <div class="pm-canvas__grain" aria-hidden="true"></div>
+            <div class="pm-canvas__inner pm-wrap">
+              <figure
+                class="pm-canvas__store"
+                data-pm-intro
+                data-pm-canvas-store
+              >
+                <div class="pm-canvas__bar" aria-hidden="true">
+                  <span>uddstudio.com/collections/all</span
+                  ><em>?utm_source=paid_social</em>
+                </div>
+                <div class="pm-canvas__screen">
+                  <video
+                    class="pm-canvas__video"
+                    data-pm-video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="assets/video/udd-poster.webp"
+                    aria-label="The Udd Studio storefront scrolling through its seasonal banners, categories and stylist's pick"
+                  >
+                    <source src="assets/video/udd.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption class="pm-canvas__tag pm-canvas__tag--store">
+                  <i></i>Storefront
+                </figcaption>
+              </figure>
+              <figure class="pm-canvas__ad" data-pm-intro data-pm-canvas-ad>
+                <div class="pm-canvas__adimg">
+                  <img
+                    src="assets/img/udd-sapphire.webp"
+                    alt="Ad creative built from Udd Studio product photography: the Sapphire saree"
+                    width="800"
+                    height="1000"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+                <div class="pm-canvas__adcopy" aria-hidden="true">
+                  <small>Udd Studio · Sponsored</small
+                  ><b>Art that lives on, in every thread.</b
+                  ><span>Shop sarees</span>
+                </div>
+                <figcaption class="pm-canvas__tag"><i></i>Creative</figcaption>
+              </figure>
+              <div class="pm-canvas__signal" data-pm-intro aria-hidden="true">
+                <svg viewBox="0 0 120 40">
+                  <path
+                    d="M0 30 C 12 30 14 10 26 10 S 40 34 52 34 S 66 6 78 6 S 92 26 104 26 S 116 18 120 18"
+                    pathLength="1"
+                  />
+                </svg>
+                <span><i></i>Campaign signal · prospecting</span>
+              </div>
+              <div class="pm-canvas__event" data-pm-intro aria-hidden="true">
+                <span class="pm-canvas__eventdot"></span>
+                <div>
+                  <b>purchase</b><small>Order #1042 · recorded once</small>
+                </div>
+              </div>
+              <svg
+                class="pm-canvas__path"
+                viewBox="0 0 1000 500"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  data-pm-canvas-path
+                  d="M215 395 C 270 395, 280 300, 330 300 L 820 300 C 860 300, 860 365, 905 365"
+                />
+              </svg>
+              <span
+                class="pm-canvas__pulse"
+                data-pm-canvas-pulse
+                aria-hidden="true"
+              ></span>
+            </div>
+          </div>
+          <!-- <p class="pm-wrap pm-canvas__note" data-pm-fade>
+            Illustrative composition · built from Udd Studio&#8217;s live store
+            and product photography
+          </p> -->
+        </div>
+      </section>
+      <!-- 02 · THE GROWTH GAP — attention, the gap, sustainable growth ====== -->
+      <section
+        class="pm-problem pm-dark"
+        id="pm-problem"
+        data-pm-bg="dark"
+        data-pm-chapter="The real problem"
+        aria-labelledby="pm-problem-title"
+      >
+        <div class="pm-grain" aria-hidden="true"></div>
+        <div class="pm-gg" data-pm-gg>
+          <div class="pm-wrap pm-gg__inner">
+            <div class="pm-gg__text">
+              <p class="pm-label" data-pm-fade>
+                <span class="pm-label__num">02</span
+                ><span>The real problem</span>
+              </p>
+              <h2 class="pm-gg__title" id="pm-problem-title" data-pm-words>
+                Traffic is easy to buy.<br />Sustainable growth<br />is harder
+                to build.
+              </h2>
+              <p class="pm-gg__copy" data-pm-fade>
+                Generating traffic is only the beginning. Sustainable growth
+                comes from connecting the decisions that influence the entire
+                customer journey.
+              </p>
+              <ol
+                class="pm-gg__steps"
+                aria-label="From attention to sustainable growth"
+              >
+                <li class="pm-gg__step" data-pm-gg-step="0">
+                  <span>01</span><b>Attention</b>
+                  <p>
+                    A campaign launches, reaches its audience and starts
+                    generating traffic.
+                  </p>
+                </li>
+                <li class="pm-gg__step" data-pm-gg-step="1">
+                  <span>02</span><b>The gap</b>
+                  <p>
+                    Visitors arrive — but the page, the offer and the purchase
+                    don&#8217;t pick up where the ad left off.
+                  </p>
+                </li>
+                <li class="pm-gg__step pm-is-active" data-pm-gg-step="2">
+                  <span>03</span><b>Sustainable growth</b>
+                  <p>
+                    Every decision connected, from the first plan to the next
+                    improvement.
+                  </p>
+                </li>
+              </ol>
+            </div>
+            <div class="pm-gg__visual" data-pm-gg-visual>
+              <div
+                class="pm-gg__frame"
+                data-pm-gg-frame
+                role="img"
+                aria-label="Illustrative campaign built from the Kraftsmiths store: an ad generates traffic, the journey fragments between ad and store, then strategy, creative, acquisition, storefront, conversion and optimisation come together as one experience."
+              >
+                <div class="pm-gg__slices" data-pm-gg-slices aria-hidden="true">
+                  <span class="pm-gg__slice" style="--k: 0"
+                    ><img
+                      src="assets/img/kraftsmiths-hero.webp"
+                      alt=""
+                      width="1800"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="pm-gg__slice" style="--k: 1"
+                    ><img
+                      src="assets/img/kraftsmiths-hero.webp"
+                      alt=""
+                      width="1800"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="pm-gg__slice" style="--k: 2"
+                    ><img
+                      src="assets/img/kraftsmiths-hero.webp"
+                      alt=""
+                      width="1800"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="pm-gg__slice" style="--k: 3"
+                    ><img
+                      src="assets/img/kraftsmiths-hero.webp"
+                      alt=""
+                      width="1800"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="pm-gg__slice" style="--k: 4"
+                    ><img
+                      src="assets/img/kraftsmiths-hero.webp"
+                      alt=""
+                      width="1800"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="pm-gg__slice" style="--k: 5"
+                    ><img
+                      src="assets/img/kraftsmiths-hero.webp"
+                      alt=""
+                      width="1800"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                  /></span>
+                </div>
+                <div class="pm-gg__store" data-pm-gg-store aria-hidden="true">
+                  <p class="pm-gg__nav">
+                    <span>Shop</span><span>Collections</span><b>KRAFTSMITHS</b
+                    ><span>Search</span><span>Cart</span>
+                  </p>
+                  <div class="pm-gg__buy">
+                    <small>Meera Jadau &amp; Pearl Choker Set</small>
+                    <p>Regal pearls.</p>
+                    <span>Add to cart — ₹3,999</span>
+                  </div>
+                </div>
+                <div class="pm-gg__ad" data-pm-gg-ad aria-hidden="true">
+                  <p class="pm-gg__adtop">
+                    <i>K</i><b>Kraftsmiths</b><small>Sponsored</small>
+                  </p>
+                  <p class="pm-gg__adline">Regal<br />pearls.</p>
+                  <p class="pm-gg__adfoot">
+                    <span>Meera Jadau &amp; Pearl Choker Set</span
+                    ><em>Shop now</em>
+                  </p>
+                </div>
+                <ul class="pm-gg__tags" aria-hidden="true">
+                  <li class="pm-gg__tag pm-gg__tag--a">
+                    <i></i>Campaign launched
+                  </li>
+                  <li class="pm-gg__tag pm-gg__tag--b">
+                    <i></i>Audience reached
+                  </li>
+                  <li class="pm-gg__tag pm-gg__tag--c">
+                    <i></i>Traffic generated
+                  </li>
+                </ul>
+                <ol class="pm-gg__parts" aria-label="Sustainable growth">
+                  <li class="pm-gg__part" style="--k: 0">
+                    <span>01</span>Strategy
+                  </li>
+                  <li class="pm-gg__part" style="--k: 1">
+                    <span>02</span>Creative
+                  </li>
+                  <li class="pm-gg__part" style="--k: 2">
+                    <span>03</span>Acquisition
+                  </li>
+                  <li class="pm-gg__part" style="--k: 3">
+                    <span>04</span>Storefront
+                  </li>
+                  <li class="pm-gg__part" style="--k: 4">
+                    <span>05</span>Conversion
+                  </li>
+                  <li class="pm-gg__part" style="--k: 5">
+                    <span>06</span>Optimisation
+                  </li>
+                </ol>
+              </div>
+              <p class="pm-gg__foot">
+                Illustrative · built from the Kraftsmiths store
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 03 · THE PERFORMANCE GROWTH ENGINE — orbital system ============== -->
+      <section
+        class="pm-engine"
+        id="pm-engine"
+        data-pm-bg="light"
+        data-pm-chapter="Growth engine"
+        aria-labelledby="pm-engine-title"
+      >
+        <div class="pm-engine__pin" data-pm-engine>
+          <div class="pm-wrap pm-engine__layout">
+            <div class="pm-engine__head">
+              <p class="pm-label" data-pm-fade>
+                <span class="pm-label__num">03</span
+                ><span>The growth engine</span>
+              </p>
+              <h2 class="pm-h2" id="pm-engine-title" data-pm-words>
+                Growth isn&#8217;t one activity. It&#8217;s a connected system.
+              </h2>
+            </div>
+            <div class="pm-orbit" data-pm-orbit>
+              <svg
+                class="pm-orbit__svg"
+                viewBox="0 0 600 600"
+                aria-hidden="true"
+              >
+                <g class="pm-orbit__ticks">
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(0 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(3 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(6 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(9 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(12 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(15 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(18 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(21 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(24 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(27 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(30 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(33 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(36 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(39 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(42 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(45 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(48 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(51 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(54 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(57 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(60 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(63 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(66 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(69 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(72 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(75 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(78 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(81 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(84 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(87 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(90 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(93 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(96 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(99 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(102 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(105 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(108 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(111 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(114 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(117 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(120 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(123 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(126 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(129 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(132 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(135 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(138 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(141 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(144 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(147 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(150 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(153 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(156 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(159 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(162 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(165 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(168 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(171 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(174 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(177 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(180 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(183 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(186 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(189 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(192 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(195 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(198 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(201 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(204 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(207 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(210 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(213 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(216 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(219 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(222 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(225 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(228 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(231 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(234 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(237 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(240 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(243 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(246 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(249 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(252 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(255 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(258 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(261 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(264 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(267 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(270 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(273 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(276 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(279 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(282 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(285 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(288 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(291 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(294 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(297 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(300 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(303 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(306 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(309 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(312 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(315 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(318 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(321 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(324 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(327 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(330 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(333 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(336 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(339 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(342 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="58"
+                    transform="rotate(345 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(348 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(351 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(354 300 300)"
+                  />
+                  <line
+                    x1="300"
+                    y1="44"
+                    x2="300"
+                    y2="52"
+                    transform="rotate(357 300 300)"
+                  />
+                </g>
+                <circle class="pm-orbit__ring" cx="300" cy="300" r="230" />
+                <circle
+                  class="pm-orbit__progress"
+                  data-pm-orbit-progress
+                  cx="300"
+                  cy="300"
+                  r="230"
+                  transform="rotate(-90 300 300)"
+                />
+              </svg>
+              <ol
+                class="pm-orbit__nodes"
+                aria-label="Six stages of the growth engine"
+              >
+                <li class="pm-orbit__node" style="--a: 0deg" data-pm-orbit-node>
+                  <button
+                    type="button"
+                    class="pm-orbit__btn"
+                    data-pm-engine-btn
+                    aria-controls="pm-engine-panel-1"
+                    aria-pressed="true"
+                  >
+                    <i aria-hidden="true"></i
+                    ><span class="pm-orbit__name"
+                      ><small>01</small>Strategy</span
+                    >
+                  </button>
+                </li>
+                <li
+                  class="pm-orbit__node"
+                  style="--a: 60deg"
+                  data-pm-orbit-node
+                >
+                  <button
+                    type="button"
+                    class="pm-orbit__btn"
+                    data-pm-engine-btn
+                    aria-controls="pm-engine-panel-2"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i
+                    ><span class="pm-orbit__name"
+                      ><small>02</small>Acquisition</span
+                    >
+                  </button>
+                </li>
+                <li
+                  class="pm-orbit__node"
+                  style="--a: 120deg"
+                  data-pm-orbit-node
+                >
+                  <button
+                    type="button"
+                    class="pm-orbit__btn"
+                    data-pm-engine-btn
+                    aria-controls="pm-engine-panel-3"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i
+                    ><span class="pm-orbit__name"
+                      ><small>03</small>Creative</span
+                    >
+                  </button>
+                </li>
+                <li
+                  class="pm-orbit__node"
+                  style="--a: 180deg"
+                  data-pm-orbit-node
+                >
+                  <button
+                    type="button"
+                    class="pm-orbit__btn"
+                    data-pm-engine-btn
+                    aria-controls="pm-engine-panel-4"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i
+                    ><span class="pm-orbit__name"
+                      ><small>04</small>Conversion</span
+                    >
+                  </button>
+                </li>
+                <li
+                  class="pm-orbit__node"
+                  style="--a: 240deg"
+                  data-pm-orbit-node
+                >
+                  <button
+                    type="button"
+                    class="pm-orbit__btn"
+                    data-pm-engine-btn
+                    aria-controls="pm-engine-panel-5"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i
+                    ><span class="pm-orbit__name"
+                      ><small>05</small>Measurement</span
+                    >
+                  </button>
+                </li>
+                <li
+                  class="pm-orbit__node"
+                  style="--a: 300deg"
+                  data-pm-orbit-node
+                >
+                  <button
+                    type="button"
+                    class="pm-orbit__btn"
+                    data-pm-engine-btn
+                    aria-controls="pm-engine-panel-6"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i
+                    ><span class="pm-orbit__name"
+                      ><small>06</small>Optimisation</span
+                    >
+                  </button>
+                </li>
+              </ol>
+              <div class="pm-orbit__core" aria-hidden="true">
+                <span data-pm-orbit-num>01</span><small>of 06</small>
+              </div>
+            </div>
+            <div class="pm-engine__panels" aria-live="polite">
+              <div
+                class="pm-engine__panel pm-is-active"
+                id="pm-engine-panel-1"
+                data-pm-engine-panel
+              >
+                <p class="pm-engine__num"><span>01</span> / 06</p>
+                <h3 class="pm-engine__name">Strategy</h3>
+                <p class="pm-engine__desc">
+                  Margins, products, customers and goals first. We decide what
+                  growth should look like — and what it can cost — before
+                  campaigns are built.
+                </p>
+                <div class="pm-engine__art" aria-hidden="true">
+                  <div class="pm-art pm-art--brief">
+                    <p class="pm-art__head">Growth brief</p>
+                    <dl>
+                      <div>
+                        <dt>Objective</dt>
+                        <dd>Profitable first-time customers</dd>
+                      </div>
+                      <div>
+                        <dt>Guardrail</dt>
+                        <dd>Target cost per acquisition</dd>
+                      </div>
+                      <div>
+                        <dt>Focus</dt>
+                        <dd>Best-margin products</dd>
+                      </div>
+                      <div>
+                        <dt>Measure</dt>
+                        <dd>New-customer revenue after ad spend</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="pm-engine__panel"
+                id="pm-engine-panel-2"
+                data-pm-engine-panel
+              >
+                <p class="pm-engine__num"><span>02</span> / 06</p>
+                <h3 class="pm-engine__name">Acquisition</h3>
+                <p class="pm-engine__desc">
+                  Channels chosen by intent: discovery where people browse,
+                  capture where they search, follow-up where they&#8217;ve shown
+                  interest.
+                </p>
+                <div class="pm-engine__art" aria-hidden="true">
+                  <div class="pm-art pm-art--channels">
+                    <p class="pm-art__head">Channel roles</p>
+                    <ul>
+                      <li><span>Meta Ads</span><em>Discovery</em></li>
+                      <li><span>Google Search</span><em>Intent</em></li>
+                      <li><span>Shopping</span><em>Product</em></li>
+                      <li><span>Remarketing</span><em>Return</em></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="pm-engine__panel"
+                id="pm-engine-panel-3"
+                data-pm-engine-panel
+              >
+                <p class="pm-engine__num"><span>03</span> / 06</p>
+                <h3 class="pm-engine__name">Creative</h3>
+                <p class="pm-engine__desc">
+                  Concepts and messages built for each audience, then tested —
+                  so decisions rest on evidence, not taste.
+                </p>
+                <div class="pm-engine__art" aria-hidden="true">
+                  <div class="pm-art pm-art--creative">
+                    <figure>
+                      <img
+                        src="assets/img/esme-virelle-product.webp"
+                        alt=""
+                        width="800"
+                        height="1000"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption>A · The product, close up</figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="assets/img/esme-virelle-worn.webp"
+                        alt=""
+                        width="800"
+                        height="1000"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption>B · Worn, in context</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="pm-engine__panel"
+                id="pm-engine-panel-4"
+                data-pm-engine-panel
+              >
+                <p class="pm-engine__num"><span>04</span> / 06</p>
+                <h3 class="pm-engine__name">Conversion</h3>
+                <p class="pm-engine__desc">
+                  The page keeps the ad&#8217;s promise. Product page, cart and
+                  checkout are reviewed for anything that makes people hesitate.
+                </p>
+                <div class="pm-engine__art" aria-hidden="true">
+                  <div class="pm-art pm-art--page">
+                    <div class="pm-art__pageimg">
+                      <img
+                        src="assets/img/esme-solara.webp"
+                        alt=""
+                        width="800"
+                        height="1000"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="pm-art__pageinfo">
+                      <b>Solara Drop Hoops</b
+                      ><span>₹3,700 · 18k gold plated</span><i></i><i></i
+                      ><em>Add to cart</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="pm-engine__panel"
+                id="pm-engine-panel-5"
+                data-pm-engine-panel
+              >
+                <p class="pm-engine__num"><span>05</span> / 06</p>
+                <h3 class="pm-engine__name">Measurement</h3>
+                <p class="pm-engine__desc">
+                  Pixel, conversion tags and GA4 events set up and validated, so
+                  ads, analytics and the store describe the same orders.
+                </p>
+                <div class="pm-engine__art" aria-hidden="true">
+                  <div class="pm-art pm-art--events">
+                    <p class="pm-art__head">Event check</p>
+                    <ul>
+                      <li><code>view_item</code><span>OK</span></li>
+                      <li><code>add_to_cart</code><span>OK</span></li>
+                      <li><code>begin_checkout</code><span>OK</span></li>
+                      <li><code>purchase</code><span>Deduplicated</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="pm-engine__panel"
+                id="pm-engine-panel-6"
+                data-pm-engine-panel
+              >
+                <p class="pm-engine__num"><span>06</span> / 06</p>
+                <h3 class="pm-engine__name">Optimisation</h3>
+                <p class="pm-engine__desc">
+                  Every week: read results, find the constraint, test one
+                  change, move budget to what works — and scale only while it
+                  holds.
+                </p>
+                <div class="pm-engine__art" aria-hidden="true">
+                  <div class="pm-art pm-art--test">
+                    <p class="pm-art__head">Test log · illustrative</p>
+                    <ol>
+                      <li><span>Observe</span>Add-to-cart rate falling</li>
+                      <li><span>Test</span>Headline matches the ad</li>
+                      <li><span>Decide</span>Roll out, brief next test</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 04 · WHAT WE ACTUALLY DO — editorial service index ================= -->
+      <!-- Remove any service you don't genuinely provide. -->
+      <section
+        class="pm-services"
+        id="pm-services"
+        data-pm-bg="paper"
+        data-pm-chapter="What we do"
+        aria-labelledby="pm-services-title"
+      >
+        <div class="pm-wrap pm-services__grid">
+          <div class="pm-services__aside">
+            <div class="pm-services__sticky">
+              <p class="pm-label" data-pm-fade>
+                <span class="pm-label__num">04</span
+                ><span>What we actually do</span>
+              </p>
+              <h2 class="pm-h2" id="pm-services-title" data-pm-words>
+                Every part of your acquisition ecosystem, working together.
+              </h2>
+              <p class="pm-services__copy" data-pm-fade>
+                Strategy, media, creative and measurement are planned together —
+                so each one makes the others more effective.
+              </p>
+              <p class="pm-services__note" data-pm-fade>
+                <span class="pm-services__big" aria-hidden="true"
+                  >One plan.</span
+                ><span
+                  >Nineteen services across four disciplines, run by one team —
+                  so no part of the system is optimised in isolation.</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="pm-idx" data-pm-idx>
+            <div class="pm-idx__cat" data-pm-idx-cat>
+              <span class="pm-idx__rule" aria-hidden="true"><i></i></span>
+              <div class="pm-idx__head">
+                <span class="pm-idx__num">01</span>
+                <h3 class="pm-idx__title" data-pm-words>
+                  Strategy &amp; Planning
+                </h3>
+                <span class="pm-idx__count" aria-hidden="true">4 services</span>
+              </div>
+              <ul class="pm-idx__list" aria-label="Strategy &amp; Planning">
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name"
+                    >Performance marketing strategy</span
+                  ><span class="pm-idx__desc"
+                    >Where growth should come from, and what it can cost.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Audience research</span
+                  ><span class="pm-idx__desc"
+                    >Who buys, why, and what makes them hesitate.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Media planning</span
+                  ><span class="pm-idx__desc"
+                    >The channels that fit the objective — and the ones that
+                    don&#8217;t.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Budget allocation</span
+                  ><span class="pm-idx__desc"
+                    >Spend follows evidence, with room kept for learning.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="pm-idx__cat" data-pm-idx-cat>
+              <span class="pm-idx__rule" aria-hidden="true"><i></i></span>
+              <div class="pm-idx__head">
+                <span class="pm-idx__num">02</span>
+                <h3 class="pm-idx__title" data-pm-words>Paid Acquisition</h3>
+                <span class="pm-idx__count" aria-hidden="true">5 services</span>
+              </div>
+              <ul class="pm-idx__list" aria-label="Paid Acquisition">
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Meta Ads management</span
+                  ><span class="pm-idx__desc"
+                    >Facebook and Instagram campaigns built to find new
+                    customers.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Google Ads management</span
+                  ><span class="pm-idx__desc"
+                    >Capturing demand from people already looking.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Search and Shopping campaigns</span
+                  ><span class="pm-idx__desc"
+                    >Text and product ads matched to buying intent.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Performance Max</span
+                  ><span class="pm-idx__desc"
+                    >Google&#8217;s cross-channel campaigns, run with clear
+                    inputs.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name"
+                    >YouTube, Snapchat, Amazon and remarketing, where
+                    relevant</span
+                  ><span class="pm-idx__desc"
+                    >Used where a product needs explaining, a marketplace, or a
+                    second visit.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="pm-idx__cat" data-pm-idx-cat>
+              <span class="pm-idx__rule" aria-hidden="true"><i></i></span>
+              <div class="pm-idx__head">
+                <span class="pm-idx__num">03</span>
+                <h3 class="pm-idx__title" data-pm-words>
+                  Creative &amp; Conversion
+                </h3>
+                <span class="pm-idx__count" aria-hidden="true">5 services</span>
+              </div>
+              <ul class="pm-idx__list" aria-label="Creative &amp; Conversion">
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Creative strategy</span
+                  ><span class="pm-idx__desc"
+                    >Angles and concepts built from what customers care
+                    about.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Ad creative testing</span
+                  ><span class="pm-idx__desc"
+                    >Structured tests, so creative decisions rest on
+                    evidence.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Campaign messaging</span
+                  ><span class="pm-idx__desc"
+                    >Headlines and offers that carry from the ad to the
+                    page.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Landing page optimisation</span
+                  ><span class="pm-idx__desc"
+                    >Pages that keep the promise the ad made.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Conversion rate optimisation</span
+                  ><span class="pm-idx__desc"
+                    >Finding and removing what makes people hesitate.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="pm-idx__cat" data-pm-idx-cat>
+              <span class="pm-idx__rule" aria-hidden="true"><i></i></span>
+              <div class="pm-idx__head">
+                <span class="pm-idx__num">04</span>
+                <h3 class="pm-idx__title" data-pm-words>
+                  Measurement &amp; Growth
+                </h3>
+                <span class="pm-idx__count" aria-hidden="true">5 services</span>
+              </div>
+              <ul class="pm-idx__list" aria-label="Measurement &amp; Growth">
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Meta Pixel</span
+                  ><span class="pm-idx__desc"
+                    >Browser and server events, set up and deduplicated.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name"
+                    >Google Ads conversion tracking</span
+                  ><span class="pm-idx__desc"
+                    >Conversions that match what your store records.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">GA4 and ecommerce events</span
+                  ><span class="pm-idx__desc"
+                    >A consistent record of how people shop.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name"
+                    >Reporting and attribution analysis</span
+                  ><span class="pm-idx__desc"
+                    >Reports that explain what changed, and why.</span
+                  >
+                </li>
+                <li class="pm-idx__item">
+                  <span class="pm-idx__name">Ongoing optimisation</span
+                  ><span class="pm-idx__desc"
+                    >Weekly reviews, structured tests, budget shifts and
+                    WhatsApp retargeting.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 05 · INSIDE THE COMMERCE EXPERIENCE — Shopify (signature) ========= -->
+      <!-- Built from Weaving Cult, a Messold client: real product, price, sizes and photography. -->
+      <section
+        class="pm-shopify pm-dark"
+        id="pm-shopify"
+        data-pm-bg="dark"
+        data-pm-chapter="Shopify"
+        aria-labelledby="pm-shopify-title"
+      >
+        <div class="pm-grain" aria-hidden="true"></div>
+        <div class="pm-wrap pm-shopify__head">
+          <p class="pm-label" data-pm-fade>
+            <span class="pm-label__num">05</span><span>Shopify expertise</span>
+          </p>
+          <h2 class="pm-shopify__title" id="pm-shopify-title" data-pm-words>
+            We understand what happens after the click.
+          </h2>
+          <p class="pm-shopify__copy" data-pm-fade>
+            An advertisement can bring someone to your store. What happens next
+            determines whether that visit becomes a customer.
+          </p>
+        </div>
+        <div class="pm-cx" data-pm-cx data-stage="2">
+          <div class="pm-wrap pm-cx__inner">
+            <div class="pm-cx__stage">
+              <div
+                class="pm-cx__device"
+                data-pm-cx-device
+                role="img"
+                aria-label="Illustrative journey built from the Weaving Cult Shopify store: the ad, the landing page, the product page, the cart and the order confirmation."
+              >
+                <div class="pm-sf" aria-hidden="true">
+                  <div class="pm-sf__bar">
+                    <i></i><i></i><i></i
+                    ><span data-pm-cx-url
+                      >weavingcult.com/products/kohl-crepe-skirt</span
+                    >
+                  </div>
+                  <div class="pm-sf__screen">
+                    <div class="pm-sf__page">
+                      <div class="pm-sf__nav">
+                        <span class="pm-sf__links"
+                          ><span>New Arrivals</span><span>Best Sellers</span
+                          ><span>Shop All</span></span
+                        ><b>WEAVING CULT</b
+                        ><span class="pm-sf__icons"
+                          ><span>Search</span
+                          ><span class="pm-sf__bag"
+                            >Cart
+                            <em
+                              ><span class="pm-sf__c0">0</span
+                              ><span class="pm-sf__c1">1</span></em
+                            ></span
+                          ></span
+                        >
+                      </div>
+                      <div class="pm-sf__landing">
+                        <img
+                          src="assets/img/weavingcult-hero.webp"
+                          alt=""
+                          width="1800"
+                          height="1000"
+                          loading="lazy"
+                          decoding="async"
+                          style="object-position: 50% 20%"
+                        />
+                        <div class="pm-sf__hero">
+                          <small>New arrivals</small>
+                          <p>A tale of glowing threads.</p>
+                          <span class="pm-sf__heroBtn">Shop new arrivals</span>
+                        </div>
+                      </div>
+                      <div class="pm-sf__pdp">
+                        <div class="pm-sf__gallery">
+                          <div class="pm-sf__main">
+                            <img
+                              src="assets/img/weavingcult-kohl-1.webp"
+                              alt=""
+                              width="800"
+                              height="1000"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                          <div class="pm-sf__thumbs">
+                            <span
+                              ><img
+                                src="assets/img/weavingcult-kohl-1.webp"
+                                alt=""
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async" /></span
+                            ><span
+                              ><img
+                                src="assets/img/weavingcult-kohl-3.webp"
+                                alt=""
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async" /></span
+                            ><span
+                              ><img
+                                src="assets/img/weavingcult-kohl-2.webp"
+                                alt=""
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async"
+                            /></span>
+                          </div>
+                        </div>
+                        <div class="pm-sf__info">
+                          <p class="pm-sf__crumb">Skirts / New arrivals</p>
+                          <p class="pm-sf__title">Kohl Crepe Skirt</p>
+                          <p class="pm-sf__price">
+                            <b>₹3,500</b
+                            ><span
+                              >First order? Exclusive offer at checkout</span
+                            >
+                          </p>
+                          <p class="pm-sf__desc">
+                            A sleek floor-length skirt in a fluid black fabric,
+                            with a fitted waist and a long, straight fall.
+                          </p>
+                          <div class="pm-sf__opt">
+                            <p>
+                              Size
+                              <span class="pm-sf__optv"
+                                ><span class="pm-sf__v0">S</span
+                                ><span class="pm-sf__v1">M</span></span
+                              >
+                            </p>
+                            <div class="pm-sf__chips">
+                              <span class="pm-sf__chip pm-sf__chip--a">S</span
+                              ><span class="pm-sf__chip pm-sf__chip--b">M</span
+                              ><span class="pm-sf__chip">L</span>
+                            </div>
+                          </div>
+                          <span class="pm-sf__atc"
+                            ><span class="pm-sf__atc0"
+                              >Add to cart — ₹3,500</span
+                            ><span class="pm-sf__atc1"
+                              >Added to cart</span
+                            ></span
+                          >
+                          <p class="pm-sf__stock">
+                            <i></i>In stock · sizes XS to XL
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pm-sf__scrim"></div>
+                    <div class="pm-sf__drawer">
+                      <p class="pm-sf__dhead">Your bag <span>1 item</span></p>
+                      <div class="pm-sf__line">
+                        <img
+                          src="assets/img/weavingcult-kohl-1.webp"
+                          alt=""
+                          width="800"
+                          height="1000"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <p>
+                          <b>Kohl Crepe Skirt</b><span>Size: M · Qty 1</span>
+                        </p>
+                        <em>₹3,500</em>
+                      </div>
+                      <p class="pm-sf__sub">
+                        <span>Subtotal</span><b>₹3,500</b>
+                      </p>
+                      <p class="pm-sf__ship">
+                        Shipping and offers calculated at checkout
+                      </p>
+                      <span class="pm-sf__checkout">Checkout</span>
+                    </div>
+                    <div class="pm-sf__ad">
+                      <div class="pm-sf__post">
+                        <p class="pm-sf__ptop">
+                          <i>W</i><b>Weaving Cult</b><small>Sponsored</small>
+                        </p>
+                        <div class="pm-sf__pimg">
+                          <img
+                            src="assets/img/weavingcult-hero.webp"
+                            alt=""
+                            width="1800"
+                            height="1000"
+                            loading="lazy"
+                            decoding="async"
+                            style="object-position: 50% 20%"
+                          />
+                        </div>
+                        <p class="pm-sf__pfoot">
+                          <span
+                            >A tale of glowing threads. New arrivals are
+                            in.</span
+                          ><em>Shop now</em>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="pm-sf__done">
+                      <span class="pm-sf__check"
+                        ><svg viewBox="0 0 40 40">
+                          <path d="M11 21l6 6 12-14" /></svg
+                      ></span>
+                      <p>
+                        <b>Thank you. Your order is confirmed.</b
+                        ><span>Order #1042 · Confirmation sent by email</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ol
+                class="pm-cx__notes"
+                aria-label="What we look at, from ad to order"
+              >
+                <li class="pm-cx__note pm-cx__note--l" data-pm-cx-note="0">
+                  <span class="pm-cx__n">01</span>
+                  <h3>The ad</h3>
+                  <p>What brings the visitor in.</p>
+                </li>
+                <li class="pm-cx__note pm-cx__note--r" data-pm-cx-note="1">
+                  <span class="pm-cx__n">02</span>
+                  <h3>The landing</h3>
+                  <p>Does the page match the promise?</p>
+                </li>
+                <li
+                  class="pm-cx__note pm-cx__note--l pm-is-active"
+                  data-pm-cx-note="2"
+                >
+                  <span class="pm-cx__n">03</span>
+                  <h3>The product</h3>
+                  <p>Does the product experience create confidence?</p>
+                </li>
+                <li class="pm-cx__note pm-cx__note--r" data-pm-cx-note="3">
+                  <span class="pm-cx__n">04</span>
+                  <h3>The cart</h3>
+                  <p>Is the purchase journey frictionless?</p>
+                </li>
+                <li class="pm-cx__note pm-cx__note--l" data-pm-cx-note="4">
+                  <span class="pm-cx__n">05</span>
+                  <h3>The conversion</h3>
+                  <p>Can the journey successfully turn into a purchase?</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="pm-wrap pm-shopify__caps">
+          <p class="pm-shopify__statement" data-pm-words>
+            We don&#8217;t stop at the ad account. We build and improve the
+            store it sends people to.
+          </p>
+          <ol class="pm-shopify__list" aria-label="Areas of Shopify expertise">
+            <li data-pm-fade><span>01</span>Shopify storefront development</li>
+            <li data-pm-fade><span>02</span>Theme customisation</li>
+            <li data-pm-fade><span>03</span>Product page optimisation</li>
+            <li data-pm-fade><span>04</span>Landing page optimisation</li>
+            <li data-pm-fade><span>05</span>Cart and checkout experience</li>
+            <li data-pm-fade><span>06</span>Ecommerce tracking</li>
+            <li data-pm-fade>
+              <span>07</span>Meta Pixel and Google conversion setup
+            </li>
+            <li data-pm-fade>
+              <span>08</span>Product feeds and catalogues, where relevant
+            </li>
+            <li data-pm-fade>
+              <span>09</span>Conversion-focused storefront improvements
+            </li>
+          </ol>
+        </div>
+        <p class="pm-wrap pm-shopify__foot" data-pm-fade>
+          Illustrative journey · built from the Weaving Cult store; order
+          details are sample
+        </p>
+      </section>
+      <!-- 06 · THE ADVERTISING EDITORIAL — three creatives, one line ======== -->
+      <!-- Concepts built from client photography and copy (Udd Studio, Weaving Cult, Esme Crystal). Swap in the live ads when approved. -->
+      <section
+        class="pm-studio"
+        id="pm-studio"
+        data-pm-bg="light"
+        data-pm-chapter="Creative strategy"
+        aria-labelledby="pm-studio-title"
+      >
+        <div class="pm-wrap">
+          <div class="pm-ae__head">
+            <p class="pm-label" data-pm-fade>
+              <span class="pm-label__num">06</span
+              ><span>Performance / Creative</span>
+            </p>
+            <h2 class="pm-ae__title" id="pm-studio-title" data-pm-words>
+              Better campaigns start<br />with better decisions.
+            </h2>
+            <p class="pm-ae__lede" data-pm-fade>
+              <span>Right audience.</span> <span>Stronger creative.</span>
+              <span>Smarter media decisions.</span>
+            </p>
+          </div>
+          <div class="pm-ae" data-pm-ae>
+            <figure class="pm-ae__ad pm-ae__ad--main" data-pm-ae-main>
+              <div class="pm-ae__media">
+                <img
+                  src="assets/img/udd-sarees.webp"
+                  alt="Advertisement concept for Udd Studio: the hand-painted Maheshwara saree, worn"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  sizes="(min-width: 1001px) 62vw, 100vw"
+                  decoding="async"
+                  style="object-position: 30% 50%"
+                />
+              </div>
+              <figcaption
+                class="pm-ae__type pm-ae__type--main"
+                aria-hidden="true"
+              >
+                <span class="pm-ae__brand">Udd Studio</span>
+                <span class="pm-ae__line">Sarees</span>
+                <span class="pm-ae__sub"
+                  >Inspired by sacred stories.<br />Art that lives on, in every
+                  thread.</span
+                >
+                <span class="pm-ae__cta">Explore sarees</span>
+              </figcaption>
+            </figure>
+            <figure class="pm-ae__ad pm-ae__ad--offer" data-pm-ae-side>
+              <div class="pm-ae__media">
+                <img
+                  src="assets/img/weavingcult-chandrika.webp"
+                  alt="Advertisement concept for Weaving Cult: the Chandrika Chanderi dress in silver-toned checks"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  sizes="(min-width: 1001px) 32vw, 100vw"
+                  decoding="async"
+                  style="object-position: 50% 25%"
+                />
+              </div>
+              <figcaption
+                class="pm-ae__type pm-ae__type--offer"
+                aria-hidden="true"
+              >
+                <span class="pm-ae__brand">Weaving Cult</span>
+                <span class="pm-ae__line">New<br />arrivals.</span>
+                <span class="pm-ae__cta">Shop new arrivals</span>
+              </figcaption>
+            </figure>
+            <figure class="pm-ae__ad pm-ae__ad--life" data-pm-ae-side>
+              <div class="pm-ae__media">
+                <img
+                  src="assets/img/esme-noma.webp"
+                  alt="Advertisement concept for Esme Crystal: the gold Noma ear cuff, worn"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  sizes="(min-width: 1001px) 32vw, 100vw"
+                  decoding="async"
+                  style="object-position: 50% 40%"
+                />
+              </div>
+              <figcaption
+                class="pm-ae__type pm-ae__type--life"
+                aria-hidden="true"
+              >
+                <span class="pm-ae__brand">Esme Crystal</span>
+                <span class="pm-ae__line"
+                  >Bestsellers.<br />Top ear cuffs.</span
+                >
+              </figcaption>
+            </figure>
+          </div>
+          <div class="pm-ae__foot" data-pm-fade>
+            <p class="pm-ae__services">
+              Meta Ads <i aria-hidden="true">·</i> Google Ads
+              <i aria-hidden="true">·</i> Creative Strategy
+              <i aria-hidden="true">·</i> Media Planning
+            </p>
+            <p class="pm-ae__note">
+              Illustrative concepts · built from client photography
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 · THE CONVERSION LENS — storefront details under focus ========= -->
+      <section
+        class="pm-scope"
+        id="pm-scope"
+        data-pm-bg="paper"
+        data-pm-chapter="Conversion"
+        aria-labelledby="pm-scope-title"
+      >
+        <div class="pm-wrap">
+          <div class="pm-scope__head">
+            <p class="pm-label" data-pm-fade>
+              <span class="pm-label__num">07</span
+              ><span>The conversion experience</span>
+            </p>
+            <h2 class="pm-h2" id="pm-scope-title" data-pm-words>
+              The click is only the beginning.
+            </h2>
+            <p class="pm-scope__copy" data-pm-fade>
+              Acquiring visitors is only half the job. The storefront experience
+              determines how effectively that attention turns into purchase
+              intent.
+            </p>
+          </div>
+          <div class="pm-lens" data-pm-lens>
+            <div class="pm-lens__visual">
+              <div
+                class="pm-lens__frame"
+                data-pm-lens-frame
+                role="img"
+                aria-label="Product page built from Janasya, a Messold client, examined in four areas: first impression, product confidence, purchase intent and a frictionless path to checkout."
+              >
+                <div class="pm-pdp" aria-hidden="true">
+                  <div class="pm-pdp__bar">Inclusive of all taxes</div>
+                  <div class="pm-pdp__nav">
+                    <span>New In</span><span>Shop</span><b>JANASYA</b
+                    ><span>Search</span><span>Cart</span>
+                  </div>
+                  <div class="pm-pdp__main">
+                    <div class="pm-pdp__gallery" data-pm-lens-region="0">
+                      <div class="pm-pdp__hero">
+                        <img
+                          src="assets/img/janasya-1.webp"
+                          alt=""
+                          width="800"
+                          height="1000"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="pm-pdp__thumbs">
+                        <span
+                          ><img
+                            src="assets/img/janasya-1.webp"
+                            alt=""
+                            width="800"
+                            height="1000"
+                            loading="lazy"
+                            decoding="async" /></span
+                        ><span
+                          ><img
+                            src="assets/img/janasya-2.webp"
+                            alt=""
+                            width="800"
+                            height="1000"
+                            loading="lazy"
+                            decoding="async" /></span
+                        ><span
+                          ><img
+                            src="assets/img/janasya-3.webp"
+                            alt=""
+                            width="800"
+                            height="1000"
+                            loading="lazy"
+                            decoding="async"
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="pm-pdp__info">
+                      <div class="pm-pdp__intro" data-pm-lens-region="0">
+                        <p class="pm-pdp__crumb">Kurta sets / Silk blend</p>
+                        <p class="pm-pdp__title">
+                          Teal blue silk blend kurta set with printed dupatta.
+                        </p>
+                      </div>
+                      <div class="pm-pdp__conf" data-pm-lens-region="1">
+                        <div class="pm-pdp__price">
+                          <b>₹949</b
+                          ><span>MRP ₹3,248 · Inclusive of all taxes</span>
+                        </div>
+                        <p class="pm-pdp__desc">
+                          A calf-length straight kurta in silk blend, with a
+                          printed dupatta for celebrations.
+                        </p>
+                        <ul class="pm-pdp__benefits">
+                          <li>Golden gota patti lace at the neck</li>
+                          <li>Three-quarter sleeves, lace-trimmed</li>
+                          <li>Printed dupatta included</li>
+                        </ul>
+                        <div class="pm-pdp__trust">
+                          <div class="pm-pdp__stars">
+                            <i></i><i></i><i></i><i></i><i></i>
+                          </div>
+                          <p>Customer reviews</p>
+                          <span></span><span style="--w: 70%"></span>
+                        </div>
+                      </div>
+                      <div class="pm-pdp__buy" data-pm-lens-region="2">
+                        <p class="pm-pdp__label">Size <u>Size guide</u></p>
+                        <div class="pm-pdp__sizes">
+                          <span>XS</span><span>S</span
+                          ><span class="pm-on">M</span><span>L</span
+                          ><span>XL</span>
+                        </div>
+                        <p class="pm-pdp__stock">
+                          <i></i>In stock · sizes XS to 2XL
+                        </p>
+                        <div class="pm-pdp__atc">
+                          <span class="pm-pdp__btn">Add to cart — ₹949</span
+                          ><span class="pm-pdp__btn pm-pdp__btn--alt"
+                            >Express checkout</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pm-pdp__checkout" data-pm-lens-region="3">
+                    <span class="pm-on">Cart</span><i></i
+                    ><span>Information</span><i></i><span>Delivery</span><i></i
+                    ><span>Payment</span>
+                  </div>
+                  <div class="pm-pdp__phone" data-pm-lens-region="3">
+                    <div class="pm-phone">
+                      <div class="pm-phone__screen">
+                        <img
+                          src="assets/shots/janasya-mobile-pdp.webp"
+                          alt=""
+                          width="600"
+                          height="3560"
+                          loading="lazy"
+                          decoding="async"
+                        /><span class="pm-pdp__msticky"
+                          >Add to cart · ₹949</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pm-lens__veil" aria-hidden="true">
+                  <i data-pm-lens-spot></i>
+                </div>
+              </div>
+            </div>
+            <ol class="pm-lens__notes" aria-label="Where we focus">
+              <li class="pm-lens__note pm-is-active" data-pm-lens-note="0">
+                <span class="pm-lens__n">01</span>
+                <h3>First impression</h3>
+                <p>
+                  In the first seconds, the image and the first screen say what
+                  this is, who it&#8217;s for and why it deserves a closer look.
+                </p>
+                <ul class="pm-lens__checks">
+                  <li>Product imagery</li>
+                  <li>Headline</li>
+                  <li>Above the fold</li>
+                </ul>
+              </li>
+              <li class="pm-lens__note" data-pm-lens-note="1">
+                <span class="pm-lens__n">02</span>
+                <h3>Product confidence</h3>
+                <p>
+                  Description, benefits, price and reassurance answer the
+                  questions people would otherwise leave to ask.
+                </p>
+                <ul class="pm-lens__checks">
+                  <li>Benefits</li>
+                  <li>Pricing</li>
+                  <li>Reviews and returns</li>
+                </ul>
+              </li>
+              <li class="pm-lens__note" data-pm-lens-note="2">
+                <span class="pm-lens__n">03</span>
+                <h3>Purchase intent</h3>
+                <p>
+                  Variants, availability and the add-to-cart area make a
+                  decision easy to act on.
+                </p>
+                <ul class="pm-lens__checks">
+                  <li>Variant selection</li>
+                  <li>Availability</li>
+                  <li>Add to cart</li>
+                </ul>
+              </li>
+              <li class="pm-lens__note" data-pm-lens-note="3">
+                <span class="pm-lens__n">04</span>
+                <h3>Frictionless experience</h3>
+                <p>
+                  On a phone, in the cart and on the way to checkout, nothing
+                  should slow a decided customer down.
+                </p>
+                <ul class="pm-lens__checks">
+                  <li>Mobile layout</li>
+                  <li>Cart</li>
+                  <li>Checkout steps</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+          <p class="pm-scope__foot" data-pm-fade>
+            <span class="pm-pill pm-pill--ink">Client example</span> Built from
+            a Janasya product page. No single change guarantees a result — we
+            test and measure each one.
+          </p>
+        </div>
+      </section>
+      <!-- 08 · PERFORMANCE INTELLIGENCE — one illustrative report =========== -->
+      <section
+        class="pm-data pm-dark"
+        id="pm-data"
+        data-pm-bg="dark"
+        data-pm-chapter="Measurement"
+        aria-labelledby="pm-data-title"
+      >
+        <div class="pm-grain" aria-hidden="true"></div>
+        <div class="pm-wrap">
+          <div class="pm-pa">
+            <div class="pm-pa__text">
+              <p class="pm-label" data-pm-fade>
+                <span class="pm-label__num">08</span
+                ><span>Performance / Analytics</span>
+              </p>
+              <h2 class="pm-pa__title" id="pm-data-title" data-pm-words>
+                Measure what matters.<br />Improve what moves growth.
+              </h2>
+              <p class="pm-pa__copy" data-pm-fade>
+                Clear measurement turns campaign data into better decisions. We
+                track, understand, and continuously optimise what drives
+                performance.
+              </p>
+            </div>
+            <figure
+              class="pm-pa__report"
+              data-pm-pa
+              aria-label="Illustrative weekly performance report with sample data"
+            >
+              <div class="pm-pa__top">
+                <p class="pm-pa__name">
+                  Weekly performance review<span>Weeks 1–8</span>
+                </p>
+                <span class="pm-pa__tag">Illustrative</span>
+              </div>
+              <dl class="pm-pa__kpis">
+                <div class="pm-pa__kpi" data-pm-pa-kpi>
+                  <dt>Sessions</dt>
+                  <dd>41.2k</dd>
+                </div>
+                <div class="pm-pa__kpi" data-pm-pa-kpi>
+                  <dt>Add-to-cart rate</dt>
+                  <dd>7.4%</dd>
+                </div>
+                <div class="pm-pa__kpi" data-pm-pa-kpi>
+                  <dt>Checkout completion</dt>
+                  <dd>58.6%</dd>
+                </div>
+              </dl>
+              <div class="pm-pa__chart">
+                <p class="pm-pa__ct">Checkout completion, weekly</p>
+                <div class="pm-pa__plot" data-pm-pa-plot>
+                  <svg
+                    viewBox="0 0 600 120"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <line class="pm-pa__grid" x1="0" y1="30" x2="600" y2="30" />
+                    <line class="pm-pa__grid" x1="0" y1="75" x2="600" y2="75" />
+                    <line
+                      class="pm-pa__grid pm-pa__grid--base"
+                      x1="0"
+                      y1="119.5"
+                      x2="600"
+                      y2="119.5"
+                    />
+                    <path
+                      class="pm-pa__area"
+                      d="M10.0 78 L92.9 74 L175.7 80 L258.6 71 L341.4 66 L424.3 69 L507.1 58 L590.0 52 L590.0 120 L10.0 120 Z"
+                    />
+                    <path
+                      class="pm-pa__line"
+                      d="M10.0 78 L92.9 74 L175.7 80 L258.6 71 L341.4 66 L424.3 69 L507.1 58 L590.0 52"
+                    />
+                  </svg>
+                  <i class="pm-pa__end" style="left: 98.333%; top: 43.333%"></i>
+                </div>
+                <p class="pm-pa__axis" aria-hidden="true">
+                  <span>W1</span><span>W8</span>
+                </p>
+              </div>
+              <ul class="pm-pa__status" aria-label="Tracking status">
+                <li data-pm-pa-st>
+                  <b>Meta Pixel + Conversions API</b><span>Active</span>
+                </li>
+                <li data-pm-pa-st>
+                  <b>Google Ads conversions</b><span>Active</span>
+                </li>
+                <li data-pm-pa-st>
+                  <b>GA4 ecommerce events</b><span>Active</span>
+                </li>
+                <li data-pm-pa-st>
+                  <b>Consent mode</b><span>Configured</span>
+                </li>
+              </ul>
+              <figcaption class="pm-pa__foot">
+                Sample data for illustration — not a client result.
+              </figcaption>
+            </figure>
+          </div>
+          <p class="pm-pa__services" data-pm-fade>
+            Tracking <i aria-hidden="true">·</i> Attribution
+            <i aria-hidden="true">·</i> Reporting
+            <i aria-hidden="true">·</i> Continuous Optimisation
+          </p>
+        </div>
+      </section>
+
+      <!-- 09 · HOW WE WORK + WHY WORK WITH US ================================ -->
+      <section
+        class="pm-work"
+        id="pm-work"
+        data-pm-bg="light"
+        data-pm-chapter="How we work"
+        aria-labelledby="pm-work-title"
+      >
+        <div class="pm-wrap">
+          <div class="pm-work__head">
+            <p class="pm-label" data-pm-fade>
+              <span class="pm-label__num">09</span><span>How we work</span>
+            </p>
+            <h2 class="pm-h2" id="pm-work-title" data-pm-words>
+              Clear thinking. Disciplined execution. Continuous improvement.
+            </h2>
+          </div>
+          <div
+            class="pm-time"
+            data-pm-time
+            data-pm-steps='[["Discovery", "Your brand, products, margins, customers, goals and current challenges."], ["Audit", "Ad accounts, campaign structure, creative, tracking and the store journey \u2014 what works, what leaks."], ["Strategy", "Channel roles, budgets, campaign structure, measurement plan and the first tests."], ["Setup &amp; launch", "Campaigns, creative, audiences and tracking prepared \u2014 and verified before anything goes live."], ["Ongoing optimisation", "Weekly reviews, structured tests and budget shifts towards what works."], ["Reporting &amp; scaling", "Clear reports on what changed and why. Spend grows when the evidence supports it."]]'
+          >
+            <ol class="pm-time__nodes" aria-label="Engagement stages">
+              <li>
+                <button
+                  type="button"
+                  class="pm-time__node pm-is-active"
+                  data-pm-time-node
+                  aria-pressed="true"
+                  aria-controls="pm-time-detail"
+                >
+                  <i aria-hidden="true"></i><span>01</span>Discovery
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="pm-time__node"
+                  data-pm-time-node
+                  aria-pressed="false"
+                  aria-controls="pm-time-detail"
+                >
+                  <i aria-hidden="true"></i><span>02</span>Audit
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="pm-time__node"
+                  data-pm-time-node
+                  aria-pressed="false"
+                  aria-controls="pm-time-detail"
+                >
+                  <i aria-hidden="true"></i><span>03</span>Strategy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="pm-time__node"
+                  data-pm-time-node
+                  aria-pressed="false"
+                  aria-controls="pm-time-detail"
+                >
+                  <i aria-hidden="true"></i><span>04</span>Setup &amp; launch
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="pm-time__node"
+                  data-pm-time-node
+                  aria-pressed="false"
+                  aria-controls="pm-time-detail"
+                >
+                  <i aria-hidden="true"></i><span>05</span>Ongoing optimisation
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="pm-time__node"
+                  data-pm-time-node
+                  aria-pressed="false"
+                  aria-controls="pm-time-detail"
+                >
+                  <i aria-hidden="true"></i><span>06</span>Reporting &amp;
+                  scaling
+                </button>
+              </li>
+              <li class="pm-time__line" aria-hidden="true">
+                <i data-pm-time-line></i>
+              </li>
+            </ol>
+            <div class="pm-time__detail" id="pm-time-detail" aria-live="polite">
+              <p class="pm-time__big" aria-hidden="true" data-pm-time-num>01</p>
+              <div>
+                <h3 data-pm-time-name>Discovery</h3>
+                <p data-pm-time-desc>
+                  Your brand, products, margins, customers, goals and current
+                  challenges.
+                </p>
+              </div>
+            </div>
+            <ol class="pm-time__list">
+              <li>
+                <span>01</span>
+                <h3>Discovery</h3>
+                <p>
+                  Your brand, products, margins, customers, goals and current
+                  challenges.
+                </p>
+              </li>
+              <li>
+                <span>02</span>
+                <h3>Audit</h3>
+                <p>
+                  Ad accounts, campaign structure, creative, tracking and the
+                  store journey — what works, what leaks.
+                </p>
+              </li>
+              <li>
+                <span>03</span>
+                <h3>Strategy</h3>
+                <p>
+                  Channel roles, budgets, campaign structure, measurement plan
+                  and the first tests.
+                </p>
+              </li>
+              <li>
+                <span>04</span>
+                <h3>Setup &amp; launch</h3>
+                <p>
+                  Campaigns, creative, audiences and tracking prepared — and
+                  verified before anything goes live.
+                </p>
+              </li>
+              <li>
+                <span>05</span>
+                <h3>Ongoing optimisation</h3>
+                <p>
+                  Weekly reviews, structured tests and budget shifts towards
+                  what works.
+                </p>
+              </li>
+              <li>
+                <span>06</span>
+                <h3>Reporting &amp; scaling</h3>
+                <p>
+                  Clear reports on what changed and why. Spend grows when the
+                  evidence supports it.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div class="pm-why" data-pm-why>
+            <p class="pm-why__label">Why brands work with us</p>
+            <p class="pm-why__sentence">
+              We work with
+              <span class="pm-why__p" data-pm-why-p>strategy before spend</span
+              >, with
+              <span class="pm-why__p" data-pm-why-p
+                >creative and media working together</span
+              >, with real
+              <span class="pm-why__p" data-pm-why-p
+                >Shopify and ecommerce understanding</span
+              >, with
+              <span class="pm-why__p" data-pm-why-p
+                >decisions informed by measurement</span
+              >, with
+              <span class="pm-why__p" data-pm-why-p>continuous testing</span> —
+              and with
+              <span class="pm-why__p" data-pm-why-p
+                >transparent communication</span
+              >
+              about all of it.
+            </p>
+          </div>
+          <div class="pm-inds" data-pm-inds>
+            <p class="pm-inds__label">
+              Built for consumer brands that sell online
+            </p>
+            <ul class="pm-inds__list">
+              <li class="pm-inds__row" data-pm-ind-row>
+                <span class="pm-inds__num">01</span
+                ><span class="pm-inds__name">D2C &amp; ecommerce</span
+                ><span class="pm-inds__thumb"
+                  ><img
+                    src="assets/shots/udd-landing.webp"
+                    alt=""
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 0%"
+                /></span>
+              </li>
+              <li class="pm-inds__row" data-pm-ind-row>
+                <span class="pm-inds__num">02</span
+                ><span class="pm-inds__name">Fashion &amp; apparel</span
+                ><span class="pm-inds__thumb"
+                  ><img
+                    src="assets/img/weavingcult-kohl-3.webp"
+                    alt=""
+                    width="800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                /></span>
+              </li>
+              <li class="pm-inds__row" data-pm-ind-row>
+                <span class="pm-inds__num">03</span
+                ><span class="pm-inds__name">Beauty &amp; personal care</span
+                ><span class="pm-inds__thumb"
+                  ><img
+                    src="assets/img/harrys.webp"
+                    alt=""
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 50%"
+                /></span>
+              </li>
+              <li class="pm-inds__row" data-pm-ind-row>
+                <span class="pm-inds__num">04</span
+                ><span class="pm-inds__name">Jewellery &amp; accessories</span
+                ><span class="pm-inds__thumb"
+                  ><img
+                    src="assets/img/kraftsmiths-hero.webp"
+                    alt=""
+                    width="1800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 70% 50%"
+                /></span>
+              </li>
+              <li class="pm-inds__row" data-pm-ind-row>
+                <span class="pm-inds__num">05</span
+                ><span class="pm-inds__name">Lifestyle &amp; home</span
+                ><span class="pm-inds__thumb"
+                  ><img
+                    src="assets/img/ritualistic.webp"
+                    alt=""
+                    width="1800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 50%"
+                /></span>
+              </li>
+              <li class="pm-inds__row" data-pm-ind-row>
+                <span class="pm-inds__num">06</span
+                ><span class="pm-inds__name">Consumer brands</span
+                ><span class="pm-inds__thumb"
+                  ><img
+                    src="assets/img/leaf-studios.webp"
+                    alt=""
+                    width="800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                /></span>
+              </li>
+            </ul>
+          </div>
+          <!-- CASE STUDY — figures as published on Messold's Udd Studio case study (udd.html). -->
+          <article class="pm-case" id="pm-case">
+            <p class="pm-case__label">Selected work</p>
+            <h3 class="pm-case__title">
+              <a href="udd.html"
+                >Udd Studio — handcrafted ethnic wear, taken from national to
+                international</a
+              >
+            </h3>
+            <dl class="pm-case__results">
+              <div>
+                <dt>ROAS</dt>
+                <dd>5.4x</dd>
+              </div>
+              <div>
+                <dt>Sales, FY24–25</dt>
+                <dd>₹7.1 Cr</dd>
+              </div>
+              <div>
+                <dt>International markets</dt>
+                <dd>8+</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+        <div
+          class="pm-preview pm-preview--ind"
+          data-pm-ind-preview
+          aria-hidden="true"
+        ></div>
+      </section>
+      <!-- FAQ — a quiet interlude before the close =========================== -->
+      <section
+        class="pm-faq"
+        id="pm-faq"
+        data-pm-bg="paper"
+        data-pm-chapter="Questions"
+        aria-labelledby="pm-faq-title"
+      >
+        <div class="pm-wrap pm-faq__grid">
+          <div class="pm-faq__head">
+            <p class="pm-label">
+              <span class="pm-label__num">FAQ</span><span>Questions</span>
+            </p>
+            <h2 class="pm-faq__title" id="pm-faq-title" data-pm-words>
+              Useful answers before we talk.
+            </h2>
+          </div>
+          <ol class="pm-faq__list" data-pm-faq>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q1"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a1"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">01</span
+                  ><span class="pm-faq__text"
+                    >Which platforms do you manage?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a1"
+                role="region"
+                aria-labelledby="pm-faq-q1"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Meta Ads (Facebook and Instagram) and Google Ads — Search,
+                    Shopping, Performance Max, Display and YouTube — plus
+                    Snapchat, LinkedIn, Amazon and WhatsApp where they fit your
+                    audience and goals. If a channel wouldn&#8217;t serve you,
+                    we&#8217;ll say so.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q2"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a2"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">02</span
+                  ><span class="pm-faq__text"
+                    >Do you manage both Meta and Google Ads?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a2"
+                role="region"
+                aria-labelledby="pm-faq-q2"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Yes. Meta tends to create demand and Google tends to capture
+                    it, so we plan them together: budgets, creative and
+                    audiences work as one system.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q3"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a3"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">03</span
+                  ><span class="pm-faq__text"
+                    >Do you work with Shopify brands?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a3"
+                role="region"
+                aria-labelledby="pm-faq-q3"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Yes — it&#8217;s our focus. Beyond ads, we build and
+                    customise Shopify storefronts, improve product pages and
+                    checkout, and set up ecommerce tracking.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q4"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a4"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">04</span
+                  ><span class="pm-faq__text">Do you provide ad creatives?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a4"
+                role="region"
+                aria-labelledby="pm-faq-q4"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Yes. We develop concepts and messaging, write copy and
+                    produce static and short-form video variations for testing,
+                    building on your brand photography and footage where
+                    available.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q5"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a5"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">05</span
+                  ><span class="pm-faq__text"
+                    >Can you manage existing campaigns?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a5"
+                role="region"
+                aria-labelledby="pm-faq-q5"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Yes. We start with an audit of your accounts, tracking and
+                    store, and keep the account history you&#8217;ve built
+                    wherever it helps.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q6"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a6"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">06</span
+                  ><span class="pm-faq__text"
+                    >Do you help with tracking and analytics?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a6"
+                role="region"
+                aria-labelledby="pm-faq-q6"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Yes. We set up and validate Meta Pixel and Conversions API,
+                    Google Ads conversion tracking and GA4 ecommerce events, and
+                    document how each figure is counted.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q7"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a7"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">07</span
+                  ><span class="pm-faq__text">What budget is required?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a7"
+                role="region"
+                aria-labelledby="pm-faq-q7"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    There&#8217;s no single number. It depends on your margins,
+                    average order value, goals and how quickly you want to
+                    learn. We recommend a budget large enough to test properly,
+                    and only suggest increasing it when results support it.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q8"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a8"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">08</span
+                  ><span class="pm-faq__text"
+                    >How soon can campaigns launch?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a8"
+                role="region"
+                aria-labelledby="pm-faq-q8"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Once the audit, plan, tracking checks and first creative are
+                    ready. We agree a launch date during planning; the timing
+                    depends mostly on tracking and creative readiness. Most
+                    clients see measurable results within the first one to two
+                    months, with returns building over time.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="pm-faq__item">
+              <h3>
+                <button
+                  type="button"
+                  class="pm-faq__q"
+                  id="pm-faq-q9"
+                  aria-expanded="false"
+                  aria-controls="pm-faq-a9"
+                  data-pm-faq-q
+                >
+                  <span class="pm-faq__n">09</span
+                  ><span class="pm-faq__text"
+                    >How do you measure campaign performance?</span
+                  ><span class="pm-faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="pm-faq__a"
+                id="pm-faq-a9"
+                role="region"
+                aria-labelledby="pm-faq-q9"
+              >
+                <div class="pm-faq__inner">
+                  <p>
+                    Against the business measures agreed at the start —
+                    conversions, cost per acquisition, return on ad spend and
+                    overall growth, not just clicks — read across ad platforms,
+                    GA4 and your store. You get clear reports weekly or monthly,
+                    and we explain how each figure is counted and where sources
+                    disagree.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- 10 · FINAL CONVERSION EXPERIENCE =================================== -->
+      <section
+        class="pm-final pm-dark"
+        id="pm-final"
+        data-pm-bg="ink"
+        data-pm-chapter="Next step"
+        aria-labelledby="pm-final-title"
+      >
+        <div class="pm-grain" aria-hidden="true"></div>
+        <svg
+          class="pm-final__line"
+          viewBox="0 0 1440 200"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            data-pm-final-line
+            d="M0 150 C 240 150, 320 60, 560 60 S 900 140, 1120 120 S 1340 90, 1440 90"
+          />
+        </svg>
+        <div class="pm-wrap pm-final__inner">
+          <p class="pm-label" data-pm-fade>
+            <span class="pm-label__num">10</span><span>Next step</span>
+          </p>
+          <h2 class="pm-final__title" id="pm-final-title" data-pm-words>
+            Let&#8217;s make your next stage of growth count.
+          </h2>
+          <div class="pm-final__row">
+            <p class="pm-final__copy" data-pm-fade>
+              Tell us where your business is today, where you want to go and
+              what isn&#8217;t working. We&#8217;ll help you identify the right
+              next move.
+            </p>
+            <a
+              class="pm-final__cta"
+              id="pm-final-cta"
+              href="/contact-form"
+              data-pm-magnetic
+              data-pm-final-cta
+              ><span class="pm-final__ctatext">Discuss your growth goals</span
+              ><span class="pm-final__ctadot" aria-hidden="true"
+                ><span class="pm-arrow" aria-hidden="true"
+                  ><svg viewBox="0 0 20 20">
+                    <path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+     <script src="footer.js" defer></script>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="performance-marketing.js" defer></script>
+  </body>
+</html>

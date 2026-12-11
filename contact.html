@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Start a project</title>
+<meta name="description" content="Tell us about your project: a short, guided enquiry for website development, performance marketing and UGC.">
+<!-- PREVIEW WRAPPER ONLY - on your site, load contact.css, GSAP and contact.js, then paste the
+     <main class="contact-page"> block between your existing header and footer. -->
+<link rel="preload" href="assets/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="contact.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="contact.js"></script>
+</head>
+<body style="margin:0">
+
+<!-- =====================================================================
+     CONTACT US - project enquiry
+     Everything lives inside .contact-page; every class and id uses contact-.
+     Generated from content.json by gen_contact.py.
+     ===================================================================== -->
+<main class="contact-page" id="contact-page">
+<script>(function(){var p=document.getElementById("contact-page");p.classList.add("contact-js");if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){p.classList.add("contact-pre");setTimeout(function(){p.classList.remove("contact-pre")},3000)}})();</script>
+
+  <script src="header.js" data-page="home" defer></script>
+  <!-- HERO =============================================================== -->
+  <section class="contact-hero" aria-labelledby="contact-hero-title">
+    <div class="contact-wrap contact-hero__grid">
+      <p class="contact-hero__id" data-contact-intro>Contact</p>
+      <h1 class="contact-hero__title" id="contact-hero-title">
+        <span class="contact-hero__line" data-contact-line><span class="contact-hero__inner">Have a project in mind?</span></span>
+        <span class="contact-hero__line contact-hero__line--2" data-contact-line><span class="contact-hero__inner">Let’s talk.</span></span>
+      </h1>
+      <div class="contact-hero__side" data-contact-intro>
+        <p class="contact-hero__lead">Whether you’re building something new, looking to grow, or exploring what’s possible, we’d love to hear what you’re working on.</p>
+        <a class="contact-hero__cue" href="#contact-enquiry" data-contact-start><span>Start your enquiry</span><span class="contact-hero__cue-icon" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 01 · PROJECT BRIEF BUILDER =======================================
+       Left: the journey (title + vertical step navigator). Right: one step at
+       a time. Every field comes from content.json -> form; step 3 shows only
+       the chosen service's questions ("All of the Above": three chapters).
+       Answers for a service the visitor switches away from stay on the page
+       but are not sent. Submits JSON to the Google Apps Script web app in
+       form.endpoint (apps-script/Code.gs); success is shown only when that
+       endpoint answers {"ok": true}. -->
+  <section class="contact-enquiry" id="contact-enquiry" aria-labelledby="contact-enquiry-title">
+    <div class="contact-wrap contact-builder">
+      <aside class="contact-journey">
+        <div class="contact-journey__in">
+          <p class="contact-journey__id">Project enquiry / 2026</p>
+          <h2 class="contact-journey__title" id="contact-enquiry-title">Every great project starts somewhere.</h2>
+          <p class="contact-journey__copy">Let’s understand what you’re planning, what you need, and where you want to go.</p>
+          <nav class="contact-progress" data-contact-progress hidden aria-label="Brief progress">
+            <span class="contact-progress__rail" aria-hidden="true"><span class="contact-progress__ind"></span></span>
+            <ol class="contact-progress__list">
+            <li class="contact-progress__item" data-contact-progress-item>
+              <button type="button" class="contact-progress__btn" data-contact-goto="1" disabled>
+                <span class="contact-progress__n">01</span>
+                <span class="contact-progress__name">About You</span>
+              </button>
+            </li>
+            <li class="contact-progress__item" data-contact-progress-item>
+              <button type="button" class="contact-progress__btn" data-contact-goto="2" disabled>
+                <span class="contact-progress__n">02</span>
+                <span class="contact-progress__name">What You Need</span>
+              </button>
+            </li>
+            <li class="contact-progress__item" data-contact-progress-item>
+              <button type="button" class="contact-progress__btn" data-contact-goto="3" disabled>
+                <span class="contact-progress__n">03</span>
+                <span class="contact-progress__name">Project Details</span>
+              </button>
+            </li>
+            <li class="contact-progress__item" data-contact-progress-item>
+              <button type="button" class="contact-progress__btn" data-contact-goto="4" disabled>
+                <span class="contact-progress__n">04</span>
+                <span class="contact-progress__name">Review Brief</span>
+              </button>
+            </li>
+            </ol>
+            <p class="contact-progress__now" aria-hidden="true"><span data-contact-step-now>01</span> / 04 · <span data-contact-step-name>About You</span></p>
+          </nav>
+          <p class="contact-journey__note"><span class="contact-journey__pulse" aria-hidden="true"></span><span data-contact-note data-contact-note-done="Your brief has been sent.">Your brief is taking shape.</span></p>
+          <ul class="contact-journey__list"><li class="contact-journey__line"><span class="contact-journey__k">Email</span><a href="mailto:hello@messold.com">hello@messold.com</a></li><li class="contact-journey__line"><span class="contact-journey__k">Phone</span><a href="tel:+917291988880">+91 72919 88880</a></li></ul>
+        </div>
+      </aside>
+
+      <div class="contact-workspace" data-contact-formwrap>
+        <noscript><p class="contact-noscript">This form works best with JavaScript turned on. You can also email us at hello@messold.com.</p></noscript>
+        <form class="contact-form" id="contact-form" method="post" accept-charset="UTF-8" data-contact-form data-contact-endpoint="" data-contact-fallback="hello@messold.com">
+          <input type="hidden" name="submission_id" value="" data-contact-sid>
+          <input type="hidden" name="page_url" value="" data-contact-page-url>
+          <div class="contact-hp" aria-hidden="true"><label for="contact-f-hp">Leave this field empty</label><input id="contact-f-hp" name="contact_hp" type="text" tabindex="-1" autocomplete="off"></div>
+
+          <section class="contact-step" data-contact-step="1" aria-labelledby="contact-step-1-title">
+            <header class="contact-step__head">
+              <p class="contact-step__id"><span class="contact-step__idn">01</span><span class="contact-step__slash" aria-hidden="true">/</span><span>The introduction</span></p>
+              <h3 class="contact-step__title" id="contact-step-1-title" tabindex="-1"><span class="contact-step__mask"><span class="contact-step__line">First, who are we speaking with?</span></span></h3>
+              <p class="contact-step__intro">Just a few details so we know who we’re building this with.</p>
+            </header>
+            <div class="contact-step__body">
+              <div class="contact-grid">
+            <div class="contact-field contact-field--half" data-contact-field="full_name">
+              <label class="contact-field__label" for="contact-f-full_name"><span>Full name</span><span class="contact-tag-req">Required</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-full_name" name="full_name" type="text" aria-describedby="contact-f-full_name-err" data-contact-kind="text" autocomplete="name" placeholder="Your full name" maxlength="120" data-contact-required required></span>
+              <p class="contact-field__err" id="contact-f-full_name-err" data-contact-err hidden></p>
+            </div>
+            <div class="contact-field contact-field--half" data-contact-field="email">
+              <label class="contact-field__label" for="contact-f-email"><span>Work email</span><span class="contact-tag-req">Required</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-email" name="email" type="email" aria-describedby="contact-f-email-err" data-contact-kind="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="name@company.com" maxlength="200" data-contact-required required></span>
+              <p class="contact-field__err" id="contact-f-email-err" data-contact-err hidden></p>
+            </div>
+            <div class="contact-field contact-field--half" data-contact-field="phone">
+              <label class="contact-field__label" for="contact-f-phone"><span>Phone number</span><span class="contact-tag-req">Required</span></label>
+              <span class="contact-control contact-control--phone">
+                <span class="contact-phone__code"><select class="contact-phone__select" name="phone_code" aria-label="Country code" autocomplete="tel-country-code" data-contact-code><option value="+91" selected>+91 India</option><option value="+1">+1 United States / Canada</option><option value="+44">+44 United Kingdom</option><option value="+971">+971 United Arab Emirates</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+965">+965 Kuwait</option><option value="+968">+968 Oman</option><option value="+973">+973 Bahrain</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+880">+880 Bangladesh</option></select><span class="contact-phone__shown" aria-hidden="true"><span data-contact-code-shown>+91</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></span></span>
+                <input class="contact-input contact-phone__num" id="contact-f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" aria-describedby="contact-f-phone-err" data-contact-kind="phone" data-contact-required required placeholder="98765 43210">
+              </span>
+              <p class="contact-field__err" id="contact-f-phone-err" data-contact-err hidden></p>
+            </div>
+            <div class="contact-field contact-field--half" data-contact-field="company">
+              <label class="contact-field__label" for="contact-f-company"><span>Company / brand name</span><span class="contact-tag-req">Required</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-company" name="company" type="text" aria-describedby="contact-f-company-err" data-contact-kind="text" autocomplete="organization" placeholder="Brand or company name" maxlength="160" data-contact-required required></span>
+              <p class="contact-field__err" id="contact-f-company-err" data-contact-err hidden></p>
+            </div>
+            <div class="contact-field contact-field--half" data-contact-field="website">
+              <label class="contact-field__label" for="contact-f-website"><span>Website URL</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-website" name="website" type="text" aria-describedby="contact-f-website-err" data-contact-kind="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourbrand.com" maxlength="300"></span>
+              <p class="contact-field__err" id="contact-f-website-err" data-contact-err hidden></p>
+            </div>
+            <div class="contact-field contact-field--half" data-contact-field="social">
+              <label class="contact-field__label" for="contact-f-social"><span>Instagram / social media URL</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-social" name="social" type="text" aria-describedby="contact-f-social-err" data-contact-kind="social" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="instagram.com/brand or @brand" maxlength="300"></span>
+              <p class="contact-field__err" id="contact-f-social-err" data-contact-err hidden></p>
+            </div>
+              </div>
+            </div>
+            <div class="contact-step__nav" data-contact-nav hidden>
+              <span class="contact-step__count">Step 01 of 04</span>
+              <button type="button" class="contact-go contact-next" data-contact-next><span>Continue</span><span class="contact-go__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+            </div>
+          </section>
+
+          <section class="contact-step" data-contact-step="2" aria-labelledby="contact-step-2-title">
+            <header class="contact-step__head">
+              <p class="contact-step__id"><span class="contact-step__idn">02</span><span class="contact-step__slash" aria-hidden="true">/</span><span>The direction</span></p>
+              <h3 class="contact-step__title" id="contact-step-2-title" tabindex="-1"><span class="contact-step__mask"><span class="contact-step__line">What are we creating together?</span></span></h3>
+              <p class="contact-step__intro">Choose the area where you need our help.</p>
+            </header>
+            <div class="contact-step__body">
+              <fieldset class="contact-field contact-svc-pick" data-contact-field="service" data-contact-required aria-describedby="contact-f-service-err">
+                <legend class="contact-sr">What can we help you with?</legend>
+                <div class="contact-svc-list">
+              <label class="contact-svc-opt">
+                <input class="contact-svc-opt__input" type="radio" name="service" value="web" required>
+                <span class="contact-svc-opt__row">
+                  <span class="contact-svc-opt__n">01</span>
+                  <span class="contact-svc-opt__name">Website Development</span>
+                  <span class="contact-svc-opt__desc">Digital storefronts and websites built to perform.</span>
+                  <span class="contact-svc-opt__mark" aria-hidden="true"><span class="contact-svc-opt__sel">Selected</span><span class="contact-svc-opt__dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></span>
+                </span>
+              </label>
+              <label class="contact-svc-opt">
+                <input class="contact-svc-opt__input" type="radio" name="service" value="pm">
+                <span class="contact-svc-opt__row">
+                  <span class="contact-svc-opt__n">02</span>
+                  <span class="contact-svc-opt__name">Performance Marketing</span>
+                  <span class="contact-svc-opt__desc">Campaigns designed to attract, convert, and scale.</span>
+                  <span class="contact-svc-opt__mark" aria-hidden="true"><span class="contact-svc-opt__sel">Selected</span><span class="contact-svc-opt__dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></span>
+                </span>
+              </label>
+              <label class="contact-svc-opt">
+                <input class="contact-svc-opt__input" type="radio" name="service" value="ugc">
+                <span class="contact-svc-opt__row">
+                  <span class="contact-svc-opt__n">03</span>
+                  <span class="contact-svc-opt__name">UGC</span>
+                  <span class="contact-svc-opt__desc">Content that connects brands with real audiences.</span>
+                  <span class="contact-svc-opt__mark" aria-hidden="true"><span class="contact-svc-opt__sel">Selected</span><span class="contact-svc-opt__dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></span>
+                </span>
+              </label>
+              <label class="contact-svc-opt">
+                <input class="contact-svc-opt__input" type="radio" name="service" value="all">
+                <span class="contact-svc-opt__row">
+                  <span class="contact-svc-opt__n">04</span>
+                  <span class="contact-svc-opt__name">All of the Above</span>
+                  <span class="contact-svc-opt__desc">A complete digital growth partnership.</span>
+                  <span class="contact-svc-opt__mark" aria-hidden="true"><span class="contact-svc-opt__sel">Selected</span><span class="contact-svc-opt__dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></span>
+                </span>
+              </label>
+                </div>
+                <p class="contact-field__err" id="contact-f-service-err" data-contact-err hidden></p>
+              </fieldset>
+            </div>
+            <div class="contact-step__nav" data-contact-nav hidden>
+              <button type="button" class="contact-prev contact-back" data-contact-back><span class="contact-prev__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></span><span>Previous</span></button>
+              <button type="button" class="contact-go contact-next" data-contact-next><span>Continue</span><span class="contact-go__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+            </div>
+          </section>
+
+          <section class="contact-step" data-contact-step="3" aria-labelledby="contact-step-3-title">
+            <header class="contact-step__head">
+              <p class="contact-step__id"><span class="contact-step__idn">03</span><span class="contact-step__slash" aria-hidden="true">/</span><span>The details</span></p>
+              <h3 class="contact-step__title" id="contact-step-3-title" tabindex="-1"><span class="contact-step__mask"><span class="contact-step__line">Tell us a little more about the project.</span></span></h3>
+              <p class="contact-step__intro" data-contact-step3-intro data-contact-intro-web="A few questions about your website: the platform, the scope, your budget and timing." data-contact-intro-pm="A few questions about your advertising: platforms, goals, budget and timing." data-contact-intro-ugc="A few questions about the content you need: formats, volume, budget and timing." data-contact-intro-all="Three short chapters: website, marketing and content. Open each in turn; required questions are marked.">A few questions about the project. Answer what you can.</p>
+            </header>
+            <div class="contact-step__body">
+              <div class="contact-svcs" data-contact-svcs>
+          <div class="contact-svc" data-contact-svc="web" id="contact-svc-web">
+            <h4 class="contact-svc__head" hidden data-contact-svc-head>
+              <button type="button" class="contact-svc__toggle" aria-expanded="true" aria-controls="contact-svc-web-body" data-contact-svc-toggle>
+                <span class="contact-svc__n" aria-hidden="true">Chapter 01</span>
+                <span class="contact-svc__title">Website Development</span>
+                <span class="contact-svc__progress" aria-hidden="true"><span class="contact-svc__meter"><span class="contact-svc__fill"></span></span></span>
+                <span class="contact-svc__status" data-contact-svc-status></span>
+                <span class="contact-svc__icon" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </button>
+            </h4>
+            <div class="contact-collapse" id="contact-svc-web-body" data-contact-svc-body><div class="contact-collapse__in">
+              <fieldset class="contact-svc__set" data-contact-svc-set>
+                <legend class="contact-svc__legend">Website Development</legend>
+                <div class="contact-grid">
+            <fieldset class="contact-field contact-q contact-q--text" data-contact-field="web_type" data-contact-group="radio" data-contact-required aria-describedby="contact-f-web_type-err">
+              <legend class="contact-field__label"><span>What type of website do you need?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--text" style="--contact-n:5"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_type" value="Shopify Store"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Shopify</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_type" value="Shopify Plus Store"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Shopify Plus</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_type" value="WordPress Website"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">WordPress</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_type" value="Custom Website"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Custom Website</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_type" value="Other"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Other</span></span></label></div>
+              <div class="contact-reveal" data-contact-show="web_type=Other"><div class="contact-reveal__in">
+                <label class="contact-sr" for="contact-f-web_type_other">Please specify</label>
+                <span class="contact-control contact-control--other"><input class="contact-input" id="contact-f-web_type_other" name="web_type_other" type="text" maxlength="200" placeholder="Please specify (optional)" data-contact-kind="text"></span>
+              </div></div>
+              <p class="contact-field__err" id="contact-f-web_type-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--text" data-contact-field="web_requirement" data-contact-group="radio" data-contact-required aria-describedby="contact-f-web_requirement-err">
+              <legend class="contact-field__label"><span>What best describes your requirement?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--text" style="--contact-n:5"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_requirement" value="New Website Development"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">New Development</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_requirement" value="Existing Website Redesign"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Redesign</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_requirement" value="Website Migration"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Migration</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_requirement" value="Website Improvements / Optimisation"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Optimisation</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_requirement" value="Custom Functionality"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Custom Functionality</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-web_requirement-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--segment" data-contact-field="web_has_site" data-contact-group="radio" data-contact-required aria-describedby="contact-f-web_has_site-err">
+              <legend class="contact-field__label"><span>Do you currently have a website?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--segment" style="--contact-n:2"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_has_site" value="Yes"><span class="contact-choice__box"><span class="contact-choice__text">Yes</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_has_site" value="No"><span class="contact-choice__box"><span class="contact-choice__text">No</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-web_has_site-err" data-contact-err hidden></p>
+            </fieldset>
+            <div class="contact-reveal contact-reveal--field" data-contact-show="web_has_site=Yes"><div class="contact-reveal__in">
+            <div class="contact-field" data-contact-field="web_existing_url">
+              <label class="contact-field__label" for="contact-f-web_existing_url"><span>Your existing website URL</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-web_existing_url" name="web_existing_url" type="text" aria-describedby="contact-f-web_existing_url-err" data-contact-kind="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourbrand.com" maxlength="300" data-contact-prefill="website"></span>
+              <p class="contact-field__err" id="contact-f-web_existing_url-err" data-contact-err hidden></p>
+            </div>
+            </div></div>
+            <fieldset class="contact-field contact-q contact-q--scale" data-contact-field="web_products" data-contact-group="radio" aria-describedby="contact-f-web_products-err">
+              <legend class="contact-field__label"><span>Approximately how many products will your website have?</span><span class="contact-tag-opt">Optional</span></legend>
+              <div class="contact-choices contact-choices--scale" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_products" value="Under 50"><span class="contact-choice__box"><span class="contact-choice__text">Under 50</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_products" value="50–200"><span class="contact-choice__box"><span class="contact-choice__text">50–200</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_products" value="200–500"><span class="contact-choice__box"><span class="contact-choice__text">200–500</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_products" value="500+"><span class="contact-choice__box"><span class="contact-choice__text">500+</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-web_products-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--scale" data-contact-field="web_budget" data-contact-group="radio" data-contact-required data-contact-summary-group="plan" aria-describedby="contact-f-web_budget-err">
+              <legend class="contact-field__label"><span>What is your expected project budget?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--scale" style="--contact-n:5"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_budget" value="Under ₹50,000"><span class="contact-choice__box"><span class="contact-choice__text">Under ₹50,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_budget" value="₹50,000–₹1,00,000"><span class="contact-choice__box"><span class="contact-choice__text">₹50,000–₹1,00,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_budget" value="₹1,00,000–₹2,50,000"><span class="contact-choice__box"><span class="contact-choice__text">₹1,00,000–₹2,50,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_budget" value="₹2,50,000–₹5,00,000"><span class="contact-choice__box"><span class="contact-choice__text">₹2,50,000–₹5,00,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_budget" value="₹5,00,000+"><span class="contact-choice__box"><span class="contact-choice__text">₹5,00,000+</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-web_budget-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--timeline" data-contact-field="web_start" data-contact-group="radio" data-contact-required data-contact-summary-group="plan" aria-describedby="contact-f-web_start-err">
+              <legend class="contact-field__label"><span>When would you like to start?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--timeline" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_start" value="Immediately"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Immediately</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_start" value="Within 2–4 weeks"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Within 2–4 weeks</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_start" value="Within 1–2 months"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Within 1–2 months</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="web_start" value="Just exploring"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Just exploring</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-web_start-err" data-contact-err hidden></p>
+            </fieldset>
+            <div class="contact-field" data-contact-field="web_notes">
+              <label class="contact-field__label" for="contact-f-web_notes"><span>Tell us a little more about your website requirements.</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control contact-control--area"><textarea class="contact-input contact-textarea" id="contact-f-web_notes" name="web_notes" rows="5" maxlength="5000" aria-describedby="contact-f-web_notes-err" data-contact-kind="textarea" placeholder="Pages, features, integrations, references you like…"></textarea></span>
+              <p class="contact-field__err" id="contact-f-web_notes-err" data-contact-err hidden></p>
+            </div>
+                </div>
+                <div class="contact-svc__next" data-contact-svc-next hidden>
+                  <button type="button" class="contact-link" data-contact-svc-go="1"><span>Next chapter: Performance Marketing</span><span class="contact-link__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+                </div>
+              </fieldset>
+            </div></div>
+          </div>
+          <div class="contact-svc" data-contact-svc="pm" id="contact-svc-pm">
+            <h4 class="contact-svc__head" hidden data-contact-svc-head>
+              <button type="button" class="contact-svc__toggle" aria-expanded="true" aria-controls="contact-svc-pm-body" data-contact-svc-toggle>
+                <span class="contact-svc__n" aria-hidden="true">Chapter 02</span>
+                <span class="contact-svc__title">Performance Marketing</span>
+                <span class="contact-svc__progress" aria-hidden="true"><span class="contact-svc__meter"><span class="contact-svc__fill"></span></span></span>
+                <span class="contact-svc__status" data-contact-svc-status></span>
+                <span class="contact-svc__icon" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </button>
+            </h4>
+            <div class="contact-collapse" id="contact-svc-pm-body" data-contact-svc-body><div class="contact-collapse__in">
+              <fieldset class="contact-svc__set" data-contact-svc-set>
+                <legend class="contact-svc__legend">Performance Marketing</legend>
+                <div class="contact-grid">
+            <fieldset class="contact-field contact-q contact-q--text" data-contact-field="pm_platforms" data-contact-group="radio" data-contact-required aria-describedby="contact-f-pm_platforms-err">
+              <legend class="contact-field__label"><span>Which platforms are you interested in?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--text" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_platforms" value="Meta Ads"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Meta Ads</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_platforms" value="Google Ads"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Google Ads</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_platforms" value="Both Meta and Google"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Both</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_platforms" value="Other"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Other</span></span></label></div>
+              <div class="contact-reveal" data-contact-show="pm_platforms=Other"><div class="contact-reveal__in">
+                <label class="contact-sr" for="contact-f-pm_platforms_other">Please specify</label>
+                <span class="contact-control contact-control--other"><input class="contact-input" id="contact-f-pm_platforms_other" name="pm_platforms_other" type="text" maxlength="200" placeholder="Please specify (optional)" data-contact-kind="text"></span>
+              </div></div>
+              <p class="contact-field__err" id="contact-f-pm_platforms-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--segment" data-contact-field="pm_running" data-contact-group="radio" data-contact-required aria-describedby="contact-f-pm_running-err">
+              <legend class="contact-field__label"><span>Are you currently running paid campaigns?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--segment" style="--contact-n:3"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_running" value="Yes"><span class="contact-choice__box"><span class="contact-choice__text">Yes</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_running" value="No"><span class="contact-choice__box"><span class="contact-choice__text">No</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_running" value="Previously, but not currently"><span class="contact-choice__box"><span class="contact-choice__text">Previously, but not currently</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-pm_running-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--scale" data-contact-field="pm_budget" data-contact-group="radio" data-contact-required data-contact-summary-group="plan" aria-describedby="contact-f-pm_budget-err">
+              <legend class="contact-field__label"><span>What is your approximate monthly advertising budget?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--scale" style="--contact-n:5"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_budget" value="Under ₹50,000"><span class="contact-choice__box"><span class="contact-choice__text">Under ₹50,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_budget" value="₹50,000–₹1,00,000"><span class="contact-choice__box"><span class="contact-choice__text">₹50,000–₹1,00,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_budget" value="₹1,00,000–₹3,00,000"><span class="contact-choice__box"><span class="contact-choice__text">₹1,00,000–₹3,00,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_budget" value="₹3,00,000–₹5,00,000"><span class="contact-choice__box"><span class="contact-choice__text">₹3,00,000–₹5,00,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_budget" value="₹5,00,000+"><span class="contact-choice__box"><span class="contact-choice__text">₹5,00,000+</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-pm_budget-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--tags" data-contact-field="pm_goals" data-contact-group="checkbox" data-contact-required aria-describedby="contact-f-pm_goals-err">
+              <legend class="contact-field__label"><span>What are your primary goals?</span><span class="contact-tag-req">Required</span></legend><p class="contact-field__hint">Choose all that apply.</p>
+              <div class="contact-choices contact-choices--tags" style="--contact-n:5"><label class="contact-choice"><input class="contact-choice__input" type="checkbox" name="pm_goals" value="Increase Sales"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="contact-choice__plus" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg viewBox="0 0 20 20" class="contact-choice__check" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span class="contact-choice__text">Increase Sales</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="checkbox" name="pm_goals" value="Generate Leads"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="contact-choice__plus" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg viewBox="0 0 20 20" class="contact-choice__check" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span class="contact-choice__text">Generate Leads</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="checkbox" name="pm_goals" value="Improve ROAS"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="contact-choice__plus" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg viewBox="0 0 20 20" class="contact-choice__check" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span class="contact-choice__text">Improve ROAS</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="checkbox" name="pm_goals" value="Increase Brand Awareness"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="contact-choice__plus" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg viewBox="0 0 20 20" class="contact-choice__check" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span class="contact-choice__text">Brand Awareness</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="checkbox" name="pm_goals" value="Scale Existing Campaigns"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="contact-choice__plus" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg viewBox="0 0 20 20" class="contact-choice__check" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span class="contact-choice__text">Scale Existing Campaigns</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-pm_goals-err" data-contact-err hidden></p>
+            </fieldset>
+            <div class="contact-field" data-contact-field="pm_website">
+              <label class="contact-field__label" for="contact-f-pm_website"><span>Your website URL</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control"><input class="contact-input" id="contact-f-pm_website" name="pm_website" type="text" aria-describedby="contact-f-pm_website-err" data-contact-kind="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourbrand.com" maxlength="300" data-contact-prefill="website"></span>
+              <p class="contact-field__err" id="contact-f-pm_website-err" data-contact-err hidden></p>
+            </div>
+            <fieldset class="contact-field contact-q contact-q--timeline" data-contact-field="pm_start" data-contact-group="radio" data-contact-required data-contact-summary-group="plan" aria-describedby="contact-f-pm_start-err">
+              <legend class="contact-field__label"><span>When are you looking to start?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--timeline" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_start" value="Immediately"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Immediately</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_start" value="Within 2–4 weeks"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Within 2–4 weeks</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_start" value="Within 1–2 months"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Within 1–2 months</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="pm_start" value="Just exploring"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Just exploring</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-pm_start-err" data-contact-err hidden></p>
+            </fieldset>
+            <div class="contact-field" data-contact-field="pm_notes">
+              <label class="contact-field__label" for="contact-f-pm_notes"><span>Tell us more about your marketing goals or current challenges.</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control contact-control--area"><textarea class="contact-input contact-textarea" id="contact-f-pm_notes" name="pm_notes" rows="5" maxlength="5000" aria-describedby="contact-f-pm_notes-err" data-contact-kind="textarea" placeholder="Current results, what’s working, what isn’t…"></textarea></span>
+              <p class="contact-field__err" id="contact-f-pm_notes-err" data-contact-err hidden></p>
+            </div>
+                </div>
+                <div class="contact-svc__next" data-contact-svc-next hidden>
+                  <button type="button" class="contact-link" data-contact-svc-go="2"><span>Next chapter: UGC</span><span class="contact-link__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+                </div>
+              </fieldset>
+            </div></div>
+          </div>
+          <div class="contact-svc" data-contact-svc="ugc" id="contact-svc-ugc">
+            <h4 class="contact-svc__head" hidden data-contact-svc-head>
+              <button type="button" class="contact-svc__toggle" aria-expanded="true" aria-controls="contact-svc-ugc-body" data-contact-svc-toggle>
+                <span class="contact-svc__n" aria-hidden="true">Chapter 03</span>
+                <span class="contact-svc__title">UGC</span>
+                <span class="contact-svc__progress" aria-hidden="true"><span class="contact-svc__meter"><span class="contact-svc__fill"></span></span></span>
+                <span class="contact-svc__status" data-contact-svc-status></span>
+                <span class="contact-svc__icon" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </button>
+            </h4>
+            <div class="contact-collapse" id="contact-svc-ugc-body" data-contact-svc-body><div class="contact-collapse__in">
+              <fieldset class="contact-svc__set" data-contact-svc-set>
+                <legend class="contact-svc__legend">UGC (User Generated Content)</legend>
+                <div class="contact-grid">
+            <fieldset class="contact-field contact-q contact-q--text" data-contact-field="ugc_type" data-contact-group="radio" data-contact-required aria-describedby="contact-f-ugc_type-err">
+              <legend class="contact-field__label"><span>What type of UGC content are you looking for?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--text" style="--contact-n:7"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="Product Demonstration Videos"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Product Demonstrations</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="Product Reviews / Testimonials"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Reviews / Testimonials</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="Unboxing Videos"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Unboxing</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="Lifestyle / Aesthetic Videos"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Lifestyle Content</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="Talking Head Videos"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Talking Head Videos</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="Ad Creatives"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Ad Creatives</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_type" value="A Combination of These"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Combination</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-ugc_type-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--scale" data-contact-field="ugc_quantity" data-contact-group="radio" data-contact-required aria-describedby="contact-f-ugc_quantity-err">
+              <legend class="contact-field__label"><span>Approximately how many videos do you need?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--scale" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_quantity" value="1–5"><span class="contact-choice__box"><span class="contact-choice__text">1–5</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_quantity" value="5–10"><span class="contact-choice__box"><span class="contact-choice__text">5–10</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_quantity" value="10–20"><span class="contact-choice__box"><span class="contact-choice__text">10–20</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_quantity" value="20+"><span class="contact-choice__box"><span class="contact-choice__text">20+</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-ugc_quantity-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--text" data-contact-field="ugc_usage" data-contact-group="radio" data-contact-required aria-describedby="contact-f-ugc_usage-err">
+              <legend class="contact-field__label"><span>Where will you use the content?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--text" style="--contact-n:5"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_usage" value="Instagram"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Instagram</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_usage" value="Facebook Ads"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Facebook Ads</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_usage" value="Website"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Website</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_usage" value="Amazon / Marketplace"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Amazon / Marketplace</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_usage" value="Multiple Platforms"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Multiple Platforms</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-ugc_usage-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--segment" data-contact-field="ugc_products" data-contact-group="radio" data-contact-required aria-describedby="contact-f-ugc_products-err">
+              <legend class="contact-field__label"><span>Do you already have products ready for content creation?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--segment" style="--contact-n:3"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_products" value="Yes"><span class="contact-choice__box"><span class="contact-choice__text">Yes</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_products" value="No"><span class="contact-choice__box"><span class="contact-choice__text">No</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_products" value="Need to discuss"><span class="contact-choice__box"><span class="contact-choice__text">Need to discuss</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-ugc_products-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--scale" data-contact-field="ugc_budget" data-contact-group="radio" data-contact-required data-contact-summary-group="plan" aria-describedby="contact-f-ugc_budget-err">
+              <legend class="contact-field__label"><span>What is your expected monthly or project budget?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--scale" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_budget" value="Under ₹25,000"><span class="contact-choice__box"><span class="contact-choice__text">Under ₹25,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_budget" value="₹25,000–₹50,000"><span class="contact-choice__box"><span class="contact-choice__text">₹25,000–₹50,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_budget" value="₹50,000–₹1,00,000"><span class="contact-choice__box"><span class="contact-choice__text">₹50,000–₹1,00,000</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_budget" value="₹1,00,000+"><span class="contact-choice__box"><span class="contact-choice__text">₹1,00,000+</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-ugc_budget-err" data-contact-err hidden></p>
+            </fieldset>
+            <fieldset class="contact-field contact-q contact-q--timeline" data-contact-field="ugc_start" data-contact-group="radio" data-contact-required data-contact-summary-group="plan" aria-describedby="contact-f-ugc_start-err">
+              <legend class="contact-field__label"><span>When do you need the content?</span><span class="contact-tag-req">Required</span></legend>
+              <div class="contact-choices contact-choices--timeline" style="--contact-n:4"><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_start" value="Immediately"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Immediately</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_start" value="Within 2–4 weeks"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Within 2–4 weeks</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_start" value="Within 1–2 months"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Within 1–2 months</span></span></label><label class="contact-choice"><input class="contact-choice__input" type="radio" name="ugc_start" value="Just exploring"><span class="contact-choice__box"><span class="contact-choice__mark" aria-hidden="true"><span class="contact-choice__dot"></span></span><span class="contact-choice__text">Just exploring</span></span></label></div>
+              <p class="contact-field__err" id="contact-f-ugc_start-err" data-contact-err hidden></p>
+            </fieldset>
+            <div class="contact-field" data-contact-field="ugc_notes">
+              <label class="contact-field__label" for="contact-f-ugc_notes"><span>Share any additional requirements or creative references.</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control contact-control--area"><textarea class="contact-input contact-textarea" id="contact-f-ugc_notes" name="ugc_notes" rows="5" maxlength="5000" aria-describedby="contact-f-ugc_notes-err" data-contact-kind="textarea" placeholder="Links to videos you like, tone, products, deadlines…"></textarea></span>
+              <p class="contact-field__err" id="contact-f-ugc_notes-err" data-contact-err hidden></p>
+            </div>
+                </div>
+              </fieldset>
+            </div></div>
+          </div>
+              </div>
+            </div>
+            <div class="contact-step__nav" data-contact-nav hidden>
+              <button type="button" class="contact-prev contact-back" data-contact-back><span class="contact-prev__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></span><span>Previous</span></button>
+              <button type="button" class="contact-go contact-next" data-contact-next><span>Continue</span><span class="contact-go__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+            </div>
+          </section>
+
+          <section class="contact-step" data-contact-step="4" aria-labelledby="contact-step-4-title">
+            <header class="contact-step__head">
+              <p class="contact-step__id"><span class="contact-step__idn">04</span><span class="contact-step__slash" aria-hidden="true">/</span><span>Ready to begin</span></p>
+              <h3 class="contact-step__title" id="contact-step-4-title" tabindex="-1"><span class="contact-step__mask"><span class="contact-step__line">Here’s what we’ve got so far.</span></span></h3>
+              <p class="contact-step__intro">Read it through, add anything we’ve missed, and send it over.</p>
+            </header>
+            <div class="contact-step__body">
+              <div class="contact-summary" data-contact-summary hidden></div>
+              <div class="contact-grid contact-grid--final">
+            <div class="contact-field" data-contact-field="message">
+              <label class="contact-field__label" for="contact-f-message"><span>Anything else you’d like us to know?</span><span class="contact-tag-opt">Optional</span></label>
+              <span class="contact-control contact-control--area"><textarea class="contact-input contact-textarea" id="contact-f-message" name="message" rows="5" maxlength="5000" aria-describedby="contact-f-message-err" data-contact-kind="textarea"></textarea></span>
+              <p class="contact-field__err" id="contact-f-message-err" data-contact-err hidden></p>
+            </div>
+                <div class="contact-field contact-consent" data-contact-field="consent">
+                  <label class="contact-consent__label">
+                    <input class="contact-consent__input" type="checkbox" name="consent" value="yes" required data-contact-required aria-describedby="contact-f-consent-err">
+                    <span class="contact-consent__box" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
+                    <span class="contact-consent__text">I agree to the processing of my details to respond to this enquiry, as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+                  </label>
+                  <p class="contact-field__err" id="contact-f-consent-err" data-contact-err hidden></p>
+                </div>
+              </div>
+              <div class="contact-alert" role="alert" data-contact-alert data-contact-error="We couldn’t send your brief. Your answers are still here — please try again." hidden></div>
+            </div>
+            <div class="contact-step__nav">
+              <span data-contact-nav hidden><button type="button" class="contact-prev contact-back" data-contact-back><span class="contact-prev__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></span><span>Previous</span></button></span>
+              <button type="submit" class="contact-go contact-submit" data-contact-submit>
+                <span class="contact-submit__label" data-contact-submit-label>Submit Project Brief</span>
+                <span class="contact-submit__busy" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="contact-go__arrow contact-submit__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+              </button>
+            </div>
+          </section>
+        </form>
+
+        <div class="contact-done" data-contact-done hidden tabindex="-1" role="status">
+          <svg class="contact-done__mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="contact-done__ring" cx="32" cy="32" r="30"/><path class="contact-done__tick" d="M21 33l7.5 7.5L44 25"/></svg>
+          <p class="contact-done__kicker">Brief received</p>
+          <p class="contact-done__title">Your brief is on its way.</p>
+          <p class="contact-done__copy">Thank you for sharing your project with us. Our team will review the details and get in touch.</p>
+          <p class="contact-done__ref" data-contact-done-ref></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · TRUSTED BY ==================================================
+       content.json -> logos.items (any number; 50-60 is fine). Items are split
+       across two rows; each row repeats its sequence so the loop is seamless. -->
+  <section class="contact-logos" id="contact-logos" aria-labelledby="contact-logos-title">
+    <div class="contact-wrap contact-logos__head">
+      <p class="contact-label" data-contact-fade><span class="contact-label__n">02</span><span class="contact-label__rule" aria-hidden="true"></span><span>In good company</span></p>
+      <h2 class="contact-h2 contact-logos__title" id="contact-logos-title" data-contact-fade>Trusted by ambitious brands.</h2>
+    </div>
+    <div class="contact-logos__rows" data-contact-logos>
+        <div class="contact-logos__row contact-logos__row--ltr" style="--contact-marquee-n:13">
+          <ul class="contact-logos__track" role="list"><li class="contact-logo"><img src="assets/logos/udd.webp" alt="Udd" width="201" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/weaving-cult.webp" alt="Weaving Cult" width="216" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/yelloe.webp" alt="Yelloé" width="165" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/phuljhadi.webp" alt="Phuljhadi" width="348" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/kraftsmiths.webp" alt="KraftSmiths" width="237" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/sila.webp" alt="Sila Atelier" width="155" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/relaxo.webp" alt="Relaxo" width="521" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/skoda.webp" alt="Škoda" width="675" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/zara.webp" alt="Zara" width="230" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/amaara-herbs.webp" alt="Amaara Herbs" width="172" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/miniklub.webp" alt="Miniklub" width="485" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/naturepro.webp" alt="NaturePro" width="462" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/cinepolis.webp" alt="Cinépolis" width="435" height="96" loading="lazy" decoding="async"></li><li class="contact-logos__copy" aria-hidden="true"><ul class="contact-logos__dup" role="list"><li class="contact-logo" aria-hidden="true"><img src="assets/logos/udd.webp" alt="" width="201" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/weaving-cult.webp" alt="" width="216" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/yelloe.webp" alt="" width="165" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/phuljhadi.webp" alt="" width="348" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/kraftsmiths.webp" alt="" width="237" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/sila.webp" alt="" width="155" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/relaxo.webp" alt="" width="521" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/skoda.webp" alt="" width="675" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/zara.webp" alt="" width="230" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/amaara-herbs.webp" alt="" width="172" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/miniklub.webp" alt="" width="485" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/naturepro.webp" alt="" width="462" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/cinepolis.webp" alt="" width="435" height="96" loading="lazy" decoding="async"></li></ul></li></ul>
+        </div>
+        <div class="contact-logos__row contact-logos__row--rtl" style="--contact-marquee-n:13">
+          <ul class="contact-logos__track" role="list"><li class="contact-logo"><img src="assets/logos/powersutra.webp" alt="Powersutra" width="440" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/noise.webp" alt="Noise" width="343" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/lotus-herbals.webp" alt="Lotus Herbals" width="224" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/decathlon.webp" alt="Decathlon" width="612" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/harrys.webp" alt="Harry’s" width="525" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/mitsubishi.webp" alt="Mitsubishi" width="586" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/teabox.webp" alt="Teabox" width="405" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/lamborghini.webp" alt="Lamborghini" width="96" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/theme-my-party.webp" alt="Theme My Party" width="354" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/house-of-nitya.webp" alt="House of Nitya" width="136" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/frater.webp" alt="Frater" width="164" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" style="--contact-logo-scale:1.25"><img src="assets/logos/leaf.webp" alt="LEAF" width="134" height="96" loading="lazy" decoding="async"></li><li class="contact-logo"><img src="assets/logos/recode.webp" alt="Recode USA" width="439" height="96" loading="lazy" decoding="async"></li><li class="contact-logos__copy" aria-hidden="true"><ul class="contact-logos__dup" role="list"><li class="contact-logo" aria-hidden="true"><img src="assets/logos/powersutra.webp" alt="" width="440" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/noise.webp" alt="" width="343" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/lotus-herbals.webp" alt="" width="224" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/decathlon.webp" alt="" width="612" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/harrys.webp" alt="" width="525" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/mitsubishi.webp" alt="" width="586" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/teabox.webp" alt="" width="405" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/lamborghini.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/theme-my-party.webp" alt="" width="354" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/house-of-nitya.webp" alt="" width="136" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/frater.webp" alt="" width="164" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true" style="--contact-logo-scale:1.25"><img src="assets/logos/leaf.webp" alt="" width="134" height="96" loading="lazy" decoding="async"></li><li class="contact-logo" aria-hidden="true"><img src="assets/logos/recode.webp" alt="" width="439" height="96" loading="lazy" decoding="async"></li></ul></li></ul>
+        </div>
+    </div>
+    
+  </section>
+
+  <!-- 03 · TESTIMONIALS ================================================
+       Same data structure, assets and behaviour as the About page carousel:
+       3 cards on desktop, 2 on tablet, 1 on mobile, one card per step. -->
+  <section class="contact-films" id="contact-films" aria-labelledby="contact-films-title">
+    <div class="contact-wrap">
+      <header class="contact-films__head">
+        <p class="contact-label" data-contact-fade><span class="contact-label__n">03</span><span class="contact-label__rule" aria-hidden="true"></span><span>Client stories</span></p>
+        <h2 class="contact-h2 contact-films__title" id="contact-films-title" data-contact-fade>Don’t just take our word for it.</h2>
+        <p class="contact-films__intro" data-contact-fade>Real conversations. Real experiences. Hear directly from the people we’ve worked with.</p>
+      </header>
+      <div class="contact-tcar" data-contact-tcar role="region" aria-roledescription="carousel" aria-label="Client video testimonials">
+        <div class="contact-tcar__viewport" data-contact-tcar-viewport>
+          <ul class="contact-tcar__track" role="list" data-contact-tcar-track>
+            <li class="contact-tcard" data-contact-tcard role="group" aria-roledescription="slide" aria-label="1 of 3">
+              <a class="contact-tcard__media" href="assets/video/voice-aayushi.mp4" data-contact-play data-contact-film="0" data-contact-video="assets/video/voice-aayushi.mp4" data-contact-poster="assets/img/t-aayushi-960.webp" data-contact-label="Client story 01" data-contact-client="Aayushi Jain" data-contact-detail="Founder, Weaving Cult" aria-label="Play video testimonial: Aayushi Jain, Weaving Cult">
+                <span class="contact-tcard__frame" data-contact-film-media><img src="assets/img/t-aayushi-960.webp" srcset="assets/img/t-aayushi-640.webp 640w, assets/img/t-aayushi-960.webp 960w" sizes="(min-width: 1025px) 440px, (min-width: 768px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
+                <span class="contact-tcard__shade" aria-hidden="true"></span>
+                <span class="contact-tcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="contact-tcard__dur">1:14</span>
+              </a>
+              <div class="contact-tcard__meta">
+                <p class="contact-tcard__name">Aayushi Jain</p>
+                <p class="contact-tcard__role">Founder &#183; Weaving Cult</p>
+              </div>
+            </li>
+            <li class="contact-tcard" data-contact-tcard role="group" aria-roledescription="slide" aria-label="2 of 3">
+              <a class="contact-tcard__media" href="assets/video/voice-pooja.mp4" data-contact-play data-contact-film="1" data-contact-video="assets/video/voice-pooja.mp4" data-contact-poster="assets/img/t-pooja-960.webp" data-contact-label="Client story 02" data-contact-client="Dr. Pooja Malhotra" data-contact-detail="Founder, Powersutra" aria-label="Play video testimonial: Dr. Pooja Malhotra, Powersutra">
+                <span class="contact-tcard__frame" data-contact-film-media><img src="assets/img/t-pooja-960.webp" srcset="assets/img/t-pooja-640.webp 640w, assets/img/t-pooja-960.webp 960w" sizes="(min-width: 1025px) 440px, (min-width: 768px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
+                <span class="contact-tcard__shade" aria-hidden="true"></span>
+                <span class="contact-tcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="contact-tcard__dur">0:22</span>
+              </a>
+              <div class="contact-tcard__meta">
+                <p class="contact-tcard__name">Dr. Pooja Malhotra</p>
+                <p class="contact-tcard__role">Founder &#183; Powersutra</p>
+              </div>
+            </li>
+            <li class="contact-tcard" data-contact-tcard role="group" aria-roledescription="slide" aria-label="3 of 3">
+              <a class="contact-tcard__media" href="assets/video/voice-adeeb.mp4" data-contact-play data-contact-film="2" data-contact-video="assets/video/voice-adeeb.mp4" data-contact-poster="assets/img/t-adeeb-960.webp" data-contact-label="Client story 03" data-contact-client="Adeeb Rais" data-contact-detail="Founder, Actor, Director, Love A Lot" aria-label="Play video testimonial: Adeeb Rais, Love A Lot">
+                <span class="contact-tcard__frame" data-contact-film-media><img src="assets/img/t-adeeb-960.webp" srcset="assets/img/t-adeeb-640.webp 640w, assets/img/t-adeeb-960.webp 960w" sizes="(min-width: 1025px) 440px, (min-width: 768px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
+                <span class="contact-tcard__shade" aria-hidden="true"></span>
+                <span class="contact-tcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="contact-tcard__dur">2:33</span>
+              </a>
+              <div class="contact-tcard__meta">
+                <p class="contact-tcard__name">Adeeb Rais</p>
+                <p class="contact-tcard__role">Founder, Actor, Director &#183; Love A Lot</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="contact-tcar__bar" data-contact-tcar-bar hidden>
+          <p class="contact-tcar__count" aria-hidden="true"><span data-contact-tcar-range>01&#8211;03</span><span>/</span><span data-contact-tcar-total>03</span></p>
+          <span class="contact-tcar__progress" aria-hidden="true"><span class="contact-tcar__thumb" data-contact-tcar-thumb></span></span>
+          <div class="contact-tcar__nav">
+            <button type="button" class="contact-tcar__btn" aria-label="Previous testimonial" data-contact-tcar-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button>
+            <button type="button" class="contact-tcar__btn" aria-label="Next testimonial" data-contact-tcar-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <p class="contact-sr" aria-live="polite" data-contact-tcar-status></p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- 04 · WHAT HAPPENS NEXT ============================================ -->
+  <section class="contact-after" aria-labelledby="contact-after-title">
+    <div class="contact-wrap">
+      <header class="contact-after__head">
+        <p class="contact-label" data-contact-fade><span class="contact-label__n">04</span><span class="contact-label__rule" aria-hidden="true"></span><span>After you send</span></p>
+        <h2 class="contact-h2 contact-after__title" id="contact-after-title" data-contact-fade>Here’s what happens next.</h2>
+      </header>
+      <ol class="contact-steps">
+        <li class="contact-steps__item" data-contact-fade>
+          <span class="contact-steps__n">01</span>
+          <h3 class="contact-steps__title">We review your enquiry</h3>
+          <p class="contact-steps__copy">Our team goes through your requirements and understands what you’re looking to achieve.</p>
+        </li>
+        <li class="contact-steps__item" data-contact-fade>
+          <span class="contact-steps__n">02</span>
+          <h3 class="contact-steps__title">We get in touch</h3>
+          <p class="contact-steps__copy">We connect with you to discuss your project, priorities, and expectations.</p>
+        </li>
+        <li class="contact-steps__item" data-contact-fade>
+          <span class="contact-steps__n">03</span>
+          <h3 class="contact-steps__title">We plan the next step</h3>
+          <p class="contact-steps__copy">If there’s a good fit, we discuss the approach, scope, and next steps.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 · FINAL CTA ===================================================== -->
+  <section class="contact-final" aria-labelledby="contact-final-title">
+    <div class="contact-wrap contact-final__grid">
+      <p class="contact-label" data-contact-fade><span class="contact-label__n">05</span><span class="contact-label__rule" aria-hidden="true"></span><span>Start a project</span></p>
+      <h2 class="contact-final__title" id="contact-final-title" data-contact-fade><span class="contact-final__l">Have something in mind?</span> <span class="contact-final__l contact-final__l--2">Let’s make it happen.</span></h2>
+      <div class="contact-final__side" data-contact-fade>
+        <p class="contact-final__copy">Tell us what you’re planning, and let’s figure out the next step together.</p>
+        <a class="contact-btn contact-btn--light contact-cta" href="#contact-enquiry" data-contact-start><span>Start Your Project</span><span class="contact-btn__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- video player (one <video>, source set on open, removed on close) -->
+  <dialog class="contact-video-modal" aria-labelledby="contact-video-title" data-contact-player>
+    <div class="contact-video-modal__panel" data-contact-player-panel>
+      <div class="contact-video-modal__bar">
+        <p class="contact-video-modal__title" id="contact-video-title"><span class="contact-video-modal__label" data-contact-player-label></span><span data-contact-player-client></span><span class="contact-video-modal__detail" data-contact-player-detail></span></p>
+        <button type="button" class="contact-video-modal__close" aria-label="Close video" data-contact-player-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+      <div class="contact-video-modal__stage" data-contact-player-stage>
+        <video class="contact-video-modal__video" controls playsinline preload="none" data-contact-player-video aria-label="Client story video"></video>
+      </div>
+      <div class="contact-video-modal__nav">
+        <button type="button" class="contact-video-modal__step" data-contact-player-prev><span class="contact-video-modal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></span><span>Previous video</span></button>
+        <span class="contact-video-modal__count" data-contact-player-count></span>
+        <button type="button" class="contact-video-modal__step" data-contact-player-next><span>Next video</span><span class="contact-video-modal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+      </div>
+    </div>
+  </dialog>
+</main>
+ <script src="footer.js" defer></script>
+</body>
+</html>

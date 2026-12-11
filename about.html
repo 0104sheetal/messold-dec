@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us</title>
+<meta name="claude:search" content="An immersive About us page for a digital studio, told in chapters: introduction, how it began, beliefs, culture journal, the people, client testimonials, the journey and a closing invitation. Monochrome editorial design with art-directed photography, clickable team profiles, a photo lightbox and a data-driven three-up video testimonial carousel. Story, values, team and client video testimonials come from the agency's own pages; studio photos are labelled placeholders.">
+<meta name="description" content="Inside our world: the people, ideas and story behind the studio.">
+<!-- PREVIEW WRAPPER ONLY — on your site, load about.css and the three scripts, then paste the <main class="about-page"> block between your header and footer. -->
+<link rel="preload" href="assets/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="about.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script defer src="about.js"></script>
+</head>
+<body style="margin:0">
+
+<!-- =====================================================================
+     ABOUT US — "Inside our world"
+     Everything lives inside .about-page; every class and id uses about-.
+     Content comes from content.json (gen_about.py). Entries marked demo are
+     SAMPLE content from the brief: fictional people and sample statements.
+     Complete without JavaScript: profiles show inline, photos and videos
+     open as plain files, and every chapter reads top to bottom.
+     ===================================================================== -->
+<main class="about-page" id="about-page">
+<script>(function(){var p=document.getElementById("about-page");p.classList.add("about-js");if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){p.classList.add("about-pre");setTimeout(function(){p.classList.remove("about-pre")},3600)}})();</script>
+
+  <script src="header.js" data-page="home" defer></script>
+  <!-- chapter marker (decorative; desktop + tablet) -->
+  <div class="about-marker" aria-hidden="true" data-about-marker><span class="about-marker__n" data-about-marker-n>01</span><span class="about-marker__bar"><span data-about-marker-bar></span></span><span class="about-marker__t" data-about-marker-t>How it all began</span></div>
+
+  <!-- 00 · THIS IS WHO WE ARE ============================================ -->
+  <section class="about-hero" id="about-hero" aria-labelledby="about-hero-title" data-about-chapter="00" data-about-chapter-title="An introduction">
+    <div class="about-wrap about-hero__grid">
+      <p class="about-hero__id" data-about-intro>A little about us <span aria-hidden="true">/</span> Messold Technologies</p>
+      <p class="about-hero__tagline" data-about-intro>Independent minds. <br>Shared ambition.</p>
+      <h1 class="about-hero__title" id="about-hero-title"><span class="about-hero__l">Good work starts</span> <span class="about-hero__l">with good people.</span></h1>
+      <div class="about-hero__side">
+        <p class="about-hero__copy" data-about-intro>Behind every project, every idea, and every detail is a team of people who care about what they create.</p>
+        <div class="about-hero__foot" data-about-intro>
+          <p class="about-hero__meta">New Delhi &#183; Est. 2016</p>
+          <a class="about-scroll" href="#about-story"><span class="about-scroll__track" aria-hidden="true"><span class="about-scroll__thumb"></span></span><span>Scroll</span></a>
+        </div>
+      </div>
+      <figure class="about-hero__photo" data-about-hero-photo>
+        <span class="about-hero__frame" data-about-hero-frame><img src="assets/img/hero-studio-2000.webp" srcset="assets/img/hero-studio-1000.webp 1000w, assets/img/hero-studio-2000.webp 2000w" sizes="(min-width: 1001px) 860px, (min-width: 761px) 66vw, 92vw" width="2000" height="1250" alt="The studio, with the team at work (placeholder photo)" decoding="async" fetchpriority="high"><span class="about-tag">Placeholder photo</span></span>
+        <figcaption class="about-hero__cap" data-about-intro><span>Fig. 01</span> <span class="about-fill">[The studio, New Delhi]</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 · HOW IT ALL BEGAN ============================================== -->
+  <section class="about-story" id="about-story" aria-labelledby="about-story-title" data-about-chapter="01" data-about-chapter-title="How it all began">
+    <div class="about-wrap">
+      <header class="about-story__head">
+        <p class="about-label" data-about-fade><span class="about-label__n">Chapter One</span><span class="about-label__rule" aria-hidden="true"></span><span>How it all began</span></p>
+        <h2 class="about-h2 about-story__title" id="about-story-title" data-about-words>Every story starts with an idea. Ours started with a bigger question.</h2>
+      </header>
+      <!-- Origin story from Messold's About page (content.json → story). The photos are placeholders. -->
+      <div class="about-story__canvas">
+          <figure class="about-story__fig about-story__fig--main" data-about-story-fig>
+            <span class="about-story__frame" data-about-reveal><img src="assets/img/story-main-1600.webp" srcset="assets/img/story-main-800.webp 800w, assets/img/story-main-1600.webp 1600w" sizes="(min-width: 1001px) 760px, 92vw" width="1600" height="1100" alt="[The early days — where it began] (placeholder photo)" loading="lazy" decoding="async"><span class="about-tag">Placeholder photo</span></span>
+            <figcaption class="about-story__cap"><span class="about-fill">[The early days &#8212; where it began]</span></figcaption>
+          </figure>
+          <div class="about-story__block about-story__block--1" data-about-story-block>
+            <span class="about-story__num" aria-hidden="true">(i)</span>
+            <p class="about-story__p" data-about-lines-text>It began in 2016, when a group of IIT alumni set up Messold Technologies with one aim: to change how brands advertise online.</p>
+          </div>
+          <div class="about-story__block about-story__block--2" data-about-story-block>
+            <span class="about-story__num" aria-hidden="true">(ii)</span>
+            <p class="about-story__p" data-about-lines-text>They introduced a performance-based way of working, where every campaign is judged by what it actually delivers. It helped ecommerce businesses reach the audience that matters to them, and connect with it.</p>
+          </div>
+          <div class="about-story__block about-story__block--3" data-about-story-block>
+            <span class="about-story__num" aria-hidden="true">(iii)</span>
+            <p class="about-story__p" data-about-lines-text>But it was never only about algorithms and metrics. The idea was to bring warmth and authenticity to a digital world that often feels impersonal, so that every interaction with a brand feels like a real connection, not just a transaction.</p>
+          </div>
+          <figure class="about-story__fig about-story__fig--a" data-about-story-fig>
+            <span class="about-story__frame" data-about-reveal><img src="assets/img/story-a-900.webp" srcset="assets/img/story-a-450.webp 450w, assets/img/story-a-900.webp 900w" sizes="(min-width: 1001px) 300px, 44vw" width="900" height="1125" alt="[A first project] (placeholder photo)" loading="lazy" decoding="async"><span class="about-tag">Placeholder photo</span></span>
+            <figcaption class="about-story__cap"><span class="about-fill">[A first project]</span></figcaption>
+          </figure>
+          <figure class="about-story__fig about-story__fig--b" data-about-story-fig>
+            <span class="about-story__frame" data-about-reveal><img src="assets/img/story-b-1000.webp" srcset="assets/img/story-b-500.webp 500w, assets/img/story-b-1000.webp 1000w" sizes="(min-width: 1001px) 360px, 44vw" width="1000" height="750" alt="[The first desk] (placeholder photo)" loading="lazy" decoding="async"><span class="about-tag">Placeholder photo</span></span>
+            <figcaption class="about-story__cap"><span class="about-fill">[The first desk]</span></figcaption>
+          </figure>
+        <p class="about-story__note"><span class="about-sample">Placeholder photos &#8212; swap in real photos of the studio</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · WHAT WE BELIEVE IN ============================================ -->
+  <section class="about-beliefs" id="about-beliefs" aria-labelledby="about-beliefs-title" data-about-chapter="02" data-about-chapter-title="What we believe in" data-about-beliefs>
+    <div class="about-beliefs__pin" data-about-beliefs-pin>
+      <div class="about-wrap about-beliefs__grid">
+        <div class="about-beliefs__head">
+          <p class="about-label"><span class="about-label__n">Chapter Two</span><span class="about-label__rule" aria-hidden="true"></span><span>What we believe in</span></p>
+          <h2 class="about-beliefs__title" id="about-beliefs-title" data-about-words>Some things never change. Even as we grow.</h2>
+          <ol class="about-beliefs__index" aria-hidden="true" data-about-beliefs-index>
+            <li class="about-is-active">Our mission</li><li>Our vision</li><li>Our values</li>
+          </ol>
+        </div>
+        <!-- Mission, vision and values from Messold's About page (content.json → beliefs). -->
+        <div class="about-beliefs__panels" data-about-beliefs-panels>
+          <div class="about-belief about-belief--mission" data-about-belief-panel>
+            <h3 class="about-belief__label">Our mission</h3>
+            <p class="about-belief__mission" data-about-belief-text>To empower businesses through digital solutions that deliver value at every step.</p>
+          </div>
+          <div class="about-belief about-belief--vision" data-about-belief-panel>
+            <h3 class="about-belief__label">Our vision</h3>
+            <p class="about-belief__vision" data-about-belief-text>To foster meaningful and lasting connections between brands and their customers in the digital age.</p>
+          </div>
+          <div class="about-belief about-belief--values" data-about-belief-panel>
+            <h3 class="about-belief__label">Our values</h3>
+            <ol class="about-values" role="list">
+                <li class="about-value" data-about-value>
+                  <span class="about-value__n">01</span>
+                  <h4 class="about-value__name">Innovation</h4>
+                  <p class="about-value__text">We never stop exploring, so the outcomes are exceptional.</p>
+                </li>
+                <li class="about-value" data-about-value>
+                  <span class="about-value__n">02</span>
+                  <h4 class="about-value__name">Collaboration</h4>
+                  <p class="about-value__text">Together, we achieve remarkable results.</p>
+                </li>
+                <li class="about-value" data-about-value>
+                  <span class="about-value__n">03</span>
+                  <h4 class="about-value__name">Creativity</h4>
+                  <p class="about-value__text">We think outside the box. It is what sets us apart.</p>
+                </li>
+                <li class="about-value" data-about-value>
+                  <span class="about-value__n">04</span>
+                  <h4 class="about-value__name">Agility</h4>
+                  <p class="about-value__text">We adapt quickly to offer the best solution.</p>
+                </li>
+                <li class="about-value" data-about-value>
+                  <span class="about-value__n">05</span>
+                  <h4 class="about-value__name">Data-driven decisions</h4>
+                  <p class="about-value__text">Advanced analytics guide how we grow.</p>
+                </li>
+                <li class="about-value" data-about-value>
+                  <span class="about-value__n">06</span>
+                  <h4 class="about-value__name">Transparency</h4>
+                  <p class="about-value__text">We are open and clear about everything we do.</p>
+                </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · THE PEOPLE AND THE CULTURE ==================================== -->
+  <section class="about-culture" id="about-culture" aria-labelledby="about-culture-title" data-about-chapter="03" data-about-chapter-title="A day in our world">
+    <div class="about-wrap">
+      <header class="about-culture__head">
+        <div>
+          <p class="about-label" data-about-fade><span class="about-label__n">Chapter Three</span><span class="about-label__rule" aria-hidden="true"></span><span>A day in our world</span></p>
+          <h2 class="about-h2" id="about-culture-title" data-about-words>Work is what we do. The people are what make it.</h2>
+        </div>
+        <p class="about-culture__intro" data-about-fade>A collection of little moments, shared ideas, conversations, and everything that happens between the big milestones.</p>
+      </header>
+      <div class="about-journal" data-about-journal>
+          <ul class="about-journal__row about-journal__row--1" role="list" data-about-journal-row>
+            <li class="about-moment about-moment--1" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-1-2000.webp" data-about-moment-open data-about-index="0" aria-label="Open photo 1 of 8: Planning the week">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-1-2000.webp" srcset="assets/img/cul-1-1000.webp 1000w, assets/img/cul-1-2000.webp 2000w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="2000" height="1200" alt="Planning the week (placeholder photo)" loading="lazy" decoding="async"><span class="about-tag">Placeholder photo</span><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">01</span><span class="about-moment__text">Planning the week</span></p>
+            </li>
+            <li class="about-moment about-moment--2" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-2-900.webp" data-about-moment-open data-about-index="1" aria-label="Open photo 2 of 8: Between meetings">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-2-900.webp" srcset="assets/img/cul-2-450.webp 450w, assets/img/cul-2-900.webp 900w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="900" height="1200" alt="Between meetings (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">02</span><span class="about-moment__text">Between meetings</span></p>
+            </li>
+            <li class="about-moment about-moment--3" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-3-1000.webp" data-about-moment-open data-about-index="2" aria-label="Open photo 3 of 8: A small celebration">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-3-1000.webp" srcset="assets/img/cul-3-500.webp 500w, assets/img/cul-3-1000.webp 1000w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="1000" height="1000" alt="A small celebration (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">03</span><span class="about-moment__text">A small celebration</span></p>
+            </li>
+          </ul>
+          <ul class="about-journal__row about-journal__row--2" role="list" data-about-journal-row>
+            <li class="about-moment about-moment--4" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-4-900.webp" data-about-moment-open data-about-index="3" aria-label="Open photo 4 of 8: Ideas on the wall">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-4-900.webp" srcset="assets/img/cul-4-450.webp 450w, assets/img/cul-4-900.webp 900w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="900" height="1200" alt="Ideas on the wall (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">04</span><span class="about-moment__text">Ideas on the wall</span></p>
+            </li>
+            <li class="about-moment about-moment--5" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-5-1400.webp" data-about-moment-open data-about-index="4" aria-label="Open photo 5 of 8: Late afternoon light">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-5-1400.webp" srcset="assets/img/cul-5-700.webp 700w, assets/img/cul-5-1400.webp 1400w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="1400" height="900" alt="Late afternoon light (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">05</span><span class="about-moment__text">Late afternoon light</span></p>
+            </li>
+            <li class="about-moment about-moment--6" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-6-1000.webp" data-about-moment-open data-about-index="5" aria-label="Open photo 6 of 8: Thinking it through">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-6-1000.webp" srcset="assets/img/cul-6-500.webp 500w, assets/img/cul-6-1000.webp 1000w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="1000" height="1250" alt="Thinking it through (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">06</span><span class="about-moment__text">Thinking it through</span></p>
+            </li>
+          </ul>
+          <ul class="about-journal__row about-journal__row--3" role="list" data-about-journal-row>
+            <li class="about-moment about-moment--7" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-7-1200.webp" data-about-moment-open data-about-index="6" aria-label="Open photo 7 of 8: Heads down">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-7-1200.webp" srcset="assets/img/cul-7-600.webp 600w, assets/img/cul-7-1200.webp 1200w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="1200" height="900" alt="Heads down (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">07</span><span class="about-moment__text">Heads down</span></p>
+            </li>
+            <li class="about-moment about-moment--8" data-about-moment>
+              <a class="about-moment__link" href="assets/img/cul-8-900.webp" data-about-moment-open data-about-index="7" aria-label="Open photo 8 of 8: Coffee and feedback">
+                <span class="about-moment__frame" data-about-reveal><img src="assets/img/cul-8-900.webp" srcset="assets/img/cul-8-450.webp 450w, assets/img/cul-8-900.webp 900w" sizes="(min-width: 1001px) 560px, (min-width: 761px) 46vw, 80vw" width="900" height="900" alt="Coffee and feedback (placeholder photo)" loading="lazy" decoding="async"><span class="about-moment__zoom" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span></span>
+              </a>
+              <p class="about-moment__cap"><span class="about-moment__n">08</span><span class="about-moment__text">Coffee and feedback</span></p>
+            </li>
+          </ul>
+        <p class="about-journal__note"><span class="about-sample">Placeholder photos and sample captions &#8212; swap in real moments</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · MEET THE PEOPLE BEHIND THE STUDIO ============================= -->
+  <section class="about-team" id="about-team" aria-labelledby="about-team-title" data-about-chapter="04" data-about-chapter-title="Faces behind the ideas">
+    <div class="about-wrap">
+      <header class="about-team__head">
+        <p class="about-label" data-about-fade><span class="about-label__n">Chapter Four</span><span class="about-label__rule" aria-hidden="true"></span><span>Faces behind the ideas</span></p>
+        <h2 class="about-h2 about-team__title" id="about-team-title" data-about-words>Different personalities. One shared ambition.</h2>
+        <p class="about-team__intro" data-about-fade>Meet a few of the people who make this place what it is.</p>
+      </header>
+      <ul class="about-team-grid" role="list" data-about-team>
+          <li class="about-team-member about-team-member--1" data-about-member>
+            <!-- Team member -->
+            <a class="about-team-member__link" href="#about-profile-01" data-about-member-open aria-haspopup="dialog" aria-label="Christina Castillo, Founder &amp; CEO &#8212; open profile">
+              <span class="about-team-member__photo" data-about-portrait><img src="assets/img/team-christina-800.webp" srcset="assets/img/team-christina-500.webp 500w, assets/img/team-christina-800.webp 800w" sizes="(min-width: 1001px) 520px, (min-width: 761px) 44vw, 46vw" width="800" height="1000" alt="Avatar of Christina Castillo" loading="lazy" decoding="async"></span>
+              <span class="about-team-member__text">
+                <span class="about-team-member__n" aria-hidden="true">01</span>
+                <span class="about-team-member__name">Christina Castillo</span>
+                <span class="about-team-member__role">Founder &amp; CEO</span>
+                <span class="about-team-member__desc">Founder</span>
+                <span class="about-team-member__open" aria-hidden="true">Profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </span>
+            </a>
+            <div class="about-profile" id="about-profile-01" data-about-profile data-about-name="Christina Castillo" data-about-role="Founder &amp; CEO" data-about-demo="0">
+              
+              <p class="about-profile__intro">Founder</p>
+              <div class="about-profile__bio"><p>The mind behind our digital strategies, often found steering the ship in a witty t-shirt. Christina leads Messold&#x27;s mission to rewrite the digital playbook with a dose of cheeky brilliance.</p></div>
+              <dl class="about-profile__facts"></dl>
+              
+            </div>
+          </li>
+          <li class="about-team-member about-team-member--2" data-about-member>
+            <!-- Team member -->
+            <a class="about-team-member__link" href="#about-profile-02" data-about-member-open aria-haspopup="dialog" aria-label="Anuj Agarwal, Co-founder &amp; CTO &#8212; open profile">
+              <span class="about-team-member__photo" data-about-portrait><img src="assets/img/team-anuj-800.webp" srcset="assets/img/team-anuj-500.webp 500w, assets/img/team-anuj-800.webp 800w" sizes="(min-width: 1001px) 520px, (min-width: 761px) 44vw, 46vw" width="800" height="1000" alt="Avatar of Anuj Agarwal" loading="lazy" decoding="async"></span>
+              <span class="about-team-member__text">
+                <span class="about-team-member__n" aria-hidden="true">02</span>
+                <span class="about-team-member__name">Anuj Agarwal</span>
+                <span class="about-team-member__role">Co-founder &amp; CTO</span>
+                <span class="about-team-member__desc">Co-founder</span>
+                <span class="about-team-member__open" aria-hidden="true">Profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </span>
+            </a>
+            <div class="about-profile" id="about-profile-02" data-about-profile data-about-name="Anuj Agarwal" data-about-role="Co-founder &amp; CTO" data-about-demo="0">
+              
+              <p class="about-profile__intro">Co-founder</p>
+              <div class="about-profile__bio"><p>Co-founder, CTO and CMO. Anuj works across data science and AI, turning complex problems into simple, elegant solutions, and leads the growth of the projects we take on.</p></div>
+              <dl class="about-profile__facts"></dl>
+              
+            </div>
+          </li>
+          <li class="about-team-member about-team-member--3" data-about-member>
+            <!-- Team member -->
+            <a class="about-team-member__link" href="#about-profile-03" data-about-member-open aria-haspopup="dialog" aria-label="Aditi Sharma, Chief Marketing Officer &#8212; open profile">
+              <span class="about-team-member__photo" data-about-portrait><img src="assets/img/team-aditi-800.webp" srcset="assets/img/team-aditi-500.webp 500w, assets/img/team-aditi-800.webp 800w" sizes="(min-width: 1001px) 520px, (min-width: 761px) 44vw, 46vw" width="800" height="1000" alt="Avatar of Aditi Sharma" loading="lazy" decoding="async"></span>
+              <span class="about-team-member__text">
+                <span class="about-team-member__n" aria-hidden="true">03</span>
+                <span class="about-team-member__name">Aditi Sharma</span>
+                <span class="about-team-member__role">Chief Marketing Officer</span>
+                <span class="about-team-member__desc">With Messold since 2019</span>
+                <span class="about-team-member__open" aria-hidden="true">Profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </span>
+            </a>
+            <div class="about-profile" id="about-profile-03" data-about-profile data-about-name="Aditi Sharma" data-about-role="Chief Marketing Officer" data-about-demo="0">
+              
+              <p class="about-profile__intro">With Messold since 2019</p>
+              <div class="about-profile__bio"><p>Aditi strategises and leads Messold&#x27;s marketing efforts globally. She has been with Messold since March 2019.</p></div>
+              <dl class="about-profile__facts"><div class="about-profile__fact"><dt>Off the clock</dt><dd>Historical novels.</dd></div></dl>
+              
+            </div>
+          </li>
+          <li class="about-team-member about-team-member--4" data-about-member>
+            <!-- Team member -->
+            <a class="about-team-member__link" href="#about-profile-04" data-about-member-open aria-haspopup="dialog" aria-label="Sakshi Gupta, Marketing strategy &#8212; open profile">
+              <span class="about-team-member__photo" data-about-portrait><img src="assets/img/team-sakshi-800.webp" srcset="assets/img/team-sakshi-500.webp 500w, assets/img/team-sakshi-800.webp 800w" sizes="(min-width: 1001px) 520px, (min-width: 761px) 44vw, 46vw" width="800" height="1000" alt="Avatar of Sakshi Gupta" loading="lazy" decoding="async"></span>
+              <span class="about-team-member__text">
+                <span class="about-team-member__n" aria-hidden="true">04</span>
+                <span class="about-team-member__name">Sakshi Gupta</span>
+                <span class="about-team-member__role">Marketing strategy</span>
+                <span class="about-team-member__desc">Strategic Visionary Extraordinaire</span>
+                <span class="about-team-member__open" aria-hidden="true">Profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </span>
+            </a>
+            <div class="about-profile" id="about-profile-04" data-about-profile data-about-name="Sakshi Gupta" data-about-role="Marketing strategy" data-about-demo="0">
+              
+              <p class="about-profile__intro">Strategic Visionary Extraordinaire</p>
+              <div class="about-profile__bio"><p>Sakshi crafts forward-thinking marketing strategies built on market trends and consumer behaviour, and makes sure every campaign stays aligned with the client&#x27;s goals.</p></div>
+              <dl class="about-profile__facts"><div class="about-profile__fact"><dt>Off the clock</dt><dd>Exploring new marketing technologies and methods.</dd></div></dl>
+              
+            </div>
+          </li>
+          <li class="about-team-member about-team-member--5" data-about-member>
+            <!-- Team member -->
+            <a class="about-team-member__link" href="#about-profile-05" data-about-member-open aria-haspopup="dialog" aria-label="Shivani Agrawal, Growth &amp; partnerships, Dubai &#8212; open profile">
+              <span class="about-team-member__photo" data-about-portrait><img src="assets/img/team-shivani-800.webp" srcset="assets/img/team-shivani-500.webp 500w, assets/img/team-shivani-800.webp 800w" sizes="(min-width: 1001px) 520px, (min-width: 761px) 44vw, 46vw" width="800" height="1000" alt="Avatar of Shivani Agrawal" loading="lazy" decoding="async"></span>
+              <span class="about-team-member__text">
+                <span class="about-team-member__n" aria-hidden="true">05</span>
+                <span class="about-team-member__name">Shivani Agrawal</span>
+                <span class="about-team-member__role">Growth &amp; partnerships, Dubai</span>
+                <span class="about-team-member__desc">Maven of Growth and Partnerships</span>
+                <span class="about-team-member__open" aria-hidden="true">Profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </span>
+            </a>
+            <div class="about-profile" id="about-profile-05" data-about-profile data-about-name="Shivani Agrawal" data-about-role="Growth &amp; partnerships, Dubai" data-about-demo="0">
+              
+              <p class="about-profile__intro">Maven of Growth and Partnerships</p>
+              <div class="about-profile__bio"><p>Based in Dubai, Shivani oversees our onsite projects there, from strategic planning to client engagement, so our campaigns stay effective in a competitive market.</p></div>
+              <dl class="about-profile__facts"><div class="about-profile__fact"><dt>Off the clock</dt><dd>Exploring Dubai&#x27;s culture and global marketing trends.</dd></div></dl>
+              
+            </div>
+          </li>
+          <li class="about-team-member about-team-member--6" data-about-member>
+            <!-- Team member -->
+            <a class="about-team-member__link" href="#about-profile-06" data-about-member-open aria-haspopup="dialog" aria-label="Nikhil Garg, Marketing &amp; technology &#8212; open profile">
+              <span class="about-team-member__photo" data-about-portrait><img src="assets/img/team-nikhil-800.webp" srcset="assets/img/team-nikhil-500.webp 500w, assets/img/team-nikhil-800.webp 800w" sizes="(min-width: 1001px) 520px, (min-width: 761px) 44vw, 46vw" width="800" height="1000" alt="Avatar of Nikhil Garg" loading="lazy" decoding="async"></span>
+              <span class="about-team-member__text">
+                <span class="about-team-member__n" aria-hidden="true">06</span>
+                <span class="about-team-member__name">Nikhil Garg</span>
+                <span class="about-team-member__role">Marketing &amp; technology</span>
+                <span class="about-team-member__desc">Supreme Marketing Maestro</span>
+                <span class="about-team-member__open" aria-hidden="true">Profile <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>
+              </span>
+            </a>
+            <div class="about-profile" id="about-profile-06" data-about-profile data-about-name="Nikhil Garg" data-about-role="Marketing &amp; technology" data-about-demo="0">
+              
+              <p class="about-profile__intro">Supreme Marketing Maestro</p>
+              <div class="about-profile__bio"><p>Nikhil bridges marketing strategy and technology: he leads campaigns and the technical setup behind them, so every plan is executed seamlessly.</p></div>
+              <dl class="about-profile__facts"><div class="about-profile__fact"><dt>Off the clock</dt><dd>Exploring new tech and staying ahead of industry trends.</dd></div></dl>
+              
+            </div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 · IN THEIR WORDS ==============================================
+       A data-driven video carousel: one <li class="about-tcard"> per entry in
+       content.json -> testimonials.items. Three cards show on desktop, two on
+       tablet, one on mobile; each step moves exactly one card. Add an entry,
+       re-render, done. Without JavaScript the row scrolls sideways. -->
+  <section class="about-client-films about-testimonials" id="about-client-films" aria-labelledby="about-films-title" data-about-chapter="05" data-about-chapter-title="In their words">
+    <div class="about-wrap">
+      <header class="about-films__head">
+        <p class="about-label" data-about-fade><span class="about-label__n">Chapter Five</span><span class="about-label__rule" aria-hidden="true"></span><span>In their words</span></p>
+        <h2 class="about-h2 about-films__title" id="about-films-title" data-about-words>Don&#8217;t take our word for it.</h2>
+        <p class="about-films__intro" data-about-fade>Real conversations. Real experiences. Hear directly from the people we&#8217;ve worked with.</p>
+      </header>
+      <div class="about-tcar" data-about-tcar role="region" aria-roledescription="carousel" aria-label="Client video testimonials">
+        <div class="about-tcar__viewport" data-about-tcar-viewport>
+          <ul class="about-tcar__track" role="list" data-about-tcar-track>
+            <li class="about-tcard" data-about-tcard role="group" aria-roledescription="slide" aria-label="1 of 3">
+              <a class="about-tcard__media" href="assets/video/voice-aayushi.mp4" data-about-play data-about-film="0" data-about-video="assets/video/voice-aayushi.mp4" data-about-poster="assets/img/t-aayushi-960.webp" data-about-label="Client story 01" data-about-client="Aayushi Jain" data-about-detail="Founder, Weaving Cult" aria-label="Play video testimonial: Aayushi Jain, Weaving Cult">
+                <span class="about-tcard__frame" data-about-film-media><img src="assets/img/t-aayushi-960.webp" srcset="assets/img/t-aayushi-640.webp 640w, assets/img/t-aayushi-960.webp 960w" sizes="(min-width: 1025px) 440px, (min-width: 768px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
+                <span class="about-tcard__shade" aria-hidden="true"></span>
+                <span class="about-tcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="about-tcard__dur">1:14</span>
+              </a>
+              <div class="about-tcard__meta">
+                <p class="about-tcard__name">Aayushi Jain</p>
+                <p class="about-tcard__role">Founder &#183; Weaving Cult</p>
+              </div>
+            </li>
+            <li class="about-tcard" data-about-tcard role="group" aria-roledescription="slide" aria-label="2 of 3">
+              <a class="about-tcard__media" href="assets/video/voice-pooja.mp4" data-about-play data-about-film="1" data-about-video="assets/video/voice-pooja.mp4" data-about-poster="assets/img/t-pooja-960.webp" data-about-label="Client story 02" data-about-client="Dr. Pooja Malhotra" data-about-detail="Founder, Powersutra" aria-label="Play video testimonial: Dr. Pooja Malhotra, Powersutra">
+                <span class="about-tcard__frame" data-about-film-media><img src="assets/img/t-pooja-960.webp" srcset="assets/img/t-pooja-640.webp 640w, assets/img/t-pooja-960.webp 960w" sizes="(min-width: 1025px) 440px, (min-width: 768px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
+                <span class="about-tcard__shade" aria-hidden="true"></span>
+                <span class="about-tcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="about-tcard__dur">0:22</span>
+              </a>
+              <div class="about-tcard__meta">
+                <p class="about-tcard__name">Dr. Pooja Malhotra</p>
+                <p class="about-tcard__role">Founder &#183; Powersutra</p>
+              </div>
+            </li>
+            <li class="about-tcard" data-about-tcard role="group" aria-roledescription="slide" aria-label="3 of 3">
+              <a class="about-tcard__media" href="assets/video/voice-adeeb.mp4" data-about-play data-about-film="2" data-about-video="assets/video/voice-adeeb.mp4" data-about-poster="assets/img/t-adeeb-960.webp" data-about-label="Client story 03" data-about-client="Adeeb Rais" data-about-detail="Founder, Actor, Director, Love A Lot" aria-label="Play video testimonial: Adeeb Rais, Love A Lot">
+                <span class="about-tcard__frame" data-about-film-media><img src="assets/img/t-adeeb-960.webp" srcset="assets/img/t-adeeb-640.webp 640w, assets/img/t-adeeb-960.webp 960w" sizes="(min-width: 1025px) 440px, (min-width: 768px) 46vw, 92vw" width="960" height="540" alt="" loading="lazy" decoding="async"></span>
+                <span class="about-tcard__shade" aria-hidden="true"></span>
+                <span class="about-tcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <span class="about-tcard__dur">2:33</span>
+              </a>
+              <div class="about-tcard__meta">
+                <p class="about-tcard__name">Adeeb Rais</p>
+                <p class="about-tcard__role">Founder, Actor, Director &#183; Love A Lot</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="about-tcar__bar" data-about-tcar-bar hidden>
+          <p class="about-tcar__count" aria-hidden="true"><span data-about-tcar-range>01&#8211;03</span><span class="about-tcar__of">/</span><span data-about-tcar-total>03</span></p>
+          <span class="about-tcar__progress" aria-hidden="true"><span class="about-tcar__thumb" data-about-tcar-thumb></span></span>
+          <div class="about-tcar__nav">
+            <button type="button" class="about-tcar__btn" aria-label="Previous testimonial" data-about-tcar-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button>
+            <button type="button" class="about-tcar__btn" aria-label="Next testimonial" data-about-tcar-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <p class="about-sr" aria-live="polite" data-about-tcar-status></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · A FEW MOMENTS ALONG THE WAY =================================== -->
+  <section class="about-journey" id="about-journey" aria-labelledby="about-journey-title" data-about-chapter="06" data-about-chapter-title="Still becoming">
+    <div class="about-wrap">
+      <header class="about-journey__head">
+        <p class="about-label" data-about-fade><span class="about-label__n">Chapter Six</span><span class="about-label__rule" aria-hidden="true"></span><span>A few moments along the way</span></p>
+        <h2 class="about-h2 about-journey__title" id="about-journey-title" data-about-words>Still becoming.</h2>
+        <p class="about-journey__intro" data-about-fade>We&#8217;ve come a long way, but the most interesting part is what we&#8217;re building next.</p>
+      </header>
+      <div class="about-journey__track" data-about-journey>
+        <span class="about-journey__line" aria-hidden="true"><span class="about-journey__fill" data-about-journey-fill></span></span>
+        <ol class="about-milestones" role="list">
+            <li class="about-milestone" data-about-milestone>
+              <span class="about-milestone__dot" aria-hidden="true"></span>
+              <span class="about-milestone__n">01</span>
+              <h3 class="about-milestone__label">The beginning</h3>
+              <p class="about-milestone__value"><span class="about-milestone__words">2016, founded by IIT alumni</span></p>
+            </li>
+            <li class="about-milestone about-milestone--verified" data-about-milestone>
+              <span class="about-milestone__dot" aria-hidden="true"></span>
+              <span class="about-milestone__n">02</span>
+              <h3 class="about-milestone__label">Brands we have worked with</h3>
+              <p class="about-milestone__value"><span class="about-milestone__num"><span data-about-count="55">55</span>+</span></p>
+            </li>
+            <li class="about-milestone about-milestone--verified" data-about-milestone>
+              <span class="about-milestone__dot" aria-hidden="true"></span>
+              <span class="about-milestone__n">03</span>
+              <h3 class="about-milestone__label">Orders processed for clients</h3>
+              <p class="about-milestone__value"><span class="about-milestone__num"><span data-about-count="100">100</span>M+</span></p>
+            </li>
+            <li class="about-milestone about-milestone--verified" data-about-milestone>
+              <span class="about-milestone__dot" aria-hidden="true"></span>
+              <span class="about-milestone__n">04</span>
+              <h3 class="about-milestone__label">Average annual client growth</h3>
+              <p class="about-milestone__value"><span class="about-milestone__num"><span data-about-count="120">120</span>%</span></p>
+            </li>
+            <li class="about-milestone" data-about-milestone>
+              <span class="about-milestone__dot" aria-hidden="true"></span>
+              <span class="about-milestone__n">05</span>
+              <h3 class="about-milestone__label">Today</h3>
+              <p class="about-milestone__value"><span class="about-milestone__words">Still curious. Still building.</span></p>
+            </li>
+        </ol>
+      </div>
+      <p class="about-journey__note">Figures as published by Messold and counted from our portfolio.</p>
+    </div>
+  </section>
+
+  <!-- 07 · THE STORY CONTINUES =========================================== -->
+  <section class="about-closing" id="about-closing" aria-labelledby="about-closing-title" data-about-chapter="07" data-about-chapter-title="The story continues">
+    <div class="about-closing__bg" aria-hidden="true" data-about-closing-bg><img src="assets/img/close-1600.webp" srcset="assets/img/close-800.webp 800w, assets/img/close-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div>
+    <div class="about-wrap about-closing__in">
+      <p class="about-closing__id" data-about-fade>The story continues <span aria-hidden="true">/</span> Messold Technologies</p>
+      <h2 class="about-closing__title" id="about-closing-title"><span class="about-closing__l">We&#8217;ve told you a little about us.</span> <span class="about-closing__l">There&#8217;s a lot more to come.</span></h2>
+      <div class="about-closing__row">
+        <p class="about-closing__copy" data-about-fade>We&#8217;re still learning, still creating, and still finding new ways to make good ideas happen. Maybe the next chapter includes you.</p>
+        <!-- Replace href with your contact page. -->
+        <a class="about-cta" href="/contact" data-about-fade><span>Let&#8217;s Talk</span><span class="about-cta__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+      </div>
+      <p class="about-closing__end" aria-hidden="true"><span>Chapter 07</span><span>To be continued</span></p>
+    </div>
+  </section>
+
+  <!-- TEAM PROFILE — filled from the member's inline profile ============== -->
+  <dialog class="about-team-modal" aria-labelledby="about-team-modal-name" data-about-team-modal>
+    <div class="about-team-modal__panel" data-about-team-panel>
+      <div class="about-team-modal__media" data-about-tm-media>
+        <span class="about-team-modal__portrait" data-about-tm-portrait></span>
+        <span class="about-team-modal__second" data-about-tm-second></span>
+        <span class="about-team-modal__badge" data-about-tm-demo>Demo profile</span>
+      </div>
+      <div class="about-team-modal__body">
+        <div class="about-team-modal__top">
+          <p class="about-team-modal__count" data-about-tm-count></p>
+          <button type="button" class="about-team-modal__close" aria-label="Close profile" data-about-tm-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+        </div>
+        <div class="about-team-modal__content" data-about-tm-content>
+          <p class="about-team-modal__role" data-about-tm-role></p>
+          <h3 class="about-team-modal__name" id="about-team-modal-name" data-about-tm-name></h3>
+          <div class="about-team-modal__profile" data-about-tm-profile></div>
+        </div>
+        <div class="about-team-modal__nav">
+          <button type="button" class="about-team-modal__step" data-about-tm-prev><span class="about-team-modal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></span><span>Previous<span class="about-sr" data-about-tm-prev-name></span></span></button>
+          <button type="button" class="about-team-modal__step" data-about-tm-next><span>Next<span class="about-sr" data-about-tm-next-name></span></span><span class="about-team-modal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- JOURNAL LIGHTBOX =================================================== -->
+  <dialog class="about-lightbox" aria-label="Photo viewer" data-about-viewer>
+    <div class="about-lightbox__panel">
+      <div class="about-lightbox__top">
+        <p class="about-lightbox__count" data-about-viewer-count aria-live="polite"></p>
+        <button type="button" class="about-lightbox__close" aria-label="Close photo" data-about-viewer-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+      <figure class="about-lightbox__figure">
+        <span class="about-lightbox__stage" data-about-viewer-stage></span>
+        <figcaption class="about-lightbox__caption" data-about-viewer-caption></figcaption>
+      </figure>
+      <div class="about-lightbox__nav">
+        <button type="button" class="about-lightbox__btn" aria-label="Previous photo" data-about-viewer-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button>
+        <button type="button" class="about-lightbox__btn" aria-label="Next photo" data-about-viewer-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CLIENT FILM PLAYER — one native player, source set only on open ===== -->
+  <dialog class="about-video-modal" aria-labelledby="about-video-title" data-about-player>
+    <div class="about-video-modal__panel" data-about-player-panel>
+      <div class="about-video-modal__bar">
+        <p class="about-video-modal__title" id="about-video-title"><span class="about-video-modal__label" data-about-player-label></span><span data-about-player-client></span><span class="about-video-modal__detail" data-about-player-detail></span></p>
+        <button type="button" class="about-video-modal__close" aria-label="Close video" data-about-player-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+      <div class="about-video-modal__stage" data-about-player-stage>
+        <video class="about-video-modal__video" controls playsinline preload="none" data-about-player-video aria-label="Client story video"></video>
+      </div>
+      <div class="about-video-modal__nav">
+        <button type="button" class="about-video-modal__step" data-about-player-prev><span class="about-video-modal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></span><span>Previous video</span></button>
+        <span class="about-video-modal__count" data-about-player-count></span>
+        <button type="button" class="about-video-modal__step" data-about-player-next><span>Next video</span><span class="about-video-modal__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+      </div>
+    </div>
+  </dialog>
+
+</main>
+ <script src="footer.js" defer></script>
+</body>
+</html>
