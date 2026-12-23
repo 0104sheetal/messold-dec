@@ -1,0 +1,53 @@
+{
+ "romper": {
+  "aspect": 0.68262,
+  "name": "La Mer Knitted Romper in Stripe"
+ },
+ "belinda": {
+  "aspect": 0.83058,
+  "name": "Belinda Bow Dress in Red"
+ },
+ "kitty": {
+  "aspect": 0.85915,
+  "name": "Kitty Long Sleeve Cardigan"
+ },
+ "stripe": {
+  "aspect": 0.98017,
+  "name": "Printed Stripe Short Sleeve T-Shirt"
+ },
+ "harris": {
+  "aspect": 1.00524,
+  "name": "Harris Tee in Santa Red"
+ },
+ "barrel": {
+  "aspect": 0.69658,
+  "name": "Barrel Jean in Denim"
+ },
+ "p-rock": {
+  "aspect": 0.75
+ },
+ "p-ryb2": {
+  "aspect": 1.5
+ },
+ "p-ryb5": {
+  "aspect": 1.25
+ },
+ "p-ryb7": {
+  "aspect": 1.0
+ },
+ "p-ryb3": {
+  "aspect": 0.99907
+ },
+ "p-ryb6": {
+  "aspect": 1.49792
+ },
+ "p-ryb1": {
+  "aspect": 1.24855
+ },
+ "p-ryb4": {
+  "aspect": 1.24892
+ },
+ "p-knit": {
+  "aspect": 0.8
+ }
+}

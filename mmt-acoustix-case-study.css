@@ -1,0 +1,413 @@
+/* MMT Acoustix case study — "The Science of Silence".  Every selector is scoped to .mmt-acoustix-case-study (.mmt-acoustix-case-study).
+   The CSS default of every scene is its composed final state (no JavaScript, reduced motion): GSAP timelines in
+   main.js animate from the "before" states. .mmt-acoustix-case-study.mx--live = GSAP running; .mmt-acoustix-case-study.mx--desk = desktop pinned mode (>= 1024px).
+   Interface: the seven-step monochrome palette only. Photographs keep their own colour. */
+
+.mmt-acoustix-case-study { --k0: #080808; --k1: #111111; --k2: #242424; --k3: #777777; --k4: #B5B5B5; --k5: #E9E9E9; --k6: #FFFFFF;
+  --font-editorial: "General Sans", "Geist", "Inter", -apple-system, sans-serif; --e: cubic-bezier(.16, 1, .3, 1);
+  --pad: clamp(20px, 4.4vw, 68px); --top: clamp(92px, 13vh, 128px); --sy: clamp(52px, calc(6.6vw + 30px), 140px);
+  --h2: clamp(32px, 3.5vw, 58px);
+  position: relative; display: block; font-family: var(--font-editorial); font-weight: 400; color: var(--k1); background: var(--k6);
+  overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.5; }
+.mmt-acoustix-case-study *, .mmt-acoustix-case-study *::before, .mmt-acoustix-case-study *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.mmt-acoustix-case-study p, .mmt-acoustix-case-study span, .mmt-acoustix-case-study li, .mmt-acoustix-case-study h1, .mmt-acoustix-case-study h2, .mmt-acoustix-case-study h3, .mmt-acoustix-case-study dt, .mmt-acoustix-case-study dd, .mmt-acoustix-case-study b, .mmt-acoustix-case-study i, .mmt-acoustix-case-study em, .mmt-acoustix-case-study figcaption, .mmt-acoustix-case-study blockquote, .mmt-acoustix-case-study a, .mmt-acoustix-case-study button { font: inherit; color: inherit; letter-spacing: inherit; line-height: inherit; font-style: normal; }
+.mmt-acoustix-case-study b { font-weight: 400; }
+.mmt-acoustix-case-study ol, .mmt-acoustix-case-study ul { list-style: none; }
+.mmt-acoustix-case-study img { display: block; max-width: none; }
+.mmt-acoustix-case-study figure img { width: 100%; height: 100%; object-fit: cover; }
+.mmt-acoustix-case-study a { text-decoration: none; }
+.mmt-acoustix-case-study button { background: none; border: 0; cursor: pointer; text-align: left; }
+.mmt-acoustix-case-study button:focus-visible, .mmt-acoustix-case-study a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.mmt-acoustix-case-study .mx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.mmt-acoustix-case-study .mx-s { position: relative; }
+.mmt-acoustix-case-study .mx-dark { background: var(--k0); color: var(--k6); }
+.mmt-acoustix-case-study .mx-ink { background: var(--k1); color: var(--k6); }
+.mmt-acoustix-case-study .mx-light, .mmt-acoustix-case-study .mx-grey { background: var(--k5); }
+.mmt-acoustix-case-study .mx-white, .mmt-acoustix-case-study .mx-paper { background: var(--k6); }
+
+/* ---------------------------------------------------------------- shared type */
+.mmt-acoustix-case-study .mx-folio { display: flex; gap: .9em; align-items: baseline; font-size: .74rem; letter-spacing: .04em; color: var(--k3); }
+.mmt-acoustix-case-study .mx-folio span { padding-right: .9em; border-right: 1px solid currentColor; }
+.mmt-acoustix-case-study .mx-ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.mmt-acoustix-case-study .mx-ln > span { display: block; }
+.mmt-acoustix-case-study .mx-h2 { font-size: var(--h2); font-weight: 300; letter-spacing: -.035em; line-height: 1.03; margin-top: 18px; }
+.mmt-acoustix-case-study .mx-h3 { font-size: clamp(22px, 1.9vw, 30px); font-weight: 300; letter-spacing: -.025em; line-height: 1.15; }
+.mmt-acoustix-case-study .mx-p { margin-top: 20px; max-width: 46ch; font-size: clamp(15px, 1.05vw, 17px); color: var(--k2); }
+.mmt-acoustix-case-study .mx-cap { font-size: .72rem; line-height: 1.45; color: var(--k3); max-width: 72ch; }
+.mmt-acoustix-case-study .mx-dark .mx-p, .mmt-acoustix-case-study .mx-ink .mx-p { color: var(--k4); }
+.mmt-acoustix-case-study .mx-dark .mx-folio, .mmt-acoustix-case-study .mx-ink .mx-folio, .mmt-acoustix-case-study .mx-dark .mx-cap, .mmt-acoustix-case-study .mx-ink .mx-cap { color: var(--k3); }
+.mmt-acoustix-case-study .mx-eyebrow { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k4); }
+.mmt-acoustix-case-study .mx-stage { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--font-editorial); }
+
+/* ================================================================ 01 HERO */
+.mmt-acoustix-case-study .mx-hero__stage { --screen: min(64svh, 118vw); position: relative; padding: calc(var(--screen) + 28px) var(--pad) var(--sy); overflow: hidden; isolation: isolate; }
+.mmt-acoustix-case-study .mx-hero__photo, .mmt-acoustix-case-study .mx-hero__shade, .mmt-acoustix-case-study .mx-hero__svg { position: absolute; left: 0; right: 0; top: 0; height: var(--screen); }
+.mmt-acoustix-case-study .mx-hero__photo { z-index: -3; background: var(--k1); }
+.mmt-acoustix-case-study .mx-hero__photo picture { display: block; width: 100%; height: 100%; }
+.mmt-acoustix-case-study .mx-hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.mmt-acoustix-case-study .mx-hero__pcap { position: absolute; right: var(--pad); bottom: 12px; font-size: .68rem; color: rgba(255, 255, 255, .7); max-width: 34ch; text-align: right; }
+.mmt-acoustix-case-study .mx-hero__shade { z-index: -2; background: rgba(8, 8, 8, .28); pointer-events: none; }
+.mmt-acoustix-case-study .mx-hero__svg { z-index: -1; display: none; }
+.mmt-acoustix-case-study.mx--js .mx-hero__svg { display: block; }
+.mmt-acoustix-case-study .mx-hero__copy { position: relative; }
+.mmt-acoustix-case-study .mx-hero__h { margin-top: 14px; font-size: clamp(40px, 11.4vw, 72px); font-weight: 300; letter-spacing: -.045em; line-height: .98; }
+.mmt-acoustix-case-study .mx-hero__sub { margin-top: 18px; max-width: 40ch; font-size: clamp(15px, 4vw, 18px); line-height: 1.45; color: var(--k4); }
+.mmt-acoustix-case-study .mx-hero__legend { display: none; }
+.mmt-acoustix-case-study .mx-hero__meta { display: grid; gap: 6px; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: .78rem; color: var(--k4); }
+/* stage SVG vocabulary (both acoustic stages) */
+.mmt-acoustix-case-study .mx-stage text { letter-spacing: .04em; fill: var(--k4); }
+.mmt-acoustix-case-study .mx-stage .mx-t-strong { fill: var(--k6); }
+.mmt-acoustix-case-study .mx-stage .mx-wave { fill: none; stroke: var(--k6); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mmt-acoustix-case-study .mx-stage .mx-wave--ghost { stroke: var(--k3); stroke-width: 1; }
+.mmt-acoustix-case-study .mx-stage .mx-face { stroke-linejoin: round; }
+.mmt-acoustix-case-study .mx-stage .mx-lead { stroke: var(--k3); stroke-width: 1; fill: none; }
+
+/* ================================================================ 02 THE BRAND: exhibition */
+.mmt-acoustix-case-study .mx-brand__stage { padding: var(--sy) var(--pad); display: grid; gap: 44px; }
+.mmt-acoustix-case-study .mx-brand__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(8, 8, 8, .14); }
+.mmt-acoustix-case-study .mx-brand__facts dt { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
+.mmt-acoustix-case-study .mx-brand__facts dd { margin-top: 4px; font-size: clamp(15px, 1.2vw, 19px); font-weight: 300; }
+.mmt-acoustix-case-study .mx-ex { position: relative; display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 22px 20px; align-items: center; }
+.mmt-acoustix-case-study .mx-ex__plates, .mmt-acoustix-case-study .mx-ex__labels { display: contents; }
+.mmt-acoustix-case-study .mx-ex__room, .mmt-acoustix-case-study .mx-ex__profile, .mmt-acoustix-case-study .mx-ex__sect { display: none; }
+.mmt-acoustix-case-study .mx-ex__plate { grid-column: 1; aspect-ratio: 1; background: var(--k6); overflow: hidden; }
+.mmt-acoustix-case-study .mx-ex__plate img { object-fit: contain; }
+.mmt-acoustix-case-study .mx-ex__label { grid-column: 2; }
+.mmt-acoustix-case-study .mx-ex__plate:nth-child(1), .mmt-acoustix-case-study .mx-ex__label:nth-child(1) { grid-row: 1; }
+.mmt-acoustix-case-study .mx-ex__plate:nth-child(2), .mmt-acoustix-case-study .mx-ex__label:nth-child(2) { grid-row: 2; }
+.mmt-acoustix-case-study .mx-ex__plate:nth-child(3), .mmt-acoustix-case-study .mx-ex__label:nth-child(3) { grid-row: 3; }
+.mmt-acoustix-case-study .mx-ex__plate:nth-child(4), .mmt-acoustix-case-study .mx-ex__label:nth-child(4) { grid-row: 4; }
+.mmt-acoustix-case-study .mx-ex__plate:nth-child(5), .mmt-acoustix-case-study .mx-ex__label:nth-child(5) { grid-row: 5; }
+.mmt-acoustix-case-study .mx-ex__i { font-size: .7rem; color: var(--k3); }
+.mmt-acoustix-case-study .mx-ex__n { margin-top: 4px; font-size: clamp(16px, 4.4vw, 22px); font-weight: 400; letter-spacing: -.015em; line-height: 1.2; }
+.mmt-acoustix-case-study .mx-ex__label dl { display: grid; gap: 2px; margin-top: 10px; font-size: .78rem; }
+.mmt-acoustix-case-study .mx-ex__label dl div { display: flex; gap: 10px; }
+.mmt-acoustix-case-study .mx-ex__label dt { color: var(--k3); min-width: 5.4em; }
+.mmt-acoustix-case-study .mx-ex__d { margin-top: 8px; font-size: .84rem; color: var(--k2); max-width: 40ch; }
+
+/* ================================================================ 03 THE CHALLENGE */
+.mmt-acoustix-case-study .mx-chal__stage { padding: var(--sy) var(--pad); display: grid; gap: 40px; position: relative; overflow: hidden; }
+.mmt-acoustix-case-study .mx-chal__kick { margin-top: 18px; font-size: clamp(15px, 1.1vw, 18px); color: var(--k3); }
+.mmt-acoustix-case-study .mx-chal__field { position: relative; display: grid; gap: 36px; }
+.mmt-acoustix-case-study .mx-chal__noise { display: none; }
+.mmt-acoustix-case-study .mx-lane { position: relative; border-top: 1px solid var(--k1); padding-top: 14px; }
+.mmt-acoustix-case-study .mx-lane__h { display: flex; gap: 10px; font-size: clamp(17px, 1.3vw, 21px); font-weight: 400; letter-spacing: -.015em; line-height: 1.25; }
+.mmt-acoustix-case-study .mx-lane__h span { color: var(--k3); font-size: .72em; padding-top: .3em; }
+.mmt-acoustix-case-study .mx-lane__d { margin-top: 10px; font-size: .88rem; color: var(--k2); max-width: 44ch; }
+.mmt-acoustix-case-study .mx-lane__frags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.mmt-acoustix-case-study .mx-fr { font-size: .76rem; line-height: 1.3; padding: 7px 11px; border: 1px solid var(--k4); background: var(--k6); color: var(--k2); border-radius: 2px; }
+.mmt-acoustix-case-study .mx-fr--q::before { content: "Search \2002"; color: var(--k3); }
+.mmt-acoustix-case-study .mx-fr--ask { border-radius: 14px 14px 14px 2px; background: var(--k5); border-color: var(--k5); }
+.mmt-acoustix-case-study .mx-fr--tag { border-color: var(--k1); }
+.mmt-acoustix-case-study .mx-fr--res { border-style: dashed; color: var(--k3); }
+
+/* ================================================================ 04 THE STRATEGY: environments */
+.mmt-acoustix-case-study .mx-strat__stage { padding: var(--sy) var(--pad); display: grid; gap: 36px; }
+.mmt-acoustix-case-study .mx-strat__kick { margin-top: 18px; font-size: clamp(15px, 1.1vw, 18px); color: var(--k3); }
+.mmt-acoustix-case-study .mx-env { display: grid; gap: 22px; }
+.mmt-acoustix-case-study .mx-env__frames { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: var(--k2); }
+.mmt-acoustix-case-study .mx-env__frame { position: absolute; inset: 0; }
+.mmt-acoustix-case-study .mx-env__frame:not(:first-child) { visibility: hidden; }
+.mmt-acoustix-case-study .mx-env__frame figcaption { position: absolute; left: 14px; bottom: 12px; font-size: .7rem; color: var(--k6); padding: 4px 8px; background: rgba(8, 8, 8, .55); }
+.mmt-acoustix-case-study .mx-env__door { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--k6); opacity: 0; pointer-events: none; }
+.mmt-acoustix-case-study .mx-env__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .14); }
+.mmt-acoustix-case-study .mx-env__tab { display: flex; gap: 8px; width: 100%; min-height: 56px; padding: 12px 12px; background: var(--k1); color: var(--k3); font-size: .84rem; line-height: 1.25; transition: color .4s var(--e), background .4s var(--e); }
+.mmt-acoustix-case-study .mx-env__tab span { font-size: .72em; padding-top: .2em; }
+.mmt-acoustix-case-study .mx-env__tab[aria-selected="true"] { color: var(--k6); background: var(--k2); }
+.mmt-acoustix-case-study .mx-env__panel + .mx-env__panel { margin-top: 28px; }
+.mmt-acoustix-case-study.mx--js .mx-env__panel + .mx-env__panel { margin-top: 0; }
+.mmt-acoustix-case-study .mx-env__panel[hidden] { display: none; }
+.mmt-acoustix-case-study .mx-env__space { font-size: clamp(22px, 2.2vw, 34px); font-weight: 300; letter-spacing: -.025em; line-height: 1.1; }
+.mmt-acoustix-case-study .mx-env__panel dl { display: grid; gap: 16px; margin-top: 20px; }
+.mmt-acoustix-case-study .mx-env__panel dt { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
+.mmt-acoustix-case-study .mx-env__panel dd { margin-top: 4px; font-size: .95rem; color: var(--k5); max-width: 46ch; }
+
+/* ================================================================ 05 THE PRODUCT EXPERIENCE */
+.mmt-acoustix-case-study .mx-lab__stage { padding: var(--sy) var(--pad) 40px; display: grid; gap: 28px; }
+.mmt-acoustix-case-study .mx-lab__view { position: relative; background: var(--k0); color: var(--k6); }
+.mmt-acoustix-case-study .mx-lab__svg { aspect-ratio: 1200 / 760; height: auto; display: none; overflow: hidden; }
+.mmt-acoustix-case-study.mx--js .mx-lab__svg { display: block; }
+.mmt-acoustix-case-study .mx-lab__photo { position: relative; aspect-ratio: 5 / 4; }
+.mmt-acoustix-case-study.mx--js .mx-lab__photo { position: absolute; inset: 0; aspect-ratio: auto; }
+.mmt-acoustix-case-study .mx-lab__photo figcaption { position: absolute; left: 12px; bottom: 10px; font-size: .68rem; color: var(--k6); padding: 4px 8px; background: rgba(8, 8, 8, .55); }
+.mmt-acoustix-case-study .mx-lab__gauges { display: none; }
+.mmt-acoustix-case-study.mx--js .mx-lab__gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.mmt-acoustix-case-study .mx-gauge p { font-size: .7rem; color: var(--k4); }
+.mmt-acoustix-case-study .mx-gauge i { display: block; height: 2px; margin-top: 8px; background: rgba(255, 255, 255, .14); }
+.mmt-acoustix-case-study .mx-gauge b { display: block; height: 100%; background: var(--k6); transform-origin: 0 50%; }
+.mmt-acoustix-case-study .mx-gauge em { display: block; margin-top: 6px; font-size: .74rem; color: var(--k6); }
+.mmt-acoustix-case-study .mx-lab__steps { display: grid; gap: 4px; }
+.mmt-acoustix-case-study .mx-lab__step { border-top: 1px solid var(--k5); padding: 12px 0; }
+.mmt-acoustix-case-study .mx-lab__step button { display: flex; gap: 10px; width: 100%; min-height: 32px; align-items: baseline; font-size: clamp(17px, 1.3vw, 21px); letter-spacing: -.015em; color: var(--k1); }
+.mmt-acoustix-case-study .mx-lab__step button span { font-size: .7em; color: var(--k3); }
+.mmt-acoustix-case-study .mx-lab__step p { margin-top: 6px; font-size: .86rem; color: var(--k2); max-width: 44ch; }
+.mmt-acoustix-case-study.mx--js .mx-lab__step { opacity: .42; transition: opacity .5s var(--e); }
+.mmt-acoustix-case-study.mx--js .mx-lab__step.is-on { opacity: 1; }
+.mmt-acoustix-case-study .mx-edu { padding: 40px var(--pad) var(--sy); display: grid; gap: 34px; border-top: 1px solid var(--k5); margin: 0 var(--pad); padding-left: 0; padding-right: 0; }
+.mmt-acoustix-case-study .mx-edu__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.mmt-acoustix-case-study .mx-edu__tags li { font-size: .78rem; padding: 6px 10px; border: 1px solid var(--k4); }
+.mmt-acoustix-case-study .mx-edu__q { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
+.mmt-acoustix-case-study .mx-edu__opts { display: grid; gap: 8px; margin-top: 12px; }
+.mmt-acoustix-case-study .mx-edu__opts button { min-height: 48px; padding: 12px 14px; border: 1px solid var(--k1); font-size: .92rem; transition: background .35s var(--e), color .35s var(--e); }
+.mmt-acoustix-case-study .mx-edu__opts button[aria-pressed="true"] { background: var(--k1); color: var(--k6); }
+.mmt-acoustix-case-study .mx-edu__ans { margin-top: 16px; }
+.mmt-acoustix-case-study .mx-edu__ans[hidden] { display: none; }
+.mmt-acoustix-case-study .mx-edu__ans p { font-size: 1.05rem; letter-spacing: -.01em; }
+.mmt-acoustix-case-study .mx-edu__ans ul { margin-top: 8px; display: grid; gap: 4px; font-size: .86rem; color: var(--k2); }
+.mmt-acoustix-case-study .mx-edu__ans li::before { content: "\2014\2002"; color: var(--k3); }
+.mmt-acoustix-case-study .mx-edu__install { display: grid; gap: 1px; background: var(--k5); border: 1px solid var(--k5); align-self: start; }
+.mmt-acoustix-case-study .mx-edu__install li { display: flex; gap: 12px; padding: 16px; background: var(--k6); font-size: .95rem; }
+.mmt-acoustix-case-study .mx-edu__install span { color: var(--k3); font-size: .78em; padding-top: .15em; }
+
+/* ================================================================ 06 THE DIGITAL COMMERCE ENGINE */
+.mmt-acoustix-case-study .mx-com__stage { padding: var(--sy) var(--pad); display: grid; gap: 32px; }
+.mmt-acoustix-case-study .mx-com__legend { display: grid; gap: 6px; margin-top: 24px; font-size: .86rem; color: var(--k2); }
+.mmt-acoustix-case-study .mx-com__legend li { display: flex; gap: 10px; }
+.mmt-acoustix-case-study .mx-com__legend span { color: var(--k3); font-size: .8em; padding-top: .15em; }
+.mmt-acoustix-case-study .mx-com__scene { perspective: 1400px; }
+.mmt-acoustix-case-study .mx-browser { background: var(--k6); border: 1px solid var(--k4); box-shadow: 0 30px 80px rgba(8, 8, 8, .12); transform-style: preserve-3d; }
+.mmt-acoustix-case-study .mx-browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--k5); }
+.mmt-acoustix-case-study .mx-browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--k5); }
+.mmt-acoustix-case-study .mx-browser__bar span { margin-left: 10px; font-size: .7rem; color: var(--k3); padding: 3px 10px; background: var(--k5); border-radius: 20px; }
+.mmt-acoustix-case-study .mx-browser__nav { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--k1); color: var(--k5); }
+.mmt-acoustix-case-study .mx-browser__logo { width: 52px; height: auto; }
+.mmt-acoustix-case-study .mx-browser__nav p { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .66rem; }
+.mmt-acoustix-case-study .mx-browser__body { display: grid; gap: 10px; padding: 12px; background: var(--k6); transform-style: preserve-3d; }
+.mmt-acoustix-case-study .mx-ui { position: relative; padding: 14px; border: 1px solid var(--k5); background: var(--k6); font-size: .78rem; color: var(--k2); }
+.mmt-acoustix-case-study .mx-ui::before { content: "0" attr(data-mx-call); position: absolute; top: -9px; right: 10px; padding: 1px 6px; font-size: .62rem; color: var(--k6); background: var(--k1); }
+.mmt-acoustix-case-study .mx-ui__k { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
+.mmt-acoustix-case-study .mx-ui__k + ul, .mmt-acoustix-case-study .mx-ui ul + .mx-ui__k { margin-top: 6px; }
+.mmt-acoustix-case-study .mx-ui ul + .mx-ui__k { margin-top: 12px; }
+.mmt-acoustix-case-study .mx-ui ul, .mmt-acoustix-case-study .mx-ui ol { display: grid; gap: 3px; margin-top: 6px; }
+.mmt-acoustix-case-study .mx-ui--edu ol { counter-reset: s; }
+.mmt-acoustix-case-study .mx-ui--edu li::before { counter-increment: s; content: counter(s) ". "; color: var(--k3); }
+.mmt-acoustix-case-study .mx-ui__t { margin-top: 6px; font-size: clamp(16px, 1.4vw, 22px); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; color: var(--k1); }
+.mmt-acoustix-case-study .mx-ui__s { margin-top: 6px; color: var(--k3); }
+.mmt-acoustix-case-study .mx-ui--land { background: var(--k1); color: var(--k4); border-color: var(--k1); }
+.mmt-acoustix-case-study .mx-ui--land .mx-ui__t { color: var(--k6); }
+.mmt-acoustix-case-study .mx-pcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mmt-acoustix-case-study .mx-pc { display: grid; gap: 4px; align-content: start; }
+.mmt-acoustix-case-study .mx-pc img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--k6); border: 1px solid var(--k5); }
+.mmt-acoustix-case-study .mx-pc p { font-size: .7rem; line-height: 1.25; color: var(--k1); }
+.mmt-acoustix-case-study .mx-pc span { font-size: .6rem; color: var(--k3); text-transform: uppercase; letter-spacing: .08em; }
+.mmt-acoustix-case-study .mx-ui__play::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 8px; border-left: 7px solid var(--k1); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.mmt-acoustix-case-study .mx-ui__play, .mmt-acoustix-case-study .mx-ui__dl { margin-top: 10px; font-size: .74rem; color: var(--k1); }
+.mmt-acoustix-case-study .mx-ui__dl { text-decoration: underline; text-underline-offset: 3px; }
+.mmt-acoustix-case-study .mx-ui dl { display: grid; gap: 6px; margin-top: 8px; }
+.mmt-acoustix-case-study .mx-ui dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
+.mmt-acoustix-case-study .mx-ui dt { color: var(--k3); }
+.mmt-acoustix-case-study .mx-ui__f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.mmt-acoustix-case-study .mx-ui__f span { padding: 8px; border: 1px solid var(--k5); color: var(--k3); font-size: .7rem; }
+.mmt-acoustix-case-study .mx-ui__btn { display: inline-block; margin-top: 10px; padding: 7px 12px; background: var(--k1); color: var(--k6); font-size: .72rem; }
+.mmt-acoustix-case-study .mx-ui__slots { display: flex; gap: 4px; margin-top: 8px; }
+.mmt-acoustix-case-study .mx-ui__slots span { flex: 1; padding: 8px 0; text-align: center; border: 1px solid var(--k5); font-size: .68rem; }
+.mmt-acoustix-case-study .mx-ui__slots .on { background: var(--k1); color: var(--k6); border-color: var(--k1); }
+
+/* ================================================================ 07 THE ACQUISITION ENGINE */
+.mmt-acoustix-case-study .mx-acq__stage { padding: var(--sy) var(--pad); display: grid; gap: 32px; }
+.mmt-acoustix-case-study .mx-acq__now { display: grid; gap: 6px; margin-top: 24px; font-size: .86rem; color: var(--k4); }
+.mmt-acoustix-case-study .mx-acq__now li::before { content: "\2014\2002"; color: var(--k3); }
+.mmt-acoustix-case-study.mx--js .mx-acq__now li { color: var(--k3); transition: color .4s var(--e); }
+.mmt-acoustix-case-study.mx--js .mx-acq__now li.is-on { color: var(--k6); }
+.mmt-acoustix-case-study .mx-acq__map { position: relative; display: grid; gap: 28px; }
+.mmt-acoustix-case-study .mx-acq__wires { display: none; }
+.mmt-acoustix-case-study .mx-acq__ck { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); margin-bottom: 10px; }
+.mmt-acoustix-case-study .mx-acq__auds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mmt-acoustix-case-study .mx-aud { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--k2); }
+.mmt-acoustix-case-study .mx-aud img { width: 100%; height: 100%; object-fit: cover; }
+.mmt-acoustix-case-study .mx-aud span { position: absolute; left: 8px; bottom: 6px; font-size: .72rem; color: var(--k6); padding: 2px 6px; background: rgba(8, 8, 8, .6); }
+.mmt-acoustix-case-study .mx-acq__chs { display: grid; gap: 8px; }
+.mmt-acoustix-case-study .mx-ch { padding: 12px; background: var(--k2); border: 1px solid rgba(255, 255, 255, .08); font-size: .78rem; color: var(--k4); }
+.mmt-acoustix-case-study .mx-ch__k { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); margin-bottom: 6px; }
+.mmt-acoustix-case-study .mx-ch__u { font-size: .68rem; color: var(--k3); }
+.mmt-acoustix-case-study .mx-ch__t { margin-top: 2px; font-size: .92rem; color: var(--k6); line-height: 1.3; }
+.mmt-acoustix-case-study .mx-ch__d { margin-top: 4px; }
+.mmt-acoustix-case-study .mx-ch__post, .mmt-acoustix-case-study .mx-ch__reel { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; }
+.mmt-acoustix-case-study .mx-ch__post img, .mmt-acoustix-case-study .mx-ch__reel img { width: 76px; height: 76px; object-fit: cover; background: var(--k6); }
+.mmt-acoustix-case-study .mx-ch__reel { position: relative; }
+.mmt-acoustix-case-study .mx-ch__play { position: absolute; left: 30px; top: 30px; width: 0; height: 0; border-left: 14px solid var(--k1); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.mmt-acoustix-case-study .mx-ch__b { margin-top: 6px; padding: 8px 10px; background: var(--k1); border-radius: 10px 10px 10px 2px; max-width: 92%; }
+.mmt-acoustix-case-study .mx-ch__b--in { background: var(--k3); color: var(--k6); border-radius: 10px 10px 2px 10px; margin-left: auto; }
+.mmt-acoustix-case-study .mx-ch__geo { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mmt-acoustix-case-study .mx-ch__geo span { padding: 3px 8px; border: 1px solid var(--k3); font-size: .68rem; color: var(--k5); }
+.mmt-acoustix-case-study .mx-acq__lands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mmt-acoustix-case-study .mx-land { padding: 12px; border: 1px solid rgba(255, 255, 255, .2); font-size: .86rem; color: var(--k6); }
+.mmt-acoustix-case-study .mx-land__k { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
+
+/* ================================================================ 08 GLOBAL */
+.mmt-acoustix-case-study .mx-glob__stage { padding: var(--sy) var(--pad); display: grid; gap: 30px; }
+.mmt-acoustix-case-study .mx-map { position: relative; }
+.mmt-acoustix-case-study .mx-map__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mmt-acoustix-case-study .mx-map__land { fill: none; stroke: var(--k4); stroke-width: 3.2; stroke-linecap: round; }
+.mmt-acoustix-case-study .mx-map__lit { fill: none; stroke: var(--k2); stroke-width: 3.2; stroke-linecap: round; }
+.mmt-acoustix-case-study .mx-map__in { fill: none; stroke: var(--k0); stroke-width: 4.6; stroke-linecap: round; }
+.mmt-acoustix-case-study .mx-map__arc { fill: none; stroke: var(--k1); stroke-width: 1; }
+.mmt-acoustix-case-study .mx-map__node { fill: var(--k6); stroke: var(--k1); stroke-width: 1.2; }
+.mmt-acoustix-case-study .mx-map__core { fill: var(--k0); }
+.mmt-acoustix-case-study .mx-map__prod { position: absolute; left: 0; bottom: -6%; width: 22%; aspect-ratio: 1; border: 1px solid var(--k5); background: var(--k6); }
+.mmt-acoustix-case-study .mx-glob__fig { display: grid; gap: 8px; }
+.mmt-acoustix-case-study .mx-glob__n { font-size: clamp(84px, 13vw, 200px); font-weight: 300; letter-spacing: -.06em; line-height: .86; }
+.mmt-acoustix-case-study .mx-glob__nl { font-size: .86rem; color: var(--k3); }
+.mmt-acoustix-case-study .mx-glob__out { display: grid; gap: 0; border-top: 1px solid var(--k1); }
+.mmt-acoustix-case-study .mx-glob__out li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--k5); font-size: clamp(16px, 1.2vw, 19px); letter-spacing: -.01em; }
+.mmt-acoustix-case-study .mx-glob__out span { font-size: .7em; color: var(--k3); padding-top: .3em; }
+
+/* ================================================================ 09 CLIENT VOICE & CLOSING */
+.mmt-acoustix-case-study .mx-close__stage { padding-top: var(--sy); }
+.mmt-acoustix-case-study .mx-close__voice { padding: 0 var(--pad) var(--sy); }
+.mmt-acoustix-case-study .mx-close__q { margin-top: 32px; max-width: 54ch; }
+.mmt-acoustix-case-study .mx-close__q p { font-size: clamp(19px, 1.9vw, 30px); font-weight: 300; letter-spacing: -.02em; line-height: 1.3; color: var(--k5); }
+.mmt-acoustix-case-study .mx-close__by { margin-top: 18px; font-size: .84rem; color: var(--k3); }
+.mmt-acoustix-case-study .mx-close__room { position: relative; height: min(78svh, 700px); min-height: 420px; background: var(--k5); color: var(--k1); overflow: hidden; }
+.mmt-acoustix-case-study .mx-close__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mmt-acoustix-case-study .mx-close__arch path { fill: none; stroke: var(--k4); stroke-width: 1.2; }
+.mmt-acoustix-case-study .mx-close__arch .mx-close__door { stroke: var(--k3); }
+.mmt-acoustix-case-study .mx-close__svg [data-mx-waves] path { fill: none; stroke: var(--k6); stroke-width: 1.2; }
+.mmt-acoustix-case-study .mx-close__end { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(40px, 9vh, 90px); font-size: clamp(30px, 5vw, 84px); font-weight: 300; letter-spacing: -.045em; line-height: 1; }
+.mmt-acoustix-case-study .mx-close__nav { display: grid; grid-template-columns: 1fr; border-top: 1px solid rgba(255, 255, 255, .14); }
+.mmt-acoustix-case-study .mx-close__link { display: block; padding: 28px var(--pad); font-size: clamp(22px, 2.4vw, 38px); font-weight: 300; letter-spacing: -.025em; color: var(--k6); transition: background .4s var(--e); }
+.mmt-acoustix-case-study .mx-close__link + .mx-close__link { border-top: 1px solid rgba(255, 255, 255, .14); }
+.mmt-acoustix-case-study .mx-close__link span { display: block; font-size: .72rem; letter-spacing: .04em; color: var(--k3); margin-bottom: 6px; }
+.mmt-acoustix-case-study .mx-close__link:hover { background: var(--k2); }
+
+/* ================================================================ tablet (700–1023) */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .mmt-acoustix-case-study .mx-hero__stage { --screen: min(62svh, 72vw); }
+  .mmt-acoustix-case-study .mx-hero__h { font-size: clamp(56px, 8.4vw, 84px); }
+  .mmt-acoustix-case-study .mx-hero__meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-ex { grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); gap: 28px 36px; }
+  .mmt-acoustix-case-study .mx-chal__field { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 30px; }
+  .mmt-acoustix-case-study .mx-env__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-env__panel dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .mmt-acoustix-case-study .mx-edu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-edu__intro { grid-column: 1 / -1; }
+  .mmt-acoustix-case-study .mx-browser__body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-ui--land, .mmt-acoustix-case-study .mx-ui--grid { grid-column: 1 / -1; }
+  .mmt-acoustix-case-study .mx-pcs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-acq__auds, .mmt-acoustix-case-study .mx-acq__lands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-acq__chs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-glob__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mmt-acoustix-case-study .mx-glob__head, .mmt-acoustix-case-study .mx-map, .mmt-acoustix-case-study .mx-glob__cap { grid-column: 1 / -1; }
+  .mmt-acoustix-case-study .mx-close__nav { grid-template-columns: 1fr 1fr; }
+  .mmt-acoustix-case-study .mx-close__link + .mx-close__link { border-top: 0; border-left: 1px solid rgba(255, 255, 255, .14); }
+}
+/* the mobile & tablet lab: the view stays in sight while its steps scroll past (sticky, not pinned) */
+@media (max-width: 1023px) {
+  .mmt-acoustix-case-study.mx--live .mx-lab__view { position: sticky; top: 0; z-index: 2; }
+  .mmt-acoustix-case-study.mx--live .mx-lab__step { min-height: 34svh; }
+  .mmt-acoustix-case-study.mx--live .mx-lab__stage { padding-bottom: 12svh; }
+}
+
+/* ================================================================ desktop (>= 1024) */
+@media (min-width: 1024px) {
+  /* 01: one full-screen frame; the copy sits on the photograph's dark lower left */
+  .mmt-acoustix-case-study .mx-hero__stage { --screen: 100%; height: 100vh; height: 100svh; min-height: 640px; padding: 0; }
+  .mmt-acoustix-case-study .mx-hero__photo, .mmt-acoustix-case-study .mx-hero__shade, .mmt-acoustix-case-study .mx-hero__svg { height: 100%; }
+  .mmt-acoustix-case-study .mx-hero__shade { background: rgba(8, 8, 8, .42); }
+  .mmt-acoustix-case-study .mx-hero__copy { position: absolute; left: var(--pad); bottom: clamp(110px, 17vh, 170px); width: min(60vw, 960px); }
+  .mmt-acoustix-case-study .mx-hero__h { font-size: clamp(56px, min(6.4vw, 11.5vh), 118px); }
+  .mmt-acoustix-case-study .mx-hero__sub { font-size: clamp(16px, 1.2vw, 20px); max-width: 44ch; }
+  .mmt-acoustix-case-study .mx-hero__meta { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(28px, 5vh, 48px); margin: 0; display: flex; gap: 36px; }
+  .mmt-acoustix-case-study .mx-hero__pcap { bottom: auto; top: calc(var(--top) - 6px); }
+  .mmt-acoustix-case-study.mx--js .mx-hero__legend { display: grid; position: absolute; right: var(--pad); bottom: clamp(110px, 17vh, 170px); gap: 10px; width: min(24vw, 300px); font-size: .8rem; color: var(--k3); }
+  .mmt-acoustix-case-study .mx-hero__legend li { display: flex; gap: 10px; transition: color .5s var(--e); }
+  .mmt-acoustix-case-study .mx-hero__legend li span { font-size: .78em; padding-top: .15em; }
+  .mmt-acoustix-case-study .mx-hero__legend li.is-on { color: var(--k6); }
+
+  .mmt-acoustix-case-study .mx-brand__stage { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); column-gap: 6vw; align-items: center; }
+  .mmt-acoustix-case-study.mx--desk .mx-brand__stage { height: 100vh; height: 100svh; min-height: 680px; padding-block: var(--top) 6vh; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex { display: block; height: 100%; max-height: 720px; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__room { display: block; position: absolute; inset: 0 0 18% 0; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__room span { position: absolute; background: var(--k4); }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__room span:first-child { left: 0; right: 0; bottom: 0; height: 1px; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__room span:last-child { left: 58%; top: 0; bottom: 0; width: 1px; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__plates { display: block; position: absolute; left: 3%; top: 2%; width: 52%; max-height: 78%; aspect-ratio: 1; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__plate { position: absolute; inset: 0; box-shadow: 0 40px 80px rgba(8, 8, 8, .14); }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__labels { display: block; position: absolute; left: 62%; right: 0; top: 24%; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__label { position: absolute; inset: 0 0 auto 0; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__n { font-size: clamp(20px, 1.7vw, 28px); }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__profile { display: block; position: absolute; left: 0; width: 58%; bottom: 3%; height: 15%; overflow: visible; }
+  .mmt-acoustix-case-study.mx--desk .mx-ex__sect { display: block; position: absolute; left: 62%; bottom: 6%; font-size: .7rem; color: var(--k3); }
+  .mmt-acoustix-case-study .mx-ex__base { stroke: var(--k4); stroke-width: 1; }
+  .mmt-acoustix-case-study .mx-ex__line { fill: none; stroke: var(--k1); stroke-width: 1.4; stroke-linejoin: round; }
+
+  .mmt-acoustix-case-study .mx-chal__stage { grid-template-columns: minmax(0, 1fr); }
+  .mmt-acoustix-case-study .mx-chal__field { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .mmt-acoustix-case-study.mx--desk .mx-chal__stage { height: 100vh; height: 100svh; min-height: 700px; align-content: space-between; padding-block: var(--top) 7vh; }
+  .mmt-acoustix-case-study.mx--desk .mx-chal__noise { display: block; position: absolute; left: -2vw; top: 38%; font-size: 18vw; font-weight: 300; letter-spacing: -.06em; line-height: 1; color: var(--k5); z-index: 0; pointer-events: none; white-space: nowrap; }
+  .mmt-acoustix-case-study .mx-lane { z-index: 1; }
+
+  .mmt-acoustix-case-study .mx-strat__stage { grid-template-columns: minmax(0, 1fr); }
+  .mmt-acoustix-case-study .mx-env { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-rows: auto 1fr; column-gap: 4vw; row-gap: 26px; }
+  .mmt-acoustix-case-study .mx-env__frames { grid-row: 1 / span 2; }
+  .mmt-acoustix-case-study .mx-env__tabs { grid-template-columns: minmax(0, 1fr); }
+  .mmt-acoustix-case-study .mx-env__tab { min-height: 48px; padding: 12px 16px; font-size: .9rem; }
+  .mmt-acoustix-case-study.mx--desk .mx-strat__stage { height: 100vh; height: 100svh; min-height: 700px; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); column-gap: 4vw; align-items: center; padding-block: var(--top) 6vh; }
+  .mmt-acoustix-case-study.mx--desk .mx-env__frames { aspect-ratio: auto; height: min(72vh, 46vw); }
+  .mmt-acoustix-case-study.mx--desk .mx-strat__cap { grid-column: 2; margin-top: -18px; }
+
+  .mmt-acoustix-case-study .mx-lab__stage { grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); grid-template-rows: auto 1fr; column-gap: 4vw; row-gap: 20px; }
+  .mmt-acoustix-case-study .mx-lab__head { grid-column: 1; }
+  .mmt-acoustix-case-study .mx-lab__steps { grid-column: 1; align-self: end; }
+  .mmt-acoustix-case-study .mx-lab__view { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .mmt-acoustix-case-study.mx--desk .mx-lab__stage { height: 100vh; height: 100svh; min-height: 720px; padding-block: var(--top) 5vh; }
+  .mmt-acoustix-case-study.mx--desk .mx-lab__view { max-height: calc(100svh - var(--top) - 5vh); display: flex; flex-direction: column; }
+  .mmt-acoustix-case-study.mx--desk .mx-lab__svg { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .mmt-acoustix-case-study .mx-lab__step { padding: 9px 0; }
+  .mmt-acoustix-case-study.mx--desk .mx-lab__step p { display: none; }
+  .mmt-acoustix-case-study.mx--desk .mx-lab__step.is-on p { display: block; }
+  .mmt-acoustix-case-study .mx-com { overflow: clip; }
+  .mmt-acoustix-case-study .mx-lab__step p { font-size: .8rem; }
+  .mmt-acoustix-case-study .mx-edu { grid-template-columns: minmax(0, 34fr) minmax(0, 36fr) minmax(0, 30fr); column-gap: 4vw; }
+  .mmt-acoustix-case-study .mx-edu__cap { grid-column: 1 / -1; }
+
+  .mmt-acoustix-case-study .mx-com__stage { grid-template-columns: minmax(0, 28fr) minmax(0, 72fr); column-gap: 4vw; align-items: center; }
+  .mmt-acoustix-case-study .mx-com__cap { grid-column: 2; }
+  .mmt-acoustix-case-study.mx--desk .mx-com__stage { height: 100vh; height: 100svh; min-height: 720px; padding-block: var(--top) 5vh; }
+  .mmt-acoustix-case-study .mx-browser__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1.25fr); grid-template-areas: "land land land" "menu grid edu" "menu grid spec" "quote quote consult"; }
+  .mmt-acoustix-case-study .mx-ui--land { grid-area: land; } .mmt-acoustix-case-study .mx-ui--menu { grid-area: menu; } .mmt-acoustix-case-study .mx-ui--grid { grid-area: grid; }
+  .mmt-acoustix-case-study .mx-ui--edu { grid-area: edu; } .mmt-acoustix-case-study .mx-ui--spec { grid-area: spec; } .mmt-acoustix-case-study .mx-ui--quote { grid-area: quote; } .mmt-acoustix-case-study .mx-ui--consult { grid-area: consult; }
+  .mmt-acoustix-case-study .mx-pcs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-ui__f { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study .mx-ui { padding: 12px; }
+
+  .mmt-acoustix-case-study .mx-acq__stage { grid-template-columns: minmax(0, 26fr) minmax(0, 74fr); column-gap: 4vw; align-items: center; }
+  .mmt-acoustix-case-study .mx-acq__cap { grid-column: 2; }
+  .mmt-acoustix-case-study.mx--desk .mx-acq__stage { height: 100vh; height: 100svh; min-height: 720px; padding-block: var(--top) 5vh; }
+  .mmt-acoustix-case-study .mx-acq__map { grid-template-columns: minmax(0, 20fr) minmax(0, 52fr) minmax(0, 20fr); column-gap: 4%; align-items: center; }
+  .mmt-acoustix-case-study .mx-acq__auds, .mmt-acoustix-case-study .mx-acq__lands { grid-template-columns: minmax(0, 1fr); }
+  .mmt-acoustix-case-study .mx-aud { aspect-ratio: 16 / 9; }
+  .mmt-acoustix-case-study .mx-acq__chs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mmt-acoustix-case-study.mx--js .mx-acq__wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+  .mmt-acoustix-case-study .mx-acq__col { position: relative; z-index: 1; }
+  .mmt-acoustix-case-study .mx-acq__wires path { fill: none; stroke: var(--k6); stroke-width: 1; }
+
+  .mmt-acoustix-case-study .mx-glob__stage { grid-template-columns: minmax(0, 66fr) minmax(0, 34fr); column-gap: 4vw; row-gap: 36px; align-items: end; }
+  .mmt-acoustix-case-study .mx-glob__head { grid-column: 1 / -1; }
+  .mmt-acoustix-case-study .mx-map { grid-row: 2 / span 2; }
+  .mmt-acoustix-case-study .mx-glob__fig { align-self: start; }
+  .mmt-acoustix-case-study .mx-glob__out { grid-column: 2; }
+  .mmt-acoustix-case-study .mx-glob__cap { grid-column: 1 / -1; }
+  .mmt-acoustix-case-study .mx-map__prod { width: 17%; left: 2%; bottom: 2%; }
+
+  .mmt-acoustix-case-study .mx-close__voice { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); column-gap: 6vw; align-items: end; }
+  .mmt-acoustix-case-study .mx-close__voice .mx-folio { grid-column: 1 / -1; }
+  .mmt-acoustix-case-study .mx-close__q { margin-top: 0; }
+  .mmt-acoustix-case-study .mx-close__nav { grid-template-columns: 1fr 1fr; }
+  .mmt-acoustix-case-study .mx-close__link + .mx-close__link { border-top: 0; border-left: 1px solid rgba(255, 255, 255, .14); }
+}
+
+/* short desktop viewports: headings follow the height too, and the lab sheds its intro line */
+@media (min-width: 1024px) {
+  .mmt-acoustix-case-study { --h2: clamp(30px, min(3.5vw, 6.6vh), 58px); }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .mmt-acoustix-case-study.mx--desk .mx-lab__head .mx-p { display: none; }
+  .mmt-acoustix-case-study.mx--desk .mx-lab__step { padding: 6px 0; }
+}
+
+/* ================================================================ motion helpers */
+.mmt-acoustix-case-study.mx--pre .mx-hero__copy, .mmt-acoustix-case-study.mx--pre .mx-hero__meta { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .mmt-acoustix-case-study *, .mmt-acoustix-case-study *::before, .mmt-acoustix-case-study *::after { transition-duration: 0s !important; }
+}

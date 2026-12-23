@@ -1,0 +1,471 @@
+/* Rock Your Baby — Messold case study. "Fashion in Motion. Commerce in Focus."
+   Every rule is scoped to .rock-your-baby-case-study (expanded by tools/gen.py). Interface palette: #080808 #111111 #242424 #777777 #B5B5B5 #E9E9E9 #FFFFFF.
+   Photography and storefront captures keep their own colour.
+   Default (no JS / reduced motion) = each scene's composed still state. Motion states are gated by .ryb--motion; pins by .ryb--pin. */
+.rock-your-baby-case-study {
+  --k0: #080808; --k1: #111111; --k2: #242424; --k3: #777777; --k4: #B5B5B5; --k5: #E9E9E9; --k6: #FFFFFF;
+  --e: cubic-bezier(.16, 1, .3, 1);
+  --gut: clamp(20px, 5vw, 72px);
+  --fg: var(--k1); --fg2: var(--k3); --line: var(--k4);
+  display: block; position: relative; overflow-x: clip;
+  font-family: "General Sans", "Geist", "Inter", -apple-system, sans-serif;
+  color: var(--fg); background: var(--k6); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.rock-your-baby-case-study *, .rock-your-baby-case-study *::before, .rock-your-baby-case-study *::after { box-sizing: border-box; }
+.rock-your-baby-case-study img { max-width: 100%; display: block; }
+.rock-your-baby-case-study ul, .rock-your-baby-case-study ol { list-style: none; margin: 0; padding: 0; }
+.rock-your-baby-case-study h1, .rock-your-baby-case-study h2, .rock-your-baby-case-study h3, .rock-your-baby-case-study p, .rock-your-baby-case-study figure, .rock-your-baby-case-study blockquote, .rock-your-baby-case-study dl, .rock-your-baby-case-study dd { margin: 0; }
+.rock-your-baby-case-study a { color: inherit; }
+/* neutralise the site-wide `p, span, li` and `img` rules (case-study.css) inside the block */
+.rock-your-baby-case-study p, .rock-your-baby-case-study span, .rock-your-baby-case-study li, .rock-your-baby-case-study b, .rock-your-baby-case-study em, .rock-your-baby-case-study dt, .rock-your-baby-case-study dd { font-size: inherit; line-height: inherit; color: inherit; font-weight: inherit; }
+.rock-your-baby-case-study b { font-weight: 400; }
+.rock-your-baby-case-study em { font-style: normal; }
+
+/* ---------------------------------------------------------------- type */
+.rock-your-baby-case-study .ryb-h1 { font-size: clamp(2.7rem, 6.6vw, 7.2rem); font-weight: 300; line-height: .96; letter-spacing: -.05em; color: var(--k6); }
+.rock-your-baby-case-study .ryb-h2 { font-size: clamp(2rem, 4.1vw, 4.1rem); font-weight: 300; line-height: 1.02; letter-spacing: -.04em; max-width: 16ch; color: var(--fg); }
+.rock-your-baby-case-study .ryb-h3 { font-size: clamp(1.02rem, 1.2vw, 1.24rem); font-weight: 400; line-height: 1.3; letter-spacing: -.012em; color: var(--fg); }
+.rock-your-baby-case-study .ryb-lead { font-size: clamp(1.02rem, 1.25vw, 1.25rem); font-weight: 300; line-height: 1.5; color: var(--fg2); max-width: 44ch; }
+.rock-your-baby-case-study .ryb-body { font-size: clamp(.92rem, .96vw, 1rem); font-weight: 300; line-height: 1.6; color: var(--fg2); }
+.rock-your-baby-case-study .ryb-label { font-size: .7rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--fg2); display: flex; gap: 1em; align-items: center; margin-bottom: clamp(18px, 2vw, 28px); }
+.rock-your-baby-case-study .ryb-label > span { color: var(--fg); }
+.rock-your-baby-case-study .ryb-label > span::after { content: ''; display: inline-block; width: 32px; height: 1px; background: currentColor; margin-left: 1em; vertical-align: middle; opacity: .45; }
+.rock-your-baby-case-study .ryb-cap { font-size: .74rem; font-weight: 300; line-height: 1.5; color: var(--k3); margin-top: 14px; max-width: 64ch; }
+.rock-your-baby-case-study .ryb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.rock-your-baby-case-study .ryb-chips li { font-size: .72rem; line-height: 1.3; font-weight: 400; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); max-width: 100%; }
+
+/* text clipping: each word rises through its own mask */
+.rock-your-baby-case-study .ryb-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.rock-your-baby-case-study .ryb-w > span { display: inline-block; }
+.rock-your-baby-case-study.ryb--motion .ryb-w > span { transform: translate3d(0, 108%, 0); transition: transform 1.1s var(--e) calc(var(--i, 0) * 60ms); }
+.rock-your-baby-case-study.ryb--motion .is-in .ryb-w > span, .rock-your-baby-case-study.ryb--motion .is-in.ryb-w > span, .rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-w > span { transform: none; }
+.rock-your-baby-case-study.ryb--motion [data-ryb-in]:not(.ryb-h2):not(.ryb-ch__row):not(.ryb-q__img) { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .9s var(--e) .12s, transform 1.1s var(--e) .12s; }
+.rock-your-baby-case-study.ryb--motion [data-ryb-in].is-in:not(.ryb-h2):not(.ryb-ch__row):not(.ryb-q__img) { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- sections, themes, pins */
+.rock-your-baby-case-study .ryb-s { position: relative; }
+.rock-your-baby-case-study .ryb-wrap { width: min(100% - 2 * var(--gut), 1360px); margin-inline: auto; position: relative; }
+.rock-your-baby-case-study .ryb-t-white { background: var(--k6); }
+.rock-your-baby-case-study .ryb-t-light { background: var(--k5); --line: var(--k4); }
+.rock-your-baby-case-study .ryb-t-dark, .rock-your-baby-case-study .ryb-t-black, .rock-your-baby-case-study .ryb-t-ink { --fg: var(--k5); --fg2: var(--k4); --line: var(--k2); color: var(--k5); }
+.rock-your-baby-case-study .ryb-t-dark { background: var(--k1); }
+.rock-your-baby-case-study .ryb-t-black { background: var(--k0); }
+.rock-your-baby-case-study .ryb-t-ink { background: var(--k1); }
+.rock-your-baby-case-study .ryb-t-dark .ryb-h2, .rock-your-baby-case-study .ryb-t-black .ryb-h2, .rock-your-baby-case-study .ryb-t-ink .ryb-h2 { color: var(--k6); }
+.rock-your-baby-case-study .ryb-t-dark .ryb-cap, .rock-your-baby-case-study .ryb-t-black .ryb-cap, .rock-your-baby-case-study .ryb-t-ink .ryb-cap { color: var(--k3); }
+
+.rock-your-baby-case-study .ryb-pin, .rock-your-baby-case-study .ryb-sticky { position: relative; }
+.rock-your-baby-case-study.ryb--pin .ryb-pin { height: var(--pin, 300vh); }
+.rock-your-baby-case-study.ryb--pin .ryb-sticky { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; align-items: center; }
+.rock-your-baby-case-study.ryb--pin .ryb-sticky > .ryb-wrap { padding-block: clamp(40px, 7vh, 80px); }
+.rock-your-baby-case-study .ryb-st, .rock-your-baby-case-study .ryb-sf, .rock-your-baby-case-study .ryb-aq, .rock-your-baby-case-study .ryb-rt, .rock-your-baby-case-study .ryb-tk { padding-block: clamp(80px, 12vw, 150px); }
+.rock-your-baby-case-study.ryb--pin .ryb-st, .rock-your-baby-case-study.ryb--pin .ryb-sf, .rock-your-baby-case-study.ryb--pin .ryb-aq, .rock-your-baby-case-study.ryb--pin .ryb-rt, .rock-your-baby-case-study.ryb--pin .ryb-tk { padding-block: 0; }
+.rock-your-baby-case-study .ryb-hero { --pin: 210vh; }
+.rock-your-baby-case-study .ryb-st { --pin: 300vh; }
+.rock-your-baby-case-study .ryb-sf { --pin: 460vh; }
+.rock-your-baby-case-study .ryb-aq { --pin: 300vh; }
+.rock-your-baby-case-study .ryb-rt { --pin: 400vh; }
+.rock-your-baby-case-study .ryb-tk { --pin: 320vh; }
+.rock-your-baby-case-study .ryb-nx { --pin: 170vh; }
+
+/* WebGL stage (hero only): the canvas exists while near the viewport; the fallback image shows without WebGL */
+.rock-your-baby-case-study .ryb-stage__box { position: relative; width: 100%; height: 100%; }
+.rock-your-baby-case-study .ryb-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rock-your-baby-case-study .ryb-fb { position: absolute; inset: 0; display: none; }
+.rock-your-baby-case-study:not(.ryb--gl) .ryb-gl, .rock-your-baby-case-study .ryb-stage.is-fb .ryb-gl { display: none; }
+.rock-your-baby-case-study:not(.ryb--gl) .ryb-fb, .rock-your-baby-case-study .ryb-stage.is-fb .ryb-fb { display: block; }
+
+/* two-column scene grid (copy + figure) */
+.rock-your-baby-case-study .ryb-st__grid, .rock-your-baby-case-study .ryb-sf__grid, .rock-your-baby-case-study .ryb-aq__grid, .rock-your-baby-case-study .ryb-rt__grid, .rock-your-baby-case-study .ryb-tk__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+@media (min-width: 1024px) {
+  .rock-your-baby-case-study .ryb-st__grid, .rock-your-baby-case-study .ryb-aq__grid, .rock-your-baby-case-study .ryb-rt__grid, .rock-your-baby-case-study .ryb-tk__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .rock-your-baby-case-study .ryb-sf__grid { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); }
+}
+/* figures are self-contained 3D containers: nothing leaves its box */
+.rock-your-baby-case-study .ryb-st__box, .rock-your-baby-case-study .ryb-sf__box, .rock-your-baby-case-study .ryb-aq__box, .rock-your-baby-case-study .ryb-rt__box, .rock-your-baby-case-study .ryb-tk__box { position: relative; width: 100%; container-type: inline-size; overflow: clip; }
+
+/* stepped lists (strategy, storefront, retention, technology): on pinned desktop only the active item opens */
+.rock-your-baby-case-study .ryb-st__it, .rock-your-baby-case-study .ryb-sf__step, .rock-your-baby-case-study .ryb-rt__m, .rock-your-baby-case-study .ryb-tk__it { position: relative; border-top: 1px solid var(--line); padding: 14px 0 14px 0; transition: opacity .5s var(--e); }
+.rock-your-baby-case-study .ryb-st__it .ryb-body, .rock-your-baby-case-study .ryb-sf__more, .rock-your-baby-case-study .ryb-rt__more, .rock-your-baby-case-study .ryb-tk__it .ryb-body { margin-top: 6px; }
+.rock-your-baby-case-study.ryb--pin .ryb-st__it, .rock-your-baby-case-study.ryb--pin .ryb-sf__step, .rock-your-baby-case-study.ryb--pin .ryb-rt__m, .rock-your-baby-case-study.ryb--pin .ryb-tk__it { opacity: .42; }
+.rock-your-baby-case-study.ryb--pin .ryb-st__it.is-on, .rock-your-baby-case-study.ryb--pin .ryb-sf__step.is-on, .rock-your-baby-case-study.ryb--pin .ryb-rt__m.is-on, .rock-your-baby-case-study.ryb--pin .ryb-tk__it.is-on { opacity: 1; }
+.rock-your-baby-case-study.ryb--pin .ryb-st__it .ryb-body, .rock-your-baby-case-study.ryb--pin .ryb-sf__more, .rock-your-baby-case-study.ryb--pin .ryb-rt__more, .rock-your-baby-case-study.ryb--pin .ryb-tk__it .ryb-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--e); margin-top: 0; }
+.rock-your-baby-case-study.ryb--pin .ryb-st__it .ryb-body, .rock-your-baby-case-study.ryb--pin .ryb-tk__it .ryb-body { display: block; max-height: 0; overflow: hidden; transition: max-height .6s var(--e), margin .6s var(--e); }
+.rock-your-baby-case-study.ryb--pin .ryb-st__it.is-open .ryb-body, .rock-your-baby-case-study.ryb--pin .ryb-tk__it.is-open .ryb-body { max-height: 9em; margin-top: 6px; }
+.rock-your-baby-case-study:not(.ryb--motion) .ryb-st__it .ryb-body, .rock-your-baby-case-study:not(.ryb--motion) .ryb-tk__it .ryb-body { max-height: none; margin-top: 6px; }
+.rock-your-baby-case-study.ryb--pin .ryb-sf__more > *, .rock-your-baby-case-study.ryb--pin .ryb-rt__more > * { min-height: 0; overflow: hidden; }
+.rock-your-baby-case-study.ryb--pin .ryb-sf__more, .rock-your-baby-case-study.ryb--pin .ryb-rt__more { grid-template-rows: 0fr; }
+.rock-your-baby-case-study.ryb--pin .ryb-sf__more > p, .rock-your-baby-case-study.ryb--pin .ryb-rt__more > p { grid-row: 1; }
+.rock-your-baby-case-study.ryb--pin .ryb-sf__more .ryb-chips, .rock-your-baby-case-study.ryb--pin .ryb-rt__more .ryb-chips { display: none; }
+.rock-your-baby-case-study.ryb--pin .ryb-sf__step.is-on .ryb-sf__more, .rock-your-baby-case-study.ryb--pin .ryb-rt__m.is-on .ryb-rt__more { grid-template-rows: 1fr; margin-top: 6px; }
+.rock-your-baby-case-study.ryb--pin .ryb-sf__step.is-on .ryb-chips, .rock-your-baby-case-study.ryb--pin .ryb-rt__m.is-on .ryb-chips { display: flex; }
+.rock-your-baby-case-study .ryb-sf__step .ryb-h3 > span, .rock-your-baby-case-study .ryb-rt__m .ryb-h3 > span, .rock-your-baby-case-study .ryb-st__n { font-size: .7rem; letter-spacing: .14em; color: var(--fg2); margin-right: 14px; font-variant-numeric: tabular-nums; vertical-align: .18em; }
+.rock-your-baby-case-study .ryb-st__n { display: block; margin: 0 0 4px; }
+
+/* small UI kit for constructed panels (illustrative ads, emails, checkout) */
+.rock-your-baby-case-study .ryb-bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; background: var(--k5); border-bottom: 1px solid var(--k4); flex: none; }
+.rock-your-baby-case-study .ryb-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--k4); }
+.rock-your-baby-case-study .ryb-bar span { margin-left: 10px; font-size: 10px; line-height: 1; color: var(--k3); background: var(--k6); padding: 4px 12px; border-radius: 99px; }
+.rock-your-baby-case-study .ryb-sk { display: block; height: .7em; border-radius: 3px; background: var(--k5); margin-top: .5em; }
+.rock-your-baby-case-study .ryb-sk--row:nth-child(odd) { width: 86%; }
+.rock-your-baby-case-study .ryb-ad, .rock-your-baby-case-study .ryb-mail, .rock-your-baby-case-study .ryb-srch, .rock-your-baby-case-study .ryb-shopr, .rock-your-baby-case-study .ryb-land { background: var(--k6); color: var(--k1); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .55); }
+.rock-your-baby-case-study .ryb-ad__hd { display: flex; align-items: center; gap: .6em; padding: .7em .8em; font-size: 1em; }
+.rock-your-baby-case-study .ryb-ad__hd i { width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--k1); flex: none; }
+.rock-your-baby-case-study .ryb-ad__hd b { font-weight: 400; }
+.rock-your-baby-case-study .ryb-ad__hd span { color: var(--k3); margin-left: auto; font-size: .85em; }
+.rock-your-baby-case-study .ryb-ad__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.rock-your-baby-case-study .ryb-ad--story .ryb-ad__img { aspect-ratio: 9 / 15; }
+.rock-your-baby-case-study .ryb-ad__ft { display: flex; align-items: center; justify-content: space-between; gap: .6em; padding: .7em .8em; font-size: .9em; color: var(--k3); }
+.rock-your-baby-case-study .ryb-ad__ft em { color: var(--k6); background: var(--k1); padding: .45em .9em; border-radius: 99px; white-space: nowrap; }
+.rock-your-baby-case-study .ryb-mail { padding: 1em; display: flex; flex-direction: column; gap: .8em; }
+.rock-your-baby-case-study .ryb-mail__hd { display: flex; justify-content: space-between; font-size: .85em; color: var(--k3); border-bottom: 1px solid var(--k5); padding-bottom: .6em; }
+.rock-your-baby-case-study .ryb-mail__hd b { color: var(--k1); letter-spacing: .08em; text-transform: uppercase; font-size: .9em; }
+.rock-your-baby-case-study .ryb-mail__t { font-size: 1.5em; line-height: 1.1; letter-spacing: -.02em; font-weight: 300; }
+.rock-your-baby-case-study .ryb-mail__imgs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5em; }
+.rock-your-baby-case-study .ryb-mail__imgs img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--k5); border-radius: 6px; padding: .4em; }
+.rock-your-baby-case-study .ryb-mail__cta { align-self: flex-start; background: var(--k1); color: var(--k6); padding: .55em 1.1em; border-radius: 99px; font-size: .9em; }
+.rock-your-baby-case-study .ryb-mail__cta--ghost { background: none; color: var(--k1); border: 1px solid var(--k1); }
+.rock-your-baby-case-study .ryb-mail__photo { width: calc(100% + 2em); margin-inline: -1em; aspect-ratio: 4 / 3.4; object-fit: cover; }
+.rock-your-baby-case-study .ryb-mail--hero { height: 100%; border-radius: 0; box-shadow: none; }
+
+/* ================================================================ 01 HERO */
+.rock-your-baby-case-study .ryb-hero { color: var(--k5); overflow: clip; }
+.rock-your-baby-case-study .ryb-hero .ryb-sticky { display: flex; flex-direction: column; min-height: 100svh; }
+.rock-your-baby-case-study .ryb-hero__studio { position: absolute; inset: 0; pointer-events: none; }
+.rock-your-baby-case-study .ryb-hero__key { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 38%, var(--k2) 0%, rgba(17, 17, 17, 0) 70%); transition: opacity 1.4s var(--e); }
+.rock-your-baby-case-study .ryb-hero__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(to top, var(--k0), rgba(8, 8, 8, 0)); }
+.rock-your-baby-case-study .ryb-hero__stage { position: relative; width: 100%; height: min(124vw, 70svh); flex: none; }
+.rock-your-baby-case-study .ryb-hero__stage .ryb-fb img { position: absolute; left: 50%; top: 50%; width: auto; height: 80%; transform: translate(-50%, -50%); object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); }
+.rock-your-baby-case-study .ryb-hero__slate { position: absolute; left: var(--gut); right: var(--gut); bottom: 8px; font-size: .68rem; line-height: 1.45; letter-spacing: .02em; color: var(--k3); }
+.rock-your-baby-case-study .ryb-hero__slate span { display: block; letter-spacing: .18em; text-transform: uppercase; color: var(--k4); margin-bottom: 2px; }
+.rock-your-baby-case-study .ryb-hero__copy { padding-block: 28px clamp(56px, 10vw, 96px); z-index: 2; }
+.rock-your-baby-case-study .ryb-hero__label { color: var(--k4); }
+.rock-your-baby-case-study .ryb-hero__label > span { color: var(--k6); }
+.rock-your-baby-case-study .ryb-hero__lead { color: var(--k4); margin-top: clamp(18px, 2vw, 28px); }
+.rock-your-baby-case-study .ryb-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--k2); padding-top: 18px; }
+.rock-your-baby-case-study .ryb-meta dt { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); margin-bottom: 6px; }
+.rock-your-baby-case-study .ryb-meta dd { font-size: .9rem; font-weight: 300; line-height: 1.4; color: var(--k5); }
+.rock-your-baby-case-study.ryb--motion .ryb-hero__label, .rock-your-baby-case-study.ryb--motion .ryb-hero__lead, .rock-your-baby-case-study.ryb--motion .ryb-meta > div, .rock-your-baby-case-study.ryb--motion .ryb-hero__slate { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 1s var(--e), transform 1.2s var(--e); }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-hero__label { opacity: 1; transform: none; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-hero__lead { opacity: 1; transform: none; transition-delay: .35s; }
+.rock-your-baby-case-study.ryb--motion .ryb-meta { border-top-color: transparent; transition: border-color 1s var(--e) .4s; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-meta { border-top-color: var(--k2); }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-meta > div { opacity: 1; transform: none; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-meta > div:nth-child(1) { transition-delay: .5s; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-meta > div:nth-child(2) { transition-delay: .6s; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-meta > div:nth-child(3) { transition-delay: .7s; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-meta > div:nth-child(4) { transition-delay: .8s; }
+.rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-hero__slate { opacity: 1; transform: none; transition-delay: 1s; }
+.rock-your-baby-case-study .ryb-hero.is-film .ryb-hero__key { opacity: .35; }
+@media (min-width: 1024px) {
+  .rock-your-baby-case-study .ryb-hero .ryb-sticky { min-height: 100vh; justify-content: flex-end; }
+  .rock-your-baby-case-study .ryb-hero__studio .ryb-hero__key { background: radial-gradient(ellipse 42% 62% at 72% 44%, var(--k2) 0%, rgba(17, 17, 17, 0) 72%); }
+  .rock-your-baby-case-study .ryb-hero__stage { position: absolute; inset: 0; height: auto; }
+  .rock-your-baby-case-study .ryb-hero__stage .ryb-fb img { left: 72%; height: 74%; }
+  .rock-your-baby-case-study .ryb-hero__slate { left: auto; right: var(--gut); bottom: clamp(24px, 4vh, 44px); max-width: 30ch; text-align: right; }
+  .rock-your-baby-case-study .ryb-hero__copy { padding-block: 120px clamp(40px, 7vh, 80px); pointer-events: none; }
+  .rock-your-baby-case-study .ryb-hero__copy > * { pointer-events: auto; max-width: min(56vw, 760px); }
+  .rock-your-baby-case-study .ryb-hero__lead { max-width: 40ch; }
+  .rock-your-baby-case-study .ryb-hero .ryb-h1 { max-width: 9.6ch; }
+  .rock-your-baby-case-study .ryb-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: min(64vw, 900px); }
+}
+@media (min-width: 1024px) and (max-height: 760px) {
+  .rock-your-baby-case-study .ryb-h1 { font-size: clamp(2.7rem, 5.6vw, 6rem); }
+  .rock-your-baby-case-study.ryb--pin .ryb-h2 { font-size: clamp(1.9rem, 3.4vw, 3.3rem); }
+  .rock-your-baby-case-study.ryb--pin .ryb-st__it, .rock-your-baby-case-study.ryb--pin .ryb-sf__step, .rock-your-baby-case-study.ryb--pin .ryb-rt__m, .rock-your-baby-case-study.ryb--pin .ryb-tk__it { padding-block: 10px; }
+  .rock-your-baby-case-study.ryb--pin .ryb-label { margin-bottom: 14px; }
+  .rock-your-baby-case-study .ryb-meta { margin-top: 22px; }
+}
+
+/* ================================================================ 02 BRAND */
+.rock-your-baby-case-study .ryb-brand { padding-block: clamp(88px, 13vw, 190px); }
+.rock-your-baby-case-study .ryb-brand__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.rock-your-baby-case-study .ryb-brand__copy .ryb-lead { margin-top: clamp(22px, 2.4vw, 34px); color: var(--k1); }
+.rock-your-baby-case-study .ryb-brand__copy .ryb-body { margin-top: 16px; max-width: 46ch; }
+.rock-your-baby-case-study .ryb-uni { margin-top: clamp(26px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 4px 0; font-size: .82rem; color: var(--k3); max-width: 52ch; }
+.rock-your-baby-case-study .ryb-uni li { white-space: nowrap; }
+.rock-your-baby-case-study .ryb-uni li:not(:last-child)::after { content: '/'; margin: 0 .6em; color: var(--k4); }
+.rock-your-baby-case-study .ryb-brand__mask { position: relative; aspect-ratio: 4 / 4.6; overflow: hidden; clip-path: inset(var(--mt, 0%) var(--mx, 0%) var(--mt, 0%) var(--mx, 0%)); background: var(--k5); }
+.rock-your-baby-case-study .ryb-brand__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform-origin: 50% 50%; }
+@media (min-width: 1024px) {
+  .rock-your-baby-case-study .ryb-brand__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .rock-your-baby-case-study .ryb-brand__mask { aspect-ratio: auto; height: min(84vh, 860px); }
+}
+
+/* ================================================================ 03 CHALLENGES — typographic diagnosis */
+.rock-your-baby-case-study .ryb-ch { padding-block: clamp(88px, 13vw, 190px); }
+.rock-your-baby-case-study .ryb-ch__head .ryb-lead { margin-top: clamp(20px, 2.4vw, 32px); }
+.rock-your-baby-case-study .ryb-ch__list { margin-top: clamp(48px, 7vw, 110px); }
+.rock-your-baby-case-study .ryb-ch__row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px clamp(16px, 3vw, 48px); padding: clamp(24px, 3.4vw, 44px) 0; align-items: end; }
+.rock-your-baby-case-study .ryb-ch__row::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--k2); transform-origin: 0 50%; }
+.rock-your-baby-case-study .ryb-ch__n { display: block; overflow: hidden; font-size: clamp(3.6rem, 11vw, 10.5rem); font-weight: 300; line-height: .82; letter-spacing: -.06em; color: var(--k6); padding-top: .04em; }
+.rock-your-baby-case-study .ryb-ch__n > span { display: block; }
+.rock-your-baby-case-study .ryb-ch__t { font-size: clamp(1.35rem, 2.3vw, 2.3rem); font-weight: 300; line-height: 1.1; letter-spacing: -.03em; color: var(--k6); }
+.rock-your-baby-case-study .ryb-ch__d { grid-column: 1 / -1; font-size: clamp(.94rem, 1vw, 1.04rem); font-weight: 300; line-height: 1.6; color: var(--k4); max-width: 46ch; }
+@media (min-width: 1024px) {
+  .rock-your-baby-case-study .ryb-ch__row { grid-template-columns: minmax(0, 3.2fr) minmax(0, 4.4fr) minmax(0, 4.4fr); }
+  .rock-your-baby-case-study .ryb-ch__d { grid-column: auto; }
+  .rock-your-baby-case-study .ryb-ch__row:nth-child(even) .ryb-ch__n { text-align: right; order: 3; }
+  .rock-your-baby-case-study .ryb-ch__row:nth-child(even) .ryb-ch__t { order: 1; }
+  .rock-your-baby-case-study .ryb-ch__row:nth-child(even) .ryb-ch__d { order: 2; }
+}
+.rock-your-baby-case-study.ryb--motion .ryb-ch__row::before { transform: scaleX(0); transition: transform 1.4s var(--e); }
+.rock-your-baby-case-study.ryb--motion .ryb-ch__n > span { transform: translate3d(0, 102%, 0); letter-spacing: .12em; transition: transform 1.2s var(--e), letter-spacing 1.6s var(--e); }
+.rock-your-baby-case-study.ryb--motion .ryb-ch__d { opacity: 0; transition: opacity 1s var(--e) .55s; }
+.rock-your-baby-case-study.ryb--motion .ryb-ch__row.is-in::before { transform: none; }
+.rock-your-baby-case-study.ryb--motion .ryb-ch__row.is-in .ryb-ch__n > span { transform: none; letter-spacing: -.06em; }
+.rock-your-baby-case-study.ryb--motion .ryb-ch__row.is-in .ryb-ch__d { opacity: 1; }
+.rock-your-baby-case-study.ryb--motion .ryb-ch__t .ryb-w > span { transition-delay: calc(.25s + var(--i, 0) * 70ms); }
+
+/* ================================================================ 04 STRATEGY — dimensional interface composition */
+.rock-your-baby-case-study .ryb-st__list { margin-top: clamp(24px, 3vw, 40px); }
+.rock-your-baby-case-study .ryb-st__phases { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: .74rem; color: var(--k3); }
+.rock-your-baby-case-study .ryb-st__phases span { color: var(--k1); margin-right: .5em; }
+.rock-your-baby-case-study .ryb-st__box { aspect-ratio: 1 / .9; perspective: 1700px; }
+.rock-your-baby-case-study .ryb-st__world { position: absolute; inset: 6% 4% 10%; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.rock-your-baby-case-study .ryb-pn { position: absolute; left: 50%; top: 50%; width: 49%; height: 49%; background: var(--k6); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35), 0 0 0 1px rgba(181, 181, 181, .5); display: flex; flex-direction: column; font-size: 2.2cqw; backface-visibility: hidden; }
+.rock-your-baby-case-study .ryb-pn--ux { transform: translate(-50%, -50%) translate(-51%, -51%); }
+.rock-your-baby-case-study .ryb-pn--paid { transform: translate(-50%, -50%) translate(51%, -51%); }
+.rock-your-baby-case-study .ryb-pn--eng { transform: translate(-50%, -50%) translate(-51%, 51%); }
+.rock-your-baby-case-study .ryb-pn--life { transform: translate(-50%, -50%) translate(51%, 51%); }
+.rock-your-baby-case-study .ryb-pn__lb { flex: none; display: flex; gap: .8em; align-items: center; font-size: 1.05em; letter-spacing: .12em; text-transform: uppercase; color: var(--k1); padding: .9em 1em; border-bottom: 1px solid var(--k5); }
+.rock-your-baby-case-study .ryb-pn__lb span { color: var(--k3); }
+.rock-your-baby-case-study .ryb-pn__in { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; background: var(--k6); }
+.rock-your-baby-case-study .ryb-pn__shot { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.rock-your-baby-case-study .ryb-pn--ux .ryb-pn__shot { object-fit: contain; object-position: 50% 30%; padding: 4%; }
+.rock-your-baby-case-study .ryb-pn .ryb-ad { box-shadow: none; border-radius: 0; width: 100%; height: 100%; display: flex; flex-direction: column; font-size: 1em; }
+.rock-your-baby-case-study .ryb-pn .ryb-ad__img { flex: 1; min-height: 0; aspect-ratio: auto; }
+.rock-your-baby-case-study .ryb-pn .ryb-mail { box-shadow: none; border-radius: 0; width: 100%; height: 100%; font-size: 1em; }
+.rock-your-baby-case-study .ryb-pn .ryb-mail__imgs img { aspect-ratio: 1; }
+.rock-your-baby-case-study .ryb-pn.is-cur { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .45), 0 0 0 1px var(--k1); }
+.rock-your-baby-case-study .ryb-st__one { position: absolute; left: 50%; bottom: -10%; transform: translate(-50%, 0) translateZ(40px); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--k1); white-space: nowrap; }
+.rock-your-baby-case-study .ryb-st__one::before, .rock-your-baby-case-study .ryb-st__one::after { content: ''; display: inline-block; width: 40px; height: 1px; background: var(--k3); vertical-align: middle; margin: 0 14px; }
+
+/* ================================================================ 05 STOREFRONT — 3D website transformation */
+.rock-your-baby-case-study .ryb-sf__steps { margin-top: clamp(22px, 3vw, 36px); }
+.rock-your-baby-case-study .ryb-sf__box { aspect-ratio: 16 / 12; perspective: 1900px; border-radius: 14px; background: radial-gradient(ellipse 70% 60% at 50% 45%, var(--k6), var(--k5)); }
+.rock-your-baby-case-study .ryb-sf__cam { position: absolute; inset: 0; transform-style: preserve-3d; }
+.rock-your-baby-case-study .ryb-sf__world { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(16deg) rotateY(-24deg) scale(.9); font-size: 1.5cqw; }
+.rock-your-baby-case-study .ryb-browser { position: absolute; left: 7%; top: 14%; width: 78%; height: 62%; background: var(--k6); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); transform-style: preserve-3d; }
+.rock-your-baby-case-study .ryb-browser__vp { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.rock-your-baby-case-study .ryb-scr { position: absolute; inset: 0; background: var(--k6); }
+.rock-your-baby-case-study .ryb-scr--col { transform: translate3d(0, -104%, 0); }
+.rock-your-baby-case-study .ryb-scr--col img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.rock-your-baby-case-study .ryb-scr--pdp { display: grid; grid-template-columns: 44% 56%; }
+.rock-your-baby-case-study .ryb-pdp__gal { overflow: hidden; }
+.rock-your-baby-case-study .ryb-pdp__gal img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; }
+.rock-your-baby-case-study .ryb-pdp__side { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3%; padding: 3% 5%; min-height: 0; }
+.rock-your-baby-case-study .ryb-pdp__buyw { position: relative; width: 82%; }
+.rock-your-baby-case-study .ryb-pdp__buy, .rock-your-baby-case-study .ryb-pdp__desc { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-pdp__desc { width: 82%; }
+.rock-your-baby-case-study .ryb-sf__size { position: absolute; left: -3%; right: -3%; top: 26%; height: 52%; border: 2px solid var(--k1); border-radius: 8px; opacity: 0; }
+.rock-your-baby-case-study .ryb-sf__fit { position: absolute; right: 1%; top: 34%; width: 25%; padding: 1.2em; background: var(--k6); border-radius: 10px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); opacity: 0; color: var(--k1); }
+.rock-your-baby-case-study .ryb-sf__fit p { font-size: .8em; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
+.rock-your-baby-case-study .ryb-sf__fit b { display: block; font-size: 1.35em; line-height: 1.15; margin: .4em 0 .6em; font-weight: 300; }
+.rock-your-baby-case-study .ryb-sf__fit span { display: block; font-size: .8em; color: var(--k3); margin-top: 1em; }
+.rock-your-baby-case-study .ryb-sf__pair { position: absolute; right: 2%; top: 6%; width: 22%; background: var(--k6); border-radius: 10px; overflow: hidden; padding: 2%; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); }
+.rock-your-baby-case-study .ryb-sf__like { position: absolute; left: 20%; bottom: 3%; width: 44%; background: var(--k6); border-radius: 10px; overflow: hidden; padding: 1.4%; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); }
+.rock-your-baby-case-study .ryb-sf__pair img, .rock-your-baby-case-study .ryb-sf__like img { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-phone { position: relative; background: var(--k1); border-radius: 9cqw / 4.6cqw; padding: 2.2%; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .55); }
+.rock-your-baby-case-study .ryb-phone__scr { position: relative; width: 100%; height: 100%; border-radius: 7cqw / 3.6cqw; overflow: hidden; background: var(--k6); transform-style: preserve-3d; container-type: inline-size; }
+.rock-your-baby-case-study .ryb-sf__phone { position: absolute; right: 7%; top: 5%; width: 21%; aspect-ratio: 9 / 18.5; opacity: 0; border-radius: 3.6cqw; }
+.rock-your-baby-case-study .ryb-sf__phone .ryb-phone__scr { border-radius: 2.8cqw; }
+.rock-your-baby-case-study .ryb-sf__phone img { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-sf__co { position: absolute; right: 31%; top: 22%; width: 27%; padding: 1.2em; background: var(--k6); border-radius: 10px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); opacity: 0; color: var(--k1); }
+.rock-your-baby-case-study .ryb-sf__cot { font-size: 1.3em; font-weight: 300; margin-bottom: .6em; }
+.rock-your-baby-case-study .ryb-sf__cos { border-top: 1px solid var(--k5); padding: .6em 0; font-size: .8em; color: var(--k3); }
+.rock-your-baby-case-study .ryb-sf__co > b { display: block; text-align: center; background: var(--k1); color: var(--k6); border-radius: 99px; padding: .6em; font-size: .9em; margin-top: .4em; }
+.rock-your-baby-case-study .ryb-sf__ord { display: flex; gap: .5em; margin-top: .8em; }
+.rock-your-baby-case-study .ryb-sf__ord img { width: 2.6em; height: 2.6em; object-fit: contain; background: var(--k5); border-radius: 6px; padding: .2em; }
+.rock-your-baby-case-study .ryb-sf__dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 6px; }
+.rock-your-baby-case-study .ryb-sf__dots li { width: 18px; height: 2px; background: var(--k4); transition: background .4s, width .4s var(--e); }
+.rock-your-baby-case-study .ryb-sf__dots li.is-on { background: var(--k1); width: 34px; }
+.rock-your-baby-case-study:not(.ryb--js) .ryb-sf__dots { display: none; }
+
+/* ================================================================ 06 ACQUISITION — campaign image planes */
+.rock-your-baby-case-study .ryb-aq__ch { margin-top: clamp(22px, 2.6vw, 34px); padding-top: 18px; border-top: 1px solid var(--k2); transition: opacity .6s var(--e); }
+.rock-your-baby-case-study .ryb-aq__ch .ryb-h3 span { color: var(--k3); font-weight: 300; margin-left: .4em; }
+.rock-your-baby-case-study .ryb-aq__ch .ryb-body { margin-top: 8px; max-width: 46ch; }
+.rock-your-baby-case-study .ryb-aq__arrive { margin-top: 24px; font-size: .95rem; font-weight: 300; color: var(--k6); display: flex; align-items: center; gap: 14px; transition: opacity .6s var(--e); }
+.rock-your-baby-case-study .ryb-aq__arrive i { flex: none; width: 36px; height: 1px; background: var(--k6); transform-origin: 0 50%; transition: transform .8s var(--e); }
+.rock-your-baby-case-study.ryb--pin .ryb-aq__ch:not(.is-on) { opacity: .32; }
+.rock-your-baby-case-study.ryb--pin .ryb-aq:not(.is-arrived) .ryb-aq__arrive { opacity: .32; }
+.rock-your-baby-case-study.ryb--pin .ryb-aq:not(.is-arrived) .ryb-aq__arrive i { transform: scaleX(.3); }
+.rock-your-baby-case-study .ryb-aq__box { aspect-ratio: 1 / .92; perspective: 1500px; font-size: 1.45cqw; }
+.rock-your-baby-case-study .ryb-aq__hero { position: absolute; left: 0; top: 4%; width: 60%; height: 90%; overflow: hidden; border-radius: 4px; transform-origin: 0 50%; }
+.rock-your-baby-case-study .ryb-aq__heroimg { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.rock-your-baby-case-study .ryb-aq__planes { position: absolute; inset: 0; transform-style: preserve-3d; }
+.rock-your-baby-case-study .ryb-aq__pl { position: absolute; transform-style: preserve-3d; clip-path: inset(var(--clip, 0%) 0 0 0); opacity: 0; }
+.rock-your-baby-case-study .ryb-aq__pl--land { opacity: 1; }
+.rock-your-baby-case-study .ryb-aq__tag { font-size: .8em; letter-spacing: .16em; text-transform: uppercase; color: var(--k4); margin-bottom: .7em; }
+.rock-your-baby-case-study .ryb-aq__pl--feed { left: 42%; top: 6%; width: 40%; }
+.rock-your-baby-case-study .ryb-aq__pl--story { left: 58%; top: 7%; width: 28%; }
+.rock-your-baby-case-study .ryb-aq__pl--search { left: 38%; top: 30%; width: 56%; }
+.rock-your-baby-case-study .ryb-aq__pl--shop { left: 38%; top: 22%; width: 56%; }
+.rock-your-baby-case-study .ryb-aq__pl--land { left: 34%; top: 14%; width: 62%; }
+.rock-your-baby-case-study .ryb-srch { padding: 1.2em 1.3em 1.4em; }
+.rock-your-baby-case-study .ryb-srch__q { display: flex; align-items: center; gap: .6em; border: 1px solid var(--k4); border-radius: 99px; padding: .6em 1em; color: var(--k1); margin-bottom: 1.1em; }
+.rock-your-baby-case-study .ryb-srch__q i { width: .9em; height: .9em; border: 1.5px solid var(--k3); border-radius: 50%; }
+.rock-your-baby-case-study .ryb-srch__k { font-size: .85em; color: var(--k1); }
+.rock-your-baby-case-study .ryb-srch__u { font-size: .85em; color: var(--k3); }
+.rock-your-baby-case-study .ryb-srch__h { font-size: 1.4em; line-height: 1.2; margin: .3em 0 .2em; color: var(--k1); }
+.rock-your-baby-case-study .ryb-shopr { padding: 1em; }
+.rock-your-baby-case-study .ryb-shopr p { font-size: .9em; color: var(--k3); margin-bottom: .7em; }
+.rock-your-baby-case-study .ryb-shopr img { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-land { display: flex; flex-direction: column; }
+.rock-your-baby-case-study .ryb-land__in { display: grid; grid-template-columns: 46% 54%; align-items: center; }
+.rock-your-baby-case-study .ryb-land__gal { width: 100%; aspect-ratio: .904; object-fit: cover; }
+.rock-your-baby-case-study .ryb-land__buy { width: 88%; margin: 0 auto; }
+
+/* ================================================================ 07 RETENTION — one device over time */
+.rock-your-baby-case-study .ryb-rt__copy .ryb-lead { margin-top: 18px; }
+.rock-your-baby-case-study .ryb-rt__list { margin-top: clamp(22px, 3vw, 34px); }
+.rock-your-baby-case-study .ryb-rt__box { aspect-ratio: 1 / .98; perspective: 1400px; }
+.rock-your-baby-case-study .ryb-rt__when { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.rock-your-baby-case-study .ryb-rt__when span { position: absolute; left: 0; top: 50%; width: 46%; transform: translate3d(0, -50%, 0); font-size: 8.6cqw; font-weight: 300; letter-spacing: -.05em; line-height: .98; color: var(--k1); opacity: 0; transform-origin: 0 50%; }
+.rock-your-baby-case-study .ryb-rt__when span:first-child { opacity: 1; }
+.rock-your-baby-case-study .ryb-rt__phone { position: absolute; left: 70%; top: 50%; width: 40%; aspect-ratio: 9 / 18.6; margin: calc(-40% * 18.6 / 9 / 2) 0 0 -20%; transform: rotateY(-8deg) rotateX(4deg); border-radius: 6cqw; }
+.rock-your-baby-case-study .ryb-rt__phone .ryb-phone__scr { border-radius: 4.6cqw; }
+.rock-your-baby-case-study .ryb-scrn { position: absolute; inset: 0; background: var(--k6); color: var(--k1); overflow: hidden; z-index: var(--z, 2); font-size: 5.4cqw; transform: translate3d(100%, 0, 0); }
+.rock-your-baby-case-study .ryb-scrn--rec { transform: none; }
+.rock-your-baby-case-study .ryb-scrn__shot { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--k6); border-radius: 1.2em 1.2em 0 0; padding: .9em .8em .6em; box-shadow: 0 -20px 40px -10px rgba(0, 0, 0, .3); transform: translate3d(0, 100%, 0); transition: transform .9s var(--e) .35s; }
+.rock-your-baby-case-study .ryb-sheet p { font-size: .8em; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5em; }
+.rock-your-baby-case-study .ryb-sheet img { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-scrn--rec.is-cur .ryb-sheet, .rock-your-baby-case-study:not(.ryb--motion) .ryb-sheet { transform: none; }
+.rock-your-baby-case-study .ryb-scrn--order { padding: 1.6em 1em; display: flex; flex-direction: column; gap: .8em; }
+.rock-your-baby-case-study .ryb-ok { text-align: center; padding: 1em 0 1.2em; border-bottom: 1px solid var(--k5); }
+.rock-your-baby-case-study .ryb-ok i { display: block; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--k1); margin: 0 auto .8em; position: relative; }
+.rock-your-baby-case-study .ryb-ok i::after { content: ''; position: absolute; left: 36%; top: 26%; width: 26%; height: 40%; border: solid var(--k6); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.rock-your-baby-case-study .ryb-ok b { display: block; font-size: 1.5em; font-weight: 300; letter-spacing: -.02em; }
+.rock-your-baby-case-study .ryb-ok span { display: block; font-size: .85em; color: var(--k3); margin-top: .2em; }
+.rock-your-baby-case-study .ryb-ord { display: flex; align-items: center; gap: .8em; font-size: .9em; }
+.rock-your-baby-case-study .ryb-ord img { width: 3.4em; height: 3.4em; object-fit: contain; background: var(--k5); border-radius: .4em; padding: .2em; flex: none; }
+.rock-your-baby-case-study .ryb-scrn__note { font-size: .8em; color: var(--k3); margin-top: auto; text-align: center; }
+.rock-your-baby-case-study .ryb-track { margin-top: .6em; border-top: 1px solid var(--k5); padding-top: .9em; display: grid; gap: .7em; font-size: .85em; color: var(--k3); }
+.rock-your-baby-case-study .ryb-track li { display: flex; align-items: center; gap: .7em; }
+.rock-your-baby-case-study .ryb-track li::before { content: ''; width: .7em; height: .7em; border-radius: 50%; border: 1px solid var(--k4); flex: none; }
+.rock-your-baby-case-study .ryb-track li.is-done { color: var(--k1); }
+.rock-your-baby-case-study .ryb-track li.is-done::before { background: var(--k1); border-color: var(--k1); }
+.rock-your-baby-case-study .ryb-mail--more { margin-top: .5em; gap: .5em; }
+.rock-your-baby-case-study .ryb-mail__k { font-size: .8em; letter-spacing: .12em; text-transform: uppercase; color: var(--k3); }
+.rock-your-baby-case-study .ryb-mail--more img { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-scrn--mail { padding: 1.4em .4em 0; background: var(--k5); display: flex; flex-direction: column; }
+.rock-your-baby-case-study .ryb-scrn--mail .ryb-mail { box-shadow: none; font-size: 1em; }
+.rock-your-baby-case-study .ryb-scrn--ad { padding: 1.4em 0 0; background: var(--k5); }
+.rock-your-baby-case-study .ryb-scrn--ad .ryb-ad { box-shadow: none; border-radius: 0; font-size: 1em; }
+.rock-your-baby-case-study .ryb-scrn--ad .ryb-ad__img { aspect-ratio: 4 / 5.2; }
+.rock-your-baby-case-study .ryb-scrn--season .ryb-mail { font-size: 1em; padding-top: 1.4em; }
+.rock-your-baby-case-study .ryb-scrn--season .ryb-mail__photo { aspect-ratio: 4 / 4.6; }
+
+/* ================================================================ 08 TECHNOLOGY — layered system assembly */
+.rock-your-baby-case-study .ryb-tk__list { margin-top: clamp(22px, 3vw, 34px); }
+.rock-your-baby-case-study .ryb-tk__it .ryb-h3 { font-size: clamp(.98rem, 1.1vw, 1.12rem); }
+.rock-your-baby-case-study .ryb-tk__box { aspect-ratio: 1 / .9; perspective: 2200px; }
+.rock-your-baby-case-study .ryb-tk__cam { position: absolute; inset: 0; transform-style: preserve-3d; }
+.rock-your-baby-case-study .ryb-tk__world { position: absolute; left: 50%; top: 54%; width: 84%; aspect-ratio: 1.3; margin: calc(-84% / 1.3 / 2) 0 0 -42%; transform-style: preserve-3d; transform: rotateX(54deg) rotateZ(-32deg) scale(.8); font-size: 1.7cqw; }
+.rock-your-baby-case-study .ryb-tc { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transform-style: preserve-3d; }
+.rock-your-baby-case-study .ryb-tc--store { width: 60%; background: var(--k6); border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--k3), 0 40px 60px -20px rgba(0, 0, 0, .7); }
+.rock-your-baby-case-study .ryb-tc--store img { width: 100%; height: auto; }
+.rock-your-baby-case-study .ryb-tc--l2, .rock-your-baby-case-study .ryb-tc--l3 { width: 100%; height: 76%; border: 1px solid rgba(181, 181, 181, .55); border-radius: 14px; background: rgba(36, 36, 36, .8); padding: 1.2em; display: flex; flex-direction: column; justify-content: space-between; }
+.rock-your-baby-case-study .ryb-tc--l3 { background: rgba(36, 36, 36, .5); border-style: dashed; }
+.rock-your-baby-case-study .ryb-tc--l2 { transform: translate(-50%, -50%) translateZ(-70px); }
+.rock-your-baby-case-study .ryb-tc--l3 { transform: translate(-50%, -50%) translateZ(-140px); }
+.rock-your-baby-case-study .ryb-tc__ln { font-size: .9em; letter-spacing: .16em; text-transform: uppercase; color: var(--k4); }
+.rock-your-baby-case-study .ryb-tc__tags { display: flex; flex-wrap: wrap; gap: .5em; }
+.rock-your-baby-case-study .ryb-tc__tags span { font-size: .85em; color: var(--k5); border: 1px solid var(--k3); border-radius: 99px; padding: .3em .8em; }
+.rock-your-baby-case-study .ryb-tc--card { width: 24%; background: var(--k2); border: 1px solid var(--k3); border-radius: 8px; padding: .9em 1em; color: var(--k5); box-shadow: 0 30px 40px -20px rgba(0, 0, 0, .7); }
+.rock-your-baby-case-study .ryb-tc--card b { display: block; font-size: 1.3em; font-weight: 300; color: var(--k6); }
+.rock-your-baby-case-study .ryb-tc--card span { display: block; font-size: .8em; color: var(--k4); margin-top: .3em; }
+.rock-your-baby-case-study .ryb-tc--meta { transform: translate(-50%, -50%) translate3d(-36cqw, -13cqw, 70px); }
+.rock-your-baby-case-study .ryb-tc--google { transform: translate(-50%, -50%) translate3d(-36cqw, 10cqw, 70px); }
+.rock-your-baby-case-study .ryb-tc--mail { transform: translate(-50%, -50%) translate3d(36cqw, -3cqw, 70px); }
+.rock-your-baby-case-study .ryb-tw { position: absolute; transform-origin: 50% 100%; font-size: 4.4em; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--k6); white-space: nowrap; transform: translate(-50%, -100%) rotateZ(32deg) translateZ(110px) rotateX(-90deg); }
+.rock-your-baby-case-study .ryb-tw--acq { left: 14%; top: 34%; }
+.rock-your-baby-case-study .ryb-tw--conv { left: 52%; top: 26%; }
+.rock-your-baby-case-study .ryb-tw--ret { left: 86%; top: 40%; }
+
+/* ================================================================ 09 IMPACT — quiet editorial */
+.rock-your-baby-case-study .ryb-im { padding-block: clamp(96px, 14vw, 200px) clamp(88px, 12vw, 170px); }
+.rock-your-baby-case-study .ryb-im__head .ryb-lead { margin-top: clamp(20px, 2.4vw, 32px); }
+.rock-your-baby-case-study .ryb-im__outs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 64px); margin-top: clamp(48px, 6vw, 88px); }
+.rock-your-baby-case-study .ryb-im__o { border-top: 1px solid var(--k4); padding: 22px 0 30px; display: grid; grid-template-columns: 2.6em minmax(0, 1fr); column-gap: 8px; }
+.rock-your-baby-case-study .ryb-im__o > span { font-size: .72rem; letter-spacing: .14em; color: var(--k3); padding-top: .4em; grid-row: span 2; }
+.rock-your-baby-case-study .ryb-im__o .ryb-body { margin-top: 6px; }
+@media (min-width: 768px) { .rock-your-baby-case-study .ryb-im__outs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .rock-your-baby-case-study .ryb-im__outs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rock-your-baby-case-study .ryb-q { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin-top: clamp(80px, 11vw, 160px); padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--k1); align-items: start; }
+.rock-your-baby-case-study .ryb-q__img { overflow: hidden; max-width: 340px; }
+.rock-your-baby-case-study .ryb-q__img img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.6s var(--e); }
+.rock-your-baby-case-study .ryb-q__text { font-size: clamp(1.4rem, 2.5vw, 2.45rem); font-weight: 300; line-height: 1.28; letter-spacing: -.025em; color: var(--k1); max-width: 34ch; }
+.rock-your-baby-case-study .ryb-qw { transition: color .45s ease; }
+.rock-your-baby-case-study.ryb--motion .ryb-qw { color: var(--k4); }
+.rock-your-baby-case-study.ryb--motion .ryb-qw.is-on { color: var(--k1); }
+.rock-your-baby-case-study .ryb-q__by { display: flex; flex-direction: column; gap: 2px; font-size: .92rem; color: var(--k3); border-left: 1px solid var(--k1); padding-left: 16px; }
+.rock-your-baby-case-study .ryb-q__by b { color: var(--k1); }
+.rock-your-baby-case-study.ryb--motion .ryb-q__img { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--e); }
+.rock-your-baby-case-study.ryb--motion .ryb-q__img img { transform: scale(1.12); }
+.rock-your-baby-case-study.ryb--motion .ryb-q__img.is-in { clip-path: inset(0 0 0 0); }
+.rock-your-baby-case-study.ryb--motion .ryb-q__img.is-in img { transform: none; }
+@media (min-width: 1024px) {
+  .rock-your-baby-case-study .ryb-q { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .rock-your-baby-case-study .ryb-q__by { grid-column: 2; }
+}
+
+/* ================================================================ 10 NEXT */
+.rock-your-baby-case-study .ryb-nx { color: var(--k6); }
+.rock-your-baby-case-study .ryb-nx .ryb-sticky { min-height: 86svh; display: flex; align-items: flex-end; overflow: clip; }
+.rock-your-baby-case-study.ryb--pin .ryb-nx .ryb-sticky { min-height: 0; align-items: flex-end; }
+.rock-your-baby-case-study .ryb-nx__media { position: absolute; inset: 0; clip-path: inset(var(--t, 0%) var(--r, 0%) var(--b, 0%) var(--l, 0%)); background: var(--k2); }
+.rock-your-baby-case-study .ryb-nx__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 8, 8, .82) 0%, rgba(8, 8, 8, .2) 55%, rgba(8, 8, 8, 0) 80%); }
+.rock-your-baby-case-study .ryb-nx__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform-origin: 50% 60%; }
+.rock-your-baby-case-study .ryb-nx__copy { padding-block: 0 clamp(44px, 8vh, 90px); z-index: 2; }
+.rock-your-baby-case-study .ryb-nx__label { color: var(--k4); }
+.rock-your-baby-case-study .ryb-nx__h { font-size: clamp(3.2rem, 12vw, 12.5rem); font-weight: 300; line-height: .9; letter-spacing: -.06em; display: flex; }
+.rock-your-baby-case-study .ryb-nx__c { display: inline-block; overflow: hidden; padding-bottom: .06em; }
+.rock-your-baby-case-study .ryb-nx__c > span { display: inline-block; }
+.rock-your-baby-case-study .ryb-nx__sub { margin-top: 14px; font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 300; color: var(--k5); }
+.rock-your-baby-case-study .ryb-nx__link { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; font-size: .95rem; font-weight: 400; text-decoration: none; color: var(--k6); padding: 8px 0; }
+.rock-your-baby-case-study .ryb-nx__link i { width: 44px; height: 1px; background: currentColor; transition: width .5s var(--e); }
+.rock-your-baby-case-study .ryb-nx__link:hover i, .rock-your-baby-case-study .ryb-nx__link:focus-visible i { width: 72px; }
+.rock-your-baby-case-study .ryb-nx__link:focus-visible { outline: 1px solid var(--k6); outline-offset: 6px; }
+.rock-your-baby-case-study.ryb--motion .ryb-nx__sub, .rock-your-baby-case-study.ryb--motion .ryb-nx__link, .rock-your-baby-case-study.ryb--motion .ryb-nx__label { opacity: 0; transition: opacity .9s var(--e); }
+.rock-your-baby-case-study.ryb--motion .ryb-nx.is-in .ryb-nx__sub, .rock-your-baby-case-study.ryb--motion .ryb-nx.is-in .ryb-nx__link, .rock-your-baby-case-study.ryb--motion .ryb-nx.is-in .ryb-nx__label { opacity: 1; }
+.rock-your-baby-case-study.ryb--motion .ryb-nx.is-in .ryb-nx__link { transition-delay: .25s; }
+
+/* ---------------------------------------------------------------- tablet & mobile recomposition */
+@media (max-width: 1023px) {
+  .rock-your-baby-case-study .ryb-st__box { max-width: 680px; margin-inline: auto; }
+  .rock-your-baby-case-study .ryb-sf__box { aspect-ratio: 16 / 13; }
+  .rock-your-baby-case-study .ryb-aq__box { max-width: 720px; margin-inline: auto; }
+  .rock-your-baby-case-study .ryb-rt__box { max-width: 560px; margin-inline: auto; }
+  .rock-your-baby-case-study .ryb-tk__box { max-width: 680px; margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  .rock-your-baby-case-study .ryb-h2 { max-width: none; }
+  .rock-your-baby-case-study .ryb-st__box { aspect-ratio: 1 / 1; }
+  .rock-your-baby-case-study .ryb-pn { font-size: 2.5cqw; }
+  .rock-your-baby-case-study .ryb-st__world { inset: 4% 1% 12%; }
+  .rock-your-baby-case-study .ryb-sf__box { aspect-ratio: 1 / 1; }
+  .rock-your-baby-case-study .ryb-sf__world { font-size: 2cqw; }
+  .rock-your-baby-case-study .ryb-browser { left: 4%; width: 84%; top: 16%; height: 52%; }
+  .rock-your-baby-case-study .ryb-aq__box { aspect-ratio: 1 / 1.1; font-size: 2.2cqw; }
+  .rock-your-baby-case-study .ryb-aq__hero { width: 70%; height: 70%; }
+  .rock-your-baby-case-study .ryb-aq__pl--feed { left: 36%; width: 52%; }
+  .rock-your-baby-case-study .ryb-aq__pl--story { left: 50%; width: 42%; }
+  .rock-your-baby-case-study .ryb-aq__pl--search, .rock-your-baby-case-study .ryb-aq__pl--shop { left: 20%; width: 76%; }
+  .rock-your-baby-case-study .ryb-aq__pl--land { left: 14%; width: 82%; top: 26%; }
+  .rock-your-baby-case-study .ryb-rt__box { aspect-ratio: 1 / 1.25; }
+  .rock-your-baby-case-study .ryb-rt__phone { left: 68%; width: 50%; margin: calc(-50% * 18.6 / 9 / 2 * .8) 0 0 -25%; }
+  .rock-your-baby-case-study .ryb-rt__when span { width: 40%; font-size: 8cqw; }
+  .rock-your-baby-case-study .ryb-tk__box { aspect-ratio: 1 / 1.05; }
+  .rock-your-baby-case-study .ryb-tk__world { font-size: 2.2cqw; }
+  .rock-your-baby-case-study .ryb-tw { font-size: 3.6em; }
+  .rock-your-baby-case-study .ryb-ch__n { font-size: clamp(3.4rem, 19vw, 5.6rem); }
+  .rock-your-baby-case-study .ryb-nx__h { font-size: clamp(2.9rem, 15vw, 5rem); }
+}
+
+/* ---------------------------------------------------------------- reduced motion: composed stills, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .rock-your-baby-case-study *, .rock-your-baby-case-study *::before, .rock-your-baby-case-study *::after { transition-duration: 0s !important; animation: none !important; }
+}

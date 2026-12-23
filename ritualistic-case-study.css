@@ -1,0 +1,494 @@
+/* Ritualistic case study — "A Brand, Recomposed."  Every selector is scoped to .ritualistic-case-study (.ritualistic-case-study).
+   The CSS default of every scene is its composed, final state (no JavaScript, reduced motion). GSAP timelines in
+   main.js animate from the "before" states. .ritualistic-case-study.rx--live = GSAP running; .ritualistic-case-study.rx--desk = desktop (pinned) mode. */
+
+.ritualistic-case-study { --k0: #080808; --k1: #111111; --k2: #242424; --k3: #777777; --k4: #B5B5B5; --k5: #E9E9E9; --k6: #FFFFFF;
+  --f: "General Sans", "Geist", "Inter", -apple-system, sans-serif; --e: cubic-bezier(.16, 1, .3, 1); --pad: clamp(20px, 4.4vw, 68px);
+  position: relative; display: block; font-family: var(--f); font-weight: 400; color: var(--k1); background: var(--k6);
+  overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.5; }
+.ritualistic-case-study *, .ritualistic-case-study *::before, .ritualistic-case-study *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.ritualistic-case-study p, .ritualistic-case-study span, .ritualistic-case-study li, .ritualistic-case-study h1, .ritualistic-case-study h2, .ritualistic-case-study h3, .ritualistic-case-study dt, .ritualistic-case-study dd, .ritualistic-case-study b, .ritualistic-case-study em, .ritualistic-case-study figcaption, .ritualistic-case-study blockquote, .ritualistic-case-study a, .ritualistic-case-study i { font: inherit; color: inherit; letter-spacing: inherit; line-height: inherit; font-style: normal; }
+.ritualistic-case-study ol, .ritualistic-case-study ul { list-style: none; }
+.ritualistic-case-study img { display: block; max-width: none; }
+.ritualistic-case-study a { text-decoration: none; }
+.ritualistic-case-study .rx-s { position: relative; }
+.ritualistic-case-study .rx-dark { background: var(--k0); color: var(--k6); }
+.ritualistic-case-study .rx-dark2 { background: var(--k1); color: var(--k6); }
+.ritualistic-case-study .rx-light { background: var(--k5); color: var(--k1); }
+.ritualistic-case-study .rx-white { background: var(--k6); color: var(--k1); }
+.ritualistic-case-study .rx-black { background: var(--k0); color: var(--k6); }
+
+/* ---------------------------------------------------------------- shared type */
+.ritualistic-case-study .rx-label { display: flex; align-items: center; gap: 14px; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-label span { display: inline-flex; align-items: center; gap: 14px; color: inherit; }
+.ritualistic-case-study .rx-label span::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.ritualistic-case-study .rx-ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ritualistic-case-study .rx-ln > span { display: block; }
+.ritualistic-case-study .rx-k { font-size: .82em; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-sk { display: block; height: .5em; border-radius: 99px; background: currentColor; opacity: .12; margin-top: .55em; width: 92%; }
+.ritualistic-case-study .rx-sk:nth-child(2n) { width: 70%; }
+.ritualistic-case-study .rx-sk:nth-child(3n) { width: 48%; }
+.ritualistic-case-study .rx-bar { display: flex; align-items: center; gap: .4em; padding: .7em .9em; border-bottom: 1px solid rgba(8, 8, 8, .08); font-size: .78em; color: var(--k3); background: var(--k6); }
+.ritualistic-case-study .rx-bar i { width: .55em; height: .55em; border-radius: 50%; background: var(--k5); }
+.ritualistic-case-study .rx-bar span { margin: 0 auto; padding: .15em 1.4em; border-radius: 99px; background: var(--k5); color: var(--k3); }
+.ritualistic-case-study h2 { font-weight: 300; }
+
+/* ---------------------------------------------------------------- chapter index (desktop) */
+.ritualistic-case-study .rx-index { position: fixed; left: 50%; transform: translateX(-50%); bottom: 20px; z-index: 40; display: none; align-items: center; gap: 12px;
+  font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--k6); mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .5s var(--e); }
+.ritualistic-case-study.rx--desk .rx-index { display: flex; }
+.ritualistic-case-study .rx-index.is-on { opacity: 1; }
+.ritualistic-case-study .rx-index__n { opacity: .6; }
+.ritualistic-case-study .rx-index__bar { width: 72px; height: 1px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.ritualistic-case-study .rx-index__bar b { display: block; height: 100%; background: var(--k6); transform-origin: left; transform: scaleX(0); }
+
+/* ================================================================ 01 THE OPENING */
+.ritualistic-case-study .rx-open__stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--k0);
+  --ps: min(92svh, 118vw); }
+.ritualistic-case-study .rx-open__para { position: absolute; inset: 0; }
+.ritualistic-case-study .rx-open__cam { position: absolute; width: calc(var(--ps) / .33065); aspect-ratio: 1; left: calc(50% - var(--ps) / .33065 * .530995); top: calc(50% - var(--ps) / .33065 * .452035);
+  transform-origin: 53.0995% 45.2035%; will-change: transform; }
+.ritualistic-case-study .rx-open__wall { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 93%, transparent), linear-gradient(180deg, #000 88%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 93%, transparent), linear-gradient(180deg, #000 88%, transparent); mask-composite: intersect; }
+.ritualistic-case-study .rx-open__tree { position: absolute; left: 36.5673%; top: 28.6709%; width: 33.065%; aspect-ratio: 1; clip-path: circle(48.4% at 50% 50%); container-type: size; }
+.ritualistic-case-study .rx-strip { position: absolute; top: 0; height: 100%; width: calc(100cqw / 7 + 1px); overflow: hidden; will-change: transform; }
+.ritualistic-case-study .rx-strip__img { position: absolute; top: 0; width: 100cqw; height: 100cqh; max-width: none; }
+.ritualistic-case-study .rx-strip--0 { left: 0; } .ritualistic-case-study .rx-strip--0 .rx-strip__img { left: 0; }
+.ritualistic-case-study .rx-strip--1 { left: calc(100cqw / 7); } .ritualistic-case-study .rx-strip--1 .rx-strip__img { left: calc(-100cqw / 7); }
+.ritualistic-case-study .rx-strip--2 { left: calc(200cqw / 7); } .ritualistic-case-study .rx-strip--2 .rx-strip__img { left: calc(-200cqw / 7); }
+.ritualistic-case-study .rx-strip--3 { left: calc(300cqw / 7); } .ritualistic-case-study .rx-strip--3 .rx-strip__img { left: calc(-300cqw / 7); }
+.ritualistic-case-study .rx-strip--4 { left: calc(400cqw / 7); } .ritualistic-case-study .rx-strip--4 .rx-strip__img { left: calc(-400cqw / 7); }
+.ritualistic-case-study .rx-strip--5 { left: calc(500cqw / 7); } .ritualistic-case-study .rx-strip--5 .rx-strip__img { left: calc(-500cqw / 7); }
+.ritualistic-case-study .rx-strip--6 { left: calc(600cqw / 7); width: calc(100cqw / 7); } .ritualistic-case-study .rx-strip--6 .rx-strip__img { left: calc(-600cqw / 7); }
+.ritualistic-case-study .rx-open__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 8, 8, .78) 0%, rgba(8, 8, 8, .42) 46%, rgba(8, 8, 8, .18) 100%), linear-gradient(180deg, rgba(8, 8, 8, .35), transparent 30%, transparent 62%, rgba(8, 8, 8, .78)); }
+.ritualistic-case-study .rx-open__copy { position: absolute; left: var(--pad); right: var(--pad); top: 50%; transform: translateY(-46%); color: var(--k6); pointer-events: none; }
+.ritualistic-case-study .rx-open__kicker { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .72); margin-bottom: clamp(18px, 3vh, 34px); }
+.ritualistic-case-study .rx-open__kicker span { margin: 0 .5em; opacity: .5; }
+.ritualistic-case-study .rx-open__h { font-size: clamp(3.1rem, 10.6vw, 12.6rem); font-weight: 300; line-height: .86; letter-spacing: -.05em; text-transform: uppercase; }
+.ritualistic-case-study .rx-open__h .rx-ln:nth-child(2) { padding-left: 16vw; }
+.ritualistic-case-study .rx-open__sub { max-width: 31ch; margin: clamp(22px, 4vh, 44px) 0 0 16vw; font-size: clamp(1rem, 1.3vw, 1.28rem); font-weight: 300; line-height: 1.45; color: rgba(255, 255, 255, .86); }
+.ritualistic-case-study .rx-open__cap { position: absolute; left: var(--pad); bottom: 96px; max-width: 34ch; font-size: .74rem; line-height: 1.5; color: var(--k3); opacity: 0; visibility: hidden; }
+.ritualistic-case-study .rx-open__meta { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+  padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .18); color: var(--k6); }
+.ritualistic-case-study .rx-open__meta dt { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .52); margin-bottom: 4px; }
+.ritualistic-case-study .rx-open__meta dd { font-size: .8rem; line-height: 1.35; }
+.ritualistic-case-study .rx-open__cue { position: absolute; right: var(--pad); bottom: 92px; display: flex; align-items: center; gap: 10px; font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.ritualistic-case-study .rx-open__cue i { width: 1px; height: 34px; background: rgba(255, 255, 255, .5); }
+
+/* ================================================================ 02 THE OBJECT */
+.ritualistic-case-study .rx-obj__stage { position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: radial-gradient(120% 90% at 62% 58%, var(--k6) 0%, var(--k5) 62%); }
+.ritualistic-case-study .rx-obj__gl { position: absolute; inset: 0; isolation: isolate; }
+.ritualistic-case-study .rx-obj__stage::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 52%; z-index: 3; pointer-events: none;
+  background: linear-gradient(90deg, rgba(233, 233, 233, .94) 0%, rgba(233, 233, 233, .82) 52%, rgba(233, 233, 233, 0) 100%); opacity: 0; transition: opacity .6s ease; }
+.ritualistic-case-study.rx--desk .rx-obj__stage::before { opacity: var(--veil, 0); }
+.ritualistic-case-study .rx-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0; transition: opacity .8s ease; }
+.ritualistic-case-study .rx-obj__gl.is-live .rx-gl { opacity: 1; }
+.ritualistic-case-study .rx-fb { position: absolute; left: 57%; top: 56%; width: min(46vh, 32vw); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 2; transition: opacity .6s ease; }
+.ritualistic-case-study .rx-fb__img { width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(8, 8, 8, .22)); }
+.ritualistic-case-study .rx-obj__gl.is-live .rx-fb { opacity: 0; }
+.ritualistic-case-study .rx-obj__copy { position: absolute; left: var(--pad); top: max(110px, 15vh); width: min(34vw, 470px); z-index: 4; }
+.ritualistic-case-study .rx-obj__h { margin-top: clamp(18px, 3vh, 30px); font-size: clamp(2rem, 3.5vw, 3.8rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-obj__a, .ritualistic-case-study .rx-obj__b { display: block; }
+.ritualistic-case-study .rx-obj__b { margin-top: .12em; }
+.ritualistic-case-study .rx-obj__p { margin-top: clamp(18px, 3vh, 28px); max-width: 38ch; font-size: .95rem; line-height: 1.6; color: var(--k3); }
+.ritualistic-case-study .rx-obj__notes { position: absolute; right: var(--pad); top: 32vh; z-index: 4; display: grid; gap: 14px; font-size: .74rem; letter-spacing: .06em; color: var(--k1); opacity: 0; }
+.ritualistic-case-study .rx-obj__notes li { display: flex; align-items: center; gap: 12px; }
+.ritualistic-case-study .rx-obj__notes li::before { content: ""; width: 44px; height: 1px; background: var(--k1); }
+.ritualistic-case-study .rx-obj__state { position: absolute; left: var(--pad); bottom: 26px; z-index: 4; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-obj__cap { position: absolute; right: var(--pad); bottom: 54px; max-width: 36ch; z-index: 4; text-align: right; font-size: .68rem; line-height: 1.5; color: var(--k3); }
+/* the product page that forms around the plate; --gx/--gy/--gw/--gh = the plate's projected square (set by JS) */
+.ritualistic-case-study .rx-pdp { position: absolute; left: var(--gx, 0); top: var(--gy, 0); width: var(--gw, 0); height: var(--gh, 0); z-index: 1; pointer-events: none; --iw: min(25vw, 340px); display: none; }
+.ritualistic-case-study.rx--live .rx-obj__gl.is-live .rx-pdp { display: block; }
+.ritualistic-case-study .rx-pdp__frame { position: absolute; z-index: -1; left: -3.2vw; top: -9.5vh; right: calc(-1 * (var(--iw) + 6.4vw)); bottom: -12vh; border-radius: 22px; background: var(--k6);
+  box-shadow: 0 40px 80px -30px rgba(8, 8, 8, .25), 0 0 0 1px rgba(8, 8, 8, .06); opacity: 0; }
+.ritualistic-case-study .rx-pdp__top { position: absolute; left: -3.2vw; top: -9.5vh; right: calc(-1 * (var(--iw) + 6.4vw)); border-radius: 22px 22px 0 0; overflow: hidden; font-size: .8rem; opacity: 0; }
+.ritualistic-case-study .rx-pdp__thumbs { position: absolute; left: 0; top: calc(100% + 2.2vh); display: flex; gap: 10px; }
+.ritualistic-case-study .rx-pdp__thumbs i { width: 6.4vh; height: 6.4vh; border-radius: 8px; background: var(--k5) url(assets/img/plate-480.webp) center / 92% no-repeat; border: 1px solid rgba(8, 8, 8, .08); }
+.ritualistic-case-study .rx-pdp__thumbs i:first-child { border-color: var(--k1); }
+.ritualistic-case-study .rx-pdp__thumbs i:nth-child(2) { background-size: 180%; background-position: 40% 60%; }
+.ritualistic-case-study .rx-pdp__thumbs i:nth-child(3) { background-size: 260%; background-position: 60% 30%; }
+.ritualistic-case-study .rx-pdp__info { position: absolute; left: calc(100% + 3.2vw); top: 2vh; width: var(--iw); font-size: .86rem; color: var(--k1); }
+.ritualistic-case-study .rx-pdp__info > * { opacity: 0; }
+.ritualistic-case-study .rx-pdp__crumb { font-size: .7rem; color: var(--k3); }
+.ritualistic-case-study .rx-pdp__title { margin-top: 10px; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.2; letter-spacing: -.015em; }
+.ritualistic-case-study .rx-pdp__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: .74rem; }
+.ritualistic-case-study .rx-pdp__chips span { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--k4); color: var(--k3); }
+.ritualistic-case-study .rx-pdp__chips .is-on { border-color: var(--k1); color: var(--k1); }
+.ritualistic-case-study .rx-pdp__btn { margin-top: 20px; padding: 12px; border-radius: 99px; background: var(--k1); color: var(--k6); text-align: center; font-size: .8rem; }
+.ritualistic-case-study .rx-pdp__btn--2 { margin-top: 8px; background: transparent; border: 1px solid var(--k1); color: var(--k1); }
+.ritualistic-case-study .rx-pdp__note { margin-top: 14px; font-size: .72rem; color: var(--k3); }
+
+/* ================================================================ 03 THE BREAKPOINT */
+.ritualistic-case-study .rx-br__stage { position: relative; height: 100vh; min-height: 660px; overflow: hidden; }
+.ritualistic-case-study .rx-br__copy { position: absolute; left: var(--pad); top: max(108px, 14vh); width: min(29vw, 420px); z-index: 3; }
+.ritualistic-case-study .rx-br__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.4vw, 3.7rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-br__ch { margin-top: clamp(22px, 4vh, 40px); display: grid; gap: 18px; }
+.ritualistic-case-study .rx-ch { display: grid; grid-template-columns: 3.4rem 1fr; column-gap: 8px; }
+.ritualistic-case-study .rx-ch__n { grid-row: span 2; font-size: 2.2rem; font-weight: 300; line-height: 1; letter-spacing: -.04em; color: var(--k4); }
+.ritualistic-case-study .rx-ch__t { font-size: 1rem; line-height: 1.3; color: var(--k1); }
+.ritualistic-case-study .rx-ch__d { margin-top: 6px; font-size: .84rem; line-height: 1.55; color: var(--k3); }
+.ritualistic-case-study.rx--desk .rx-br__ch { position: relative; display: block; min-height: 150px; }
+.ritualistic-case-study.rx--desk .rx-ch { position: absolute; left: 0; right: 0; top: 0; opacity: 0; transform: translateY(14px); transition: opacity .5s var(--e), transform .7s var(--e); }
+.ritualistic-case-study.rx--desk .rx-ch.is-on { opacity: 1; transform: none; }
+.ritualistic-case-study.rx--desk .rx-ch.is-on .rx-ch__n { color: var(--k1); }
+.ritualistic-case-study .rx-br__ba { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-br__ba i { flex: 1; height: 1px; background: var(--k5); overflow: hidden; }
+.ritualistic-case-study .rx-br__ba b { display: block; height: 100%; background: var(--k1); transform-origin: left; }
+.ritualistic-case-study .rx-br__cap { position: absolute; left: var(--pad); bottom: 26px; max-width: 44ch; font-size: .68rem; line-height: 1.5; color: var(--k3); }
+.ritualistic-case-study .rx-br__scene { position: absolute; right: var(--pad); top: 50%; width: min(60vw, 132vh); aspect-ratio: 100 / 62; transform: translateY(-47%); container-type: inline-size; font-size: max(10px, 1.1cqw); }
+.ritualistic-case-study .rx-br__scene > * { position: absolute; }
+.ritualistic-case-study .rx-store { left: 17cqw; top: 2cqw; width: 55cqw; height: 57cqw; border-radius: 1.2cqw; background: var(--k6); overflow: hidden; box-shadow: 0 3cqw 7cqw -2cqw rgba(8, 8, 8, .18), 0 0 0 1px rgba(8, 8, 8, .07); }
+.ritualistic-case-study .rx-store .rx-bar { font-size: max(9px, 1cqw); }
+.ritualistic-case-study .rx-store__nav { display: flex; gap: 2cqw; padding: 1.2cqw 2cqw; border-bottom: 1px solid rgba(8, 8, 8, .07); font-size: max(9px, 1.02cqw); color: var(--k3); white-space: nowrap; overflow: hidden; }
+.ritualistic-case-study .rx-store__nav li:first-child { color: var(--k1); }
+.ritualistic-case-study .rx-tile { width: 16.5cqw; z-index: 2; will-change: transform; }
+.ritualistic-case-study .rx-tile__img { aspect-ratio: 1; border-radius: .7cqw; overflow: hidden; background: var(--k5); }
+.ritualistic-case-study .rx-tile__img img { width: 100%; height: 100%; object-fit: cover; }
+.ritualistic-case-study .rx-tile figcaption { margin-top: .6cqw; font-size: max(9px, 1cqw); line-height: 1.3; color: var(--k1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ritualistic-case-study .rx-tile__post { position: absolute; left: 0; bottom: calc(100% + .5cqw); font-size: max(9px, .95cqw); color: var(--k3); white-space: nowrap; opacity: 0; }
+.ritualistic-case-study .rx-tile--0 { left: 18.5cqw; top: 13.5cqw; } .ritualistic-case-study .rx-tile--1 { left: 36cqw; top: 13.5cqw; } .ritualistic-case-study .rx-tile--2 { left: 53.5cqw; top: 13.5cqw; }
+.ritualistic-case-study .rx-tile--3 { left: 18.5cqw; top: 34.5cqw; } .ritualistic-case-study .rx-tile--4 { left: 36cqw; top: 34.5cqw; } .ritualistic-case-study .rx-tile--5 { left: 53.5cqw; top: 34.5cqw; }
+.ritualistic-case-study .rx-bub { z-index: 4; padding: .75em 1.1em; border-radius: 1.2em; background: var(--k5); color: var(--k1); white-space: nowrap; font-size: max(10px, 1.12cqw); opacity: 0; visibility: hidden; }
+.ritualistic-case-study .rx-bub--me { background: var(--k1); color: var(--k6); }
+.ritualistic-case-study .rx-bub--0 { left: 2cqw; top: 8cqw; } .ritualistic-case-study .rx-bub--1 { left: 44cqw; top: 24cqw; } .ritualistic-case-study .rx-bub--2 { left: 64cqw; top: 46cqw; } .ritualistic-case-study .rx-bub--3 { left: 24cqw; top: 56cqw; }
+.ritualistic-case-study .rx-brpdp, .ritualistic-case-study .rx-brco, .ritualistic-case-study .rx-brad { z-index: 3; border-radius: 1.1cqw; background: var(--k6); padding: 1.3cqw; box-shadow: 0 2.4cqw 5cqw -1.6cqw rgba(8, 8, 8, .25), 0 0 0 1px rgba(8, 8, 8, .07); font-size: max(9px, 1.05cqw); }
+.ritualistic-case-study .rx-brpdp { left: 74.5cqw; top: 4cqw; width: 21cqw; }
+.ritualistic-case-study .rx-brpdp__img { aspect-ratio: 4 / 3; border-radius: .7cqw; overflow: hidden; }
+.ritualistic-case-study .rx-brpdp__img img, .ritualistic-case-study .rx-brad__img img { width: 100%; height: 100%; object-fit: cover; }
+.ritualistic-case-study .rx-brpdp__t { margin-top: .9cqw; line-height: 1.3; }
+.ritualistic-case-study .rx-brpdp__btn, .ritualistic-case-study .rx-brco__btn, .ritualistic-case-study .rx-brad__btn { margin-top: 1cqw; padding: .75em; border-radius: 99px; background: var(--k1); color: var(--k6); text-align: center; }
+.ritualistic-case-study .rx-brco { left: 74.5cqw; top: 33cqw; width: 24cqw; }
+.ritualistic-case-study .rx-brco__row { display: flex; justify-content: space-between; gap: 1cqw; margin-top: .9cqw; color: var(--k3); }
+.ritualistic-case-study .rx-brco__row b { color: var(--k1); }
+.ritualistic-case-study .rx-brco__ok { margin-top: .9cqw; padding: .6em .8em; border-radius: .6cqw; background: var(--k5); display: flex; align-items: center; gap: .6em; }
+.ritualistic-case-study .rx-brco__ok::before { content: ""; width: .9em; height: .9em; flex: none; border-radius: 50%; background: var(--k1); box-shadow: inset 0 0 0 .22em var(--k5); }
+.ritualistic-case-study .rx-brad { left: 0; top: 17cqw; width: 14.5cqw; }
+.ritualistic-case-study .rx-brad__img { margin-top: .7cqw; aspect-ratio: 1; border-radius: .6cqw; overflow: hidden; }
+.ritualistic-case-study .rx-brad__t { margin-top: .8cqw; line-height: 1.3; }
+.ritualistic-case-study .rx-brch { z-index: 3; left: 18.5cqw; top: 56cqw; display: flex; align-items: center; gap: 1.2cqw; font-size: max(9px, 1cqw); color: var(--k3); white-space: nowrap; }
+.ritualistic-case-study .rx-brch b { padding: .35em 1em; border-radius: 99px; border: 1px solid var(--k1); color: var(--k1); }
+
+/* ================================================================ 04 THE ECOSYSTEM */
+.ritualistic-case-study .rx-eco::before, .ritualistic-case-study .rx-ret::before, .ritualistic-case-study .rx-end::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(60px, 12vh, 140px); z-index: 1; pointer-events: none; }
+.ritualistic-case-study .rx-eco::before { background: linear-gradient(var(--k6), var(--k1)); }
+.ritualistic-case-study .rx-ret::before { background: linear-gradient(var(--k1), var(--k6)); }
+.ritualistic-case-study .rx-end::before { background: linear-gradient(var(--k5), var(--k0)); }
+.ritualistic-case-study .rx-eco__stage { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
+.ritualistic-case-study .rx-eco__copy { position: absolute; left: var(--pad); top: max(112px, 15vh); width: min(27vw, 390px); z-index: 3; }
+.ritualistic-case-study .rx-eco__copy .rx-label { color: var(--k4); }
+.ritualistic-case-study .rx-eco__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.3vw, 3.6rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-eco__p { margin-top: 18px; font-size: .9rem; line-height: 1.6; color: var(--k4); }
+.ritualistic-case-study .rx-eco__ws { margin-top: clamp(18px, 3vh, 30px); border-top: 1px solid rgba(255, 255, 255, .12); }
+.ritualistic-case-study .rx-ws { display: grid; grid-template-columns: 2.2rem 1fr; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: var(--k6); }
+.ritualistic-case-study .rx-ws > span { font-size: .7rem; color: var(--k3); padding-top: 3px; }
+.ritualistic-case-study .rx-ws h3 { font-size: .9rem; line-height: 1.35; }
+.ritualistic-case-study .rx-ws p { margin-top: 4px; font-size: .78rem; line-height: 1.5; color: var(--k4); }
+.ritualistic-case-study.rx--desk .rx-ws { color: var(--k3); transition: color .4s ease; }
+.ritualistic-case-study.rx--desk .rx-ws.is-done { color: var(--k4); }
+.ritualistic-case-study.rx--desk .rx-ws.is-on { color: var(--k6); }
+.ritualistic-case-study.rx--desk .rx-ws p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--e), opacity .4s ease; }
+.ritualistic-case-study.rx--desk .rx-ws.is-on p { max-height: 5em; opacity: 1; }
+.ritualistic-case-study .rx-eco__cap { position: absolute; right: var(--pad); bottom: 24px; max-width: 64ch; text-align: right; font-size: .66rem; line-height: 1.5; color: var(--k3); z-index: 3; }
+.ritualistic-case-study .rx-eco__scene { position: absolute; left: 31vw; right: 0; top: 0; bottom: 0; perspective: 1700px; perspective-origin: 50% 40%; container-type: inline-size; font-size: max(10px, 1.15cqw); }
+.ritualistic-case-study .rx-eco__world { position: absolute; left: 50%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateY(7deg) rotateX(3deg); }
+.ritualistic-case-study .rx-eco__floor { position: absolute; left: -55cqw; top: 14cqw; width: 110cqw; height: 40cqw; background: radial-gradient(closest-side, rgba(255, 255, 255, .08), transparent); transform: rotateX(78deg); }
+.ritualistic-case-study .rx-eco__store { position: absolute; left: -22cqw; top: -19cqw; width: 44cqw; transform-style: preserve-3d; }
+.ritualistic-case-study .rx-eco__store .rx-bar { border-radius: 1cqw 1cqw 0 0; font-size: max(9px, .9cqw); }
+.ritualistic-case-study .rx-eco__shot { position: relative; height: 26cqw; overflow: hidden; border-radius: 0 0 1cqw 1cqw; background: var(--k6); box-shadow: 0 4cqw 8cqw -3cqw rgba(0, 0, 0, .7); }
+.ritualistic-case-study .rx-eco__img { width: 100%; height: auto; }
+.ritualistic-case-study .rx-ly__k { display: flex; gap: .7em; margin-bottom: .8em; font-size: max(9px, .92cqw); letter-spacing: .14em; text-transform: uppercase; color: var(--k4); }
+.ritualistic-case-study .rx-ly__k span { color: var(--k3); }
+.ritualistic-case-study .rx-ly__k--store { position: absolute; left: 0; bottom: calc(100% + .4cqw); margin: 0; }
+.ritualistic-case-study .rx-eco__chips { position: absolute; left: 0; right: 0; top: calc(100% + 1.4cqw); display: flex; flex-wrap: wrap; gap: .7cqw; }
+.ritualistic-case-study .rx-chip { padding: .45em 1em; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .28); font-size: max(9px, .92cqw); color: var(--k6); white-space: nowrap; background: rgba(17, 17, 17, .6); }
+.ritualistic-case-study .rx-ly { position: absolute; width: 19cqw; padding: 1.2cqw; border-radius: 1cqw; background: var(--k2); border: 1px solid rgba(255, 255, 255, .1); color: var(--k6);
+  box-shadow: 0 3cqw 6cqw -2cqw rgba(0, 0, 0, .6); transition: border-color .5s ease; backface-visibility: hidden; }
+.ritualistic-case-study .rx-ly.is-cur { border-color: rgba(255, 255, 255, .55); }
+.ritualistic-case-study .rx-ly--ads { left: -48cqw; top: -22cqw; transform: rotateY(26deg); transform-origin: 100% 50%; }
+.ritualistic-case-study .rx-ly--inf { left: -48cqw; top: -3cqw; transform: rotateY(26deg); transform-origin: 100% 50%; }
+.ritualistic-case-study .rx-ly--seo { left: -48cqw; top: 15cqw; transform: rotateY(26deg); transform-origin: 100% 50%; }
+.ritualistic-case-study .rx-ly--amz { left: 29cqw; top: -22cqw; transform: rotateY(-26deg); transform-origin: 0 50%; }
+.ritualistic-case-study .rx-ly--fk { left: 29cqw; top: -5.5cqw; transform: rotateY(-26deg); transform-origin: 0 50%; }
+.ritualistic-case-study .rx-ly--pop { left: 29cqw; top: 11cqw; transform: rotateY(-26deg); transform-origin: 0 50%; }
+.ritualistic-case-study .rx-mk { display: grid; grid-template-columns: 6cqw 1fr; gap: .9cqw; align-items: start; }
+.ritualistic-case-study .rx-mk__img, .ritualistic-case-study .rx-ad__img, .ritualistic-case-study .rx-pop__img { aspect-ratio: 1; border-radius: .5cqw; overflow: hidden; }
+.ritualistic-case-study .rx-mk__img img, .ritualistic-case-study .rx-ad__img img, .ritualistic-case-study .rx-pop__img img, .ritualistic-case-study .rx-inf__v img { width: 100%; height: 100%; object-fit: cover; }
+.ritualistic-case-study .rx-mk__t p { font-size: max(10px, 1.05cqw); line-height: 1.3; }
+.ritualistic-case-study .rx-mk__t em { display: inline-block; margin-top: .6cqw; font-size: max(8px, .8cqw); padding: .2em .7em; border-radius: 99px; background: var(--k6); color: var(--k1); }
+.ritualistic-case-study .rx-ad { display: grid; grid-template-columns: 5.4cqw 1fr; gap: .2cqw .9cqw; align-items: center; }
+.ritualistic-case-study .rx-ad__img { grid-row: span 2; }
+.ritualistic-case-study .rx-ad .rx-k { font-size: max(8px, .78cqw); color: var(--k4); }
+.ritualistic-case-study .rx-q { margin-top: .9cqw; padding-top: .9cqw; border-top: 1px solid rgba(255, 255, 255, .1); font-size: max(10px, 1cqw); }
+.ritualistic-case-study .rx-q span { display: inline-block; padding: .3em .8em; border-radius: 99px; background: rgba(255, 255, 255, .1); }
+.ritualistic-case-study .rx-q em { margin-left: .6em; font-size: .85em; color: var(--k4); }
+.ritualistic-case-study .rx-inf { display: grid; grid-template-columns: 5.6cqw 1fr; gap: .9cqw; align-items: end; }
+.ritualistic-case-study .rx-inf__v { position: relative; aspect-ratio: 9 / 16; border-radius: .5cqw; overflow: hidden; }
+.ritualistic-case-study .rx-inf__v span { position: absolute; left: .4cqw; right: .4cqw; bottom: .4cqw; font-size: max(7px, .66cqw); line-height: 1.2; }
+.ritualistic-case-study .rx-inf__tv { aspect-ratio: 16 / 10; border-radius: .5cqw; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); padding: .7cqw; font-size: max(9px, .95cqw); color: var(--k4); }
+.ritualistic-case-study .rx-serp { font-size: max(10px, 1cqw); }
+.ritualistic-case-study .rx-serp__q { padding: .4em .9em; border-radius: 99px; background: rgba(255, 255, 255, .1); }
+.ritualistic-case-study .rx-serp__r { margin-top: .8cqw; padding-left: .8cqw; border-left: 2px solid rgba(255, 255, 255, .12); }
+.ritualistic-case-study .rx-serp__r .rx-sk { margin-top: .4em; }
+.ritualistic-case-study .rx-serp__r.is-on { border-color: var(--k6); }
+.ritualistic-case-study .rx-pop { display: grid; grid-template-columns: 7cqw 1fr; gap: .9cqw; align-items: center; font-size: max(10px, 1.02cqw); line-height: 1.35; }
+.ritualistic-case-study .rx-pop span { color: var(--k4); }
+
+/* ================================================================ 05 RETENTION */
+.ritualistic-case-study .rx-ret__stage { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
+.ritualistic-case-study .rx-ret__copy { position: absolute; left: var(--pad); top: max(112px, 15vh); width: min(29vw, 420px); z-index: 3; }
+.ritualistic-case-study .rx-ret__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.3vw, 3.6rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-ret__fig { display: flex; align-items: baseline; gap: .25em; margin-top: clamp(20px, 4vh, 40px); font-size: clamp(2.8rem, 5.6vw, 6.2rem); font-weight: 300; line-height: .95; letter-spacing: -.05em; }
+.ritualistic-case-study .rx-ret__fig i { font-size: .5em; color: var(--k3); }
+.ritualistic-case-study .rx-ret__a { color: var(--k4); }
+.ritualistic-case-study .rx-ret__k { margin-top: 8px; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-ret__p { margin-top: 20px; font-size: .92rem; line-height: 1.6; color: var(--k1); max-width: 40ch; }
+.ritualistic-case-study .rx-ret__p2 { margin-top: 10px; font-size: .8rem; line-height: 1.55; color: var(--k3); max-width: 42ch; }
+.ritualistic-case-study .rx-ret__steps { position: absolute; right: var(--pad); top: max(118px, 15.5vh); display: flex; gap: clamp(12px, 1.6vw, 26px); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--k3); z-index: 3; }
+.ritualistic-case-study .rx-ret__steps li { display: flex; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid transparent; transition: color .4s ease, border-color .4s ease; }
+.ritualistic-case-study .rx-ret__steps li span { opacity: .6; }
+.ritualistic-case-study .rx-ret__steps li.is-on { color: var(--k1); border-color: var(--k1); }
+.ritualistic-case-study .rx-ret__cap { position: absolute; left: var(--pad); bottom: 26px; font-size: .68rem; color: var(--k3); }
+.ritualistic-case-study .rx-ret__view { position: absolute; left: 33vw; right: 0; top: 0; bottom: 0; perspective: 1500px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
+@media (max-width: 1279px) and (min-width: 1024px) { .ritualistic-case-study .rx-ret__view { left: 38vw; } }
+.ritualistic-case-study .rx-ret__track { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ritualistic-case-study .rx-scr { --h: min(60vh, 560px); position: absolute; left: 50%; top: 56%; width: calc(var(--h) / 1.9); margin-left: calc(var(--h) / -3.8); margin-top: calc(var(--h) / -2); }
+.ritualistic-case-study .rx-scr__step { display: flex; gap: 8px; margin-bottom: 12px; font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-scr__ph { height: var(--h); padding: 20px 14px; border-radius: 30px; background: var(--k6); color: var(--k1); font-size: .8rem; overflow: hidden;
+  box-shadow: 0 30px 60px -24px rgba(8, 8, 8, .3), 0 0 0 1px rgba(8, 8, 8, .08); }
+.ritualistic-case-study .rx-scr__k { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); margin-bottom: 14px; }
+.ritualistic-case-study .rx-scr__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ritualistic-case-study .rx-scr__grid i { aspect-ratio: 1; border-radius: 10px; overflow: hidden; display: block; }
+.ritualistic-case-study .rx-scr__grid img, .ritualistic-case-study .rx-scr__item img { width: 100%; height: 100%; object-fit: cover; }
+.ritualistic-case-study .rx-scr__item i { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
+.ritualistic-case-study .rx-scr__item p { margin-top: 10px; line-height: 1.35; }
+.ritualistic-case-study .rx-scr__row { display: flex; justify-content: space-between; margin-top: 14px; color: var(--k3); }
+.ritualistic-case-study .rx-scr__row b { color: var(--k1); }
+.ritualistic-case-study .rx-scr__ok { margin-top: 12px; padding: 9px 10px; border-radius: 10px; background: var(--k5); display: flex; gap: 8px; align-items: center; }
+.ritualistic-case-study .rx-scr__ok::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--k1); box-shadow: inset 0 0 0 3px var(--k5); }
+.ritualistic-case-study .rx-scr__btn { margin-top: 12px; padding: 10px; border-radius: 99px; background: var(--k1); color: var(--k6); text-align: center; }
+.ritualistic-case-study .rx-scr__mail { padding: 14px; border-radius: 14px; background: var(--k5); }
+.ritualistic-case-study .rx-scr__from { font-size: .66rem; color: var(--k3); }
+.ritualistic-case-study .rx-scr__subj { margin-top: 6px; font-size: .98rem; line-height: 1.3; }
+.ritualistic-case-study .rx-scr__sub2 { margin-top: 16px; font-size: .78rem; }
+.ritualistic-case-study .rx-scr__pts p { display: flex; justify-content: space-between; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--k5); }
+.ritualistic-case-study .rx-scr__pts b { color: var(--k1); font-size: .74rem; }
+.ritualistic-case-study .rx-scr__pts span { color: var(--k3); }
+.ritualistic-case-study .rx-scr__meter { margin-top: 16px; height: 8px; border-radius: 99px; background: var(--k5); overflow: hidden; }
+.ritualistic-case-study .rx-scr__meter i { display: block; width: 72%; height: 100%; background: var(--k1); border-radius: inherit; }
+.ritualistic-case-study .rx-scr__pts .rx-scr__note { display: block; border: 0; font-size: .74rem; color: var(--k3); }
+.ritualistic-case-study .rx-scr__wa { display: grid; gap: 10px; }
+.ritualistic-case-study .rx-scr__bub { padding: 11px 13px; border-radius: 14px 14px 14px 4px; background: var(--k5); line-height: 1.4; max-width: 90%; }
+.ritualistic-case-study .rx-scr__bub--me { justify-self: end; border-radius: 14px 14px 4px 14px; background: var(--k1); color: var(--k6); }
+/* tablet and phone: a native, swipeable row */
+@media (max-width: 1023px) {
+  .ritualistic-case-study .rx-ret__view { position: relative; left: auto; right: auto; inset: auto; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; perspective: none; -webkit-mask-image: none; mask-image: none;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ritualistic-case-study .rx-ret__view::-webkit-scrollbar { display: none; }
+  .ritualistic-case-study .rx-ret__track { position: relative; inset: auto; display: flex; gap: 16px; width: max-content; padding: 6px var(--pad) 30px; }
+  .ritualistic-case-study .rx-scr { --h: 430px; position: relative; left: auto; top: auto; margin: 0; width: 230px; scroll-snap-align: center; }
+}
+/* desktop, composed state without JavaScript: the last screen in front, earlier steps receding to the left */
+@media (min-width: 1024px) {
+  .ritualistic-case-study .rx-scr--0 { transform: translateX(calc(-5 * var(--h) / 1.9 * .66)) translateZ(-950px) rotateY(52deg); opacity: 0; z-index: 50; }
+  .ritualistic-case-study .rx-scr--1 { transform: translateX(calc(-4 * var(--h) / 1.9 * .66)) translateZ(-760px) rotateY(52deg); opacity: 0; z-index: 60; }
+  .ritualistic-case-study .rx-scr--2 { transform: translateX(calc(-3 * var(--h) / 1.9 * .66)) translateZ(-570px) rotateY(52deg); opacity: 0; z-index: 70; }
+  .ritualistic-case-study .rx-scr--3 { transform: translateX(calc(-2 * var(--h) / 1.9 * .66)) translateZ(-380px) rotateY(52deg); opacity: 1; z-index: 80; }
+  .ritualistic-case-study .rx-scr--4 { transform: translateX(calc(-1 * var(--h) / 1.9 * .66)) translateZ(-190px) rotateY(34deg); opacity: 1; z-index: 90; }
+  .ritualistic-case-study .rx-scr--5 { transform: translateX(calc(0 * var(--h) / 1.9 * .66)) translateZ(0px) rotateY(0deg); opacity: 1; z-index: 100; }
+}
+
+/* ================================================================ 06 THE COMMERCIAL REVEAL */
+.ritualistic-case-study .rx-rev__stage { position: relative; height: 100vh; min-height: 700px; overflow: hidden; }
+.ritualistic-case-study .rx-rev__head { position: absolute; left: var(--pad); top: max(108px, 13vh); }
+.ritualistic-case-study .rx-rev__h { margin-top: 10px; font-size: .95rem; letter-spacing: 0; color: var(--k3); }
+.ritualistic-case-study .rx-big { font-size: clamp(3.4rem, 9vw, 10.5rem); font-weight: 300; line-height: .88; letter-spacing: -.055em; white-space: nowrap; }
+.ritualistic-case-study .rx-big--x { font-size: clamp(5rem, 17vw, 19rem); letter-spacing: -.07em; }
+.ritualistic-case-study .rx-mid { font-size: clamp(2.2rem, 4.4vw, 4.8rem); font-weight: 300; line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
+.ritualistic-case-study .rx-big span, .ritualistic-case-study .rx-mid span { display: inline-block; }
+.ritualistic-case-study .rx-rev__k { margin-top: 10px; font-size: .7rem; line-height: 1.45; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-rev__from, .ritualistic-case-study .rx-rev__to, .ritualistic-case-study .rx-rev__x, .ritualistic-case-study .rx-m { position: absolute; will-change: transform; transform-origin: 50% 50%; }
+.ritualistic-case-study .rx-rev__from { left: var(--pad); top: 27vh; }
+.ritualistic-case-study .rx-rev__from .rx-big { font-size: clamp(1.8rem, 2.6vw, 2.8rem); letter-spacing: -.03em; color: var(--k3); }
+.ritualistic-case-study .rx-rev__to { left: var(--pad); top: 36vh; }
+.ritualistic-case-study .rx-rev__x { right: var(--pad); top: 21vh; text-align: right; }
+.ritualistic-case-study .rx-m--roas { right: 30vw; top: 57vh; }
+.ritualistic-case-study .rx-m--aov { right: var(--pad); top: 61vh; text-align: right; }
+.ritualistic-case-study .rx-m--ret { right: 15vw; top: 77vh; }
+.ritualistic-case-study .rx-bars { position: absolute; left: var(--pad); width: min(44vw, 640px); bottom: 15vh; height: 17vh; display: flex; align-items: flex-end; gap: 4px; }
+.ritualistic-case-study .rx-bars i { flex: 1; height: 100%; background: var(--k1); transform-origin: 50% 100%; }
+.ritualistic-case-study .rx-bars i.is-first { background: var(--k3); }
+.ritualistic-case-study .rx-bars__note { position: absolute; left: var(--pad); bottom: calc(15vh - 30px); font-size: .68rem; color: var(--k3); }
+.ritualistic-case-study .rx-rev__cap { position: absolute; left: var(--pad); bottom: 24px; font-size: .66rem; color: var(--k3); }
+
+/* ================================================================ 07 FINAL MOMENT + VOICE */
+.ritualistic-case-study .rx-end__stage { position: relative; padding: clamp(120px, 18vh, 200px) var(--pad) clamp(40px, 8vh, 90px); }
+.ritualistic-case-study .rx-end__art { position: relative; width: min(78vw, 1180px); aspect-ratio: 16 / 8.2; margin-left: auto; }
+.ritualistic-case-study .rx-end__frame { position: absolute; right: 0; top: 0; width: 70%; border-radius: 14px; overflow: hidden; background: var(--k6); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
+.ritualistic-case-study .rx-end__img { aspect-ratio: 16 / 9.4; overflow: hidden; }
+.ritualistic-case-study .rx-end__img img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+.ritualistic-case-study .rx-end__obj { position: absolute; left: 6%; top: 16%; width: 40%; aspect-ratio: 1; clip-path: circle(48.4% at 50% 50%); container-type: size; }
+.ritualistic-case-study .rx-estrip { position: absolute; top: 0; height: 100%; width: calc(100cqw / 7 + 1px); overflow: hidden; }
+.ritualistic-case-study .rx-estrip img { position: absolute; top: 0; width: 100cqw; height: 100cqh; max-width: none; }
+.ritualistic-case-study .rx-estrip--0 { left: 0; } .ritualistic-case-study .rx-estrip--0 img { left: 0; }
+.ritualistic-case-study .rx-estrip--1 { left: calc(100cqw / 7); } .ritualistic-case-study .rx-estrip--1 img { left: calc(-100cqw / 7); }
+.ritualistic-case-study .rx-estrip--2 { left: calc(200cqw / 7); } .ritualistic-case-study .rx-estrip--2 img { left: calc(-200cqw / 7); }
+.ritualistic-case-study .rx-estrip--3 { left: calc(300cqw / 7); } .ritualistic-case-study .rx-estrip--3 img { left: calc(-300cqw / 7); }
+.ritualistic-case-study .rx-estrip--4 { left: calc(400cqw / 7); } .ritualistic-case-study .rx-estrip--4 img { left: calc(-400cqw / 7); }
+.ritualistic-case-study .rx-estrip--5 { left: calc(500cqw / 7); } .ritualistic-case-study .rx-estrip--5 img { left: calc(-500cqw / 7); }
+.ritualistic-case-study .rx-estrip--6 { left: calc(600cqw / 7); width: calc(100cqw / 7); } .ritualistic-case-study .rx-estrip--6 img { left: calc(-600cqw / 7); }
+.ritualistic-case-study .rx-end__h { position: relative; margin-top: clamp(36px, 6vh, 72px); font-size: clamp(2.4rem, 6vw, 6.8rem); line-height: .96; letter-spacing: -.045em; max-width: 19ch; }
+.ritualistic-case-study .rx-end__h .rx-ln:nth-child(2) { padding-left: .9em; }
+.ritualistic-case-study .rx-voice { padding: clamp(60px, 12vh, 140px) var(--pad) clamp(90px, 16vh, 180px); max-width: 1320px; }
+.ritualistic-case-study .rx-voice__q { font-size: clamp(1.5rem, 3vw, 3.1rem); font-weight: 300; line-height: 1.2; letter-spacing: -.025em; }
+.ritualistic-case-study .rx-vw { transition: color .5s var(--e); }
+.ritualistic-case-study.rx--live .rx-vw { color: var(--k2); }
+.ritualistic-case-study.rx--live .rx-vw.is-on { color: var(--k6); }
+.ritualistic-case-study .rx-voice__by { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: clamp(28px, 5vh, 48px); font-size: .9rem; }
+.ritualistic-case-study .rx-voice__by::before { content: ""; width: 40px; height: 1px; background: var(--k3); }
+.ritualistic-case-study .rx-voice__by span { color: var(--k3); }
+
+/* ================================================================ 08 NEXT */
+.ritualistic-case-study .rx-next__link { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) min(32vw, 460px); grid-template-rows: auto auto auto 1fr; column-gap: 5vw;
+  padding: clamp(80px, 14vh, 160px) var(--pad) clamp(60px, 10vh, 120px); color: var(--k6); border-top: 1px solid rgba(255, 255, 255, .08); }
+.ritualistic-case-study .rx-next__k { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); }
+.ritualistic-case-study .rx-next__name { margin-top: 14px; font-size: clamp(3.6rem, 12vw, 14rem); font-weight: 300; line-height: .88; letter-spacing: -.06em; }
+.ritualistic-case-study .rx-next__sub { margin-top: 18px; font-size: .95rem; color: var(--k4); }
+.ritualistic-case-study .rx-next__go { align-self: end; margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; font-size: .9rem; }
+.ritualistic-case-study .rx-next__go i { width: 46px; height: 1px; background: currentColor; position: relative; transition: width .5s var(--e); }
+.ritualistic-case-study .rx-next__go i::after { content: ""; position: absolute; right: 0; top: -4px; width: 9px; height: 9px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.ritualistic-case-study .rx-next__link:hover .rx-next__go i { width: 72px; }
+.ritualistic-case-study .rx-next__media { grid-column: 2; grid-row: 1 / span 4; align-self: center; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
+.ritualistic-case-study .rx-next__img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); }
+.ritualistic-case-study .rx-next__link:hover .rx-next__img { transform: scale(1.04); }
+.ritualistic-case-study .rx-next__link:focus-visible { outline: 1px solid var(--k6); outline-offset: -8px; }
+
+/* ================================================================ tablet and mobile (not pinned) */
+@media (max-width: 1023px) {
+  .ritualistic-case-study .rx-obj__stage, .ritualistic-case-study .rx-br__stage, .ritualistic-case-study .rx-eco__stage, .ritualistic-case-study .rx-ret__stage, .ritualistic-case-study .rx-rev__stage { height: auto; min-height: 0; overflow: visible; padding: clamp(84px, 14vw, 120px) var(--pad) clamp(60px, 10vw, 90px); }
+  .ritualistic-case-study .rx-obj__copy, .ritualistic-case-study .rx-br__copy, .ritualistic-case-study .rx-eco__copy, .ritualistic-case-study .rx-ret__copy { position: relative; left: auto; top: auto; width: auto; max-width: 620px; }
+  .ritualistic-case-study .rx-obj__cap, .ritualistic-case-study .rx-br__cap, .ritualistic-case-study .rx-eco__cap, .ritualistic-case-study .rx-ret__cap, .ritualistic-case-study .rx-rev__cap { position: relative; left: auto; right: auto; bottom: auto; text-align: left; margin-top: 20px; max-width: none; }
+  /* 02 */
+  .ritualistic-case-study .rx-obj__stage { display: flex; flex-direction: column; }
+  .ritualistic-case-study .rx-obj__gl { position: relative; inset: auto; order: 2; margin: 28px calc(-1 * var(--pad)) 0; aspect-ratio: 1 / 1.32; }
+  .ritualistic-case-study .rx-obj__copy { order: 1; } .ritualistic-case-study .rx-obj__cap { order: 3; }
+  .ritualistic-case-study .rx-fb { left: 50%; top: 34%; width: 62%; }
+  .ritualistic-case-study .rx-obj__notes { top: auto; bottom: 16px; right: var(--pad); }
+  .ritualistic-case-study .rx-obj__state { bottom: auto; top: 12px; }
+  .ritualistic-case-study .rx-pdp { --iw: var(--gw); }
+  .ritualistic-case-study .rx-pdp__frame { left: -5vw; right: -5vw; top: -9vw; bottom: calc(-1 * (100% + 12vw)); border-radius: 18px; }
+  .ritualistic-case-study .rx-pdp__top { left: -5vw; right: -5vw; top: -9vw; border-radius: 18px 18px 0 0; }
+  .ritualistic-case-study .rx-pdp__thumbs { top: calc(100% + 3vw); }
+  .ritualistic-case-study .rx-pdp__thumbs i { width: 9vw; height: 9vw; max-width: 54px; max-height: 54px; }
+  .ritualistic-case-study .rx-pdp__info { left: 0; top: calc(100% + 3vw + min(9vw, 54px) + 4vw); width: 100%; font-size: .8rem; }
+  .ritualistic-case-study .rx-pdp__title { font-size: 1rem; }
+  .ritualistic-case-study .rx-pdp__btn { margin-top: 12px; padding: 9px; }
+  .ritualistic-case-study .rx-pdp__chips { margin-top: 10px; }
+  /* 03 */
+  .ritualistic-case-study .rx-br__ch { gap: 22px; }
+  .ritualistic-case-study .rx-br__scene { position: relative; right: auto; top: auto; width: 100%; transform: none; margin-top: 34px; aspect-ratio: 100 / 64; }
+  .ritualistic-case-study .rx-br__ba { display: none; }
+  /* 04 */
+  .ritualistic-case-study .rx-eco__scene { position: relative; left: auto; inset: auto; width: 100%; aspect-ratio: 100 / 92; margin-top: 30px; perspective: 1300px; font-size: max(9px, 1.04cqw); }
+  .ritualistic-case-study .rx-eco__world { top: 46%; left: 52%; }
+  /* 05 */
+  .ritualistic-case-study .rx-ret__steps { display: none; }
+  .ritualistic-case-study .rx-ret__view { margin: 30px calc(-1 * var(--pad)) 0; }
+  /* 06 */
+  .ritualistic-case-study .rx-rev__stage { display: flex; flex-direction: column; gap: 46px; }
+  .ritualistic-case-study .rx-rev__head, .ritualistic-case-study .rx-rev__from, .ritualistic-case-study .rx-rev__to, .ritualistic-case-study .rx-rev__x, .ritualistic-case-study .rx-m, .ritualistic-case-study .rx-bars, .ritualistic-case-study .rx-bars__note { position: relative; left: auto; right: auto; top: auto; bottom: auto; text-align: left; }
+  .ritualistic-case-study .rx-rev__from { margin-bottom: -30px; }
+  .ritualistic-case-study .rx-bars { width: 100%; height: 120px; }
+  .ritualistic-case-study .rx-bars__note { margin-top: -34px; }
+  .ritualistic-case-study .rx-big { font-size: clamp(3rem, 13vw, 6rem); }
+  .ritualistic-case-study .rx-big--x { font-size: clamp(5rem, 30vw, 12rem); }
+  .ritualistic-case-study .rx-mid { font-size: clamp(2.4rem, 10vw, 4.4rem); }
+  .ritualistic-case-study .rx-m--aov { align-self: flex-end; text-align: right; }
+  /* 07 / 08 */
+  .ritualistic-case-study .rx-end__art { width: 100%; aspect-ratio: 16 / 11; }
+  .ritualistic-case-study .rx-end__frame { width: 80%; }
+  .ritualistic-case-study .rx-end__obj { left: 0; top: 30%; width: 50%; }
+  .ritualistic-case-study .rx-end__h { margin-top: 30px; }
+  .ritualistic-case-study .rx-next__link { grid-template-columns: 1fr; }
+  .ritualistic-case-study .rx-next__media { grid-column: 1; grid-row: auto; margin-top: 34px; max-width: 520px; }
+}
+@media (max-width: 767px) {
+  .ritualistic-case-study .rx-open__h { font-size: clamp(2.4rem, 12.6vw, 5.2rem); line-height: .92; }
+  .ritualistic-case-study .rx-open__h .rx-ln:nth-child(2) { padding-left: 0; }
+  .ritualistic-case-study .rx-open__copy { top: 40%; }
+  .ritualistic-case-study .rx-open__sub { margin-left: 0; font-size: 1rem; max-width: 28ch; }
+  .ritualistic-case-study .rx-open__meta { grid-template-columns: 1fr 1fr; gap: 12px 16px; bottom: 18px; }
+  .ritualistic-case-study .rx-open__cue { display: none; }
+  .ritualistic-case-study .rx-open__cap { bottom: 150px; }
+  .ritualistic-case-study .rx-open__shade { background: linear-gradient(180deg, rgba(8, 8, 8, .5), rgba(8, 8, 8, .34) 40%, rgba(8, 8, 8, .82) 100%); }
+  /* 03: a taller scene, 3 x 2 grid, cards below */
+  .ritualistic-case-study .rx-br__scene { aspect-ratio: 100 / 150; font-size: max(10px, 2.9cqw); }
+  .ritualistic-case-study .rx-store { left: 0; top: 0; width: 100cqw; height: 104cqw; border-radius: 3cqw; }
+  .ritualistic-case-study .rx-store .rx-bar { font-size: max(9px, 2.6cqw); }
+  .ritualistic-case-study .rx-store__nav { font-size: max(9px, 2.7cqw); gap: 4cqw; padding: 2.6cqw 4cqw; }
+  .ritualistic-case-study .rx-tile { width: 29cqw; }
+  .ritualistic-case-study .rx-tile figcaption { font-size: max(9px, 2.6cqw); margin-top: 1.4cqw; }
+  .ritualistic-case-study .rx-tile__post { font-size: max(9px, 2.5cqw); }
+  .ritualistic-case-study .rx-tile--0 { left: 3cqw; top: 18cqw; } .ritualistic-case-study .rx-tile--1 { left: 35.5cqw; top: 18cqw; } .ritualistic-case-study .rx-tile--2 { left: 68cqw; top: 18cqw; }
+  .ritualistic-case-study .rx-tile--3 { left: 3cqw; top: 56cqw; } .ritualistic-case-study .rx-tile--4 { left: 35.5cqw; top: 56cqw; } .ritualistic-case-study .rx-tile--5 { left: 68cqw; top: 56cqw; }
+  .ritualistic-case-study .rx-brch { left: 3cqw; top: 94cqw; gap: 2cqw; font-size: max(9px, 2.6cqw); }
+  .ritualistic-case-study .rx-brch span { display: none; }
+  .ritualistic-case-study .rx-brpdp, .ritualistic-case-study .rx-brco, .ritualistic-case-study .rx-brad { padding: 3cqw; border-radius: 3cqw; font-size: max(10px, 2.9cqw); }
+  .ritualistic-case-study .rx-brad { left: 0; top: 110cqw; width: 31cqw; }
+  .ritualistic-case-study .rx-brad__t { display: none; }
+  .ritualistic-case-study .rx-brpdp { left: 34.5cqw; top: 110cqw; width: 31cqw; }
+  .ritualistic-case-study .rx-brpdp__t { display: none; }
+  .ritualistic-case-study .rx-brco { left: 69cqw; top: 110cqw; width: 31cqw; }
+  .ritualistic-case-study .rx-brco__row, .ritualistic-case-study .rx-brco .rx-sk { display: none; }
+  .ritualistic-case-study .rx-brco__ok { font-size: .92em; line-height: 1.25; }
+  .ritualistic-case-study .rx-bub { font-size: max(10px, 3cqw); }
+  .ritualistic-case-study .rx-bub--0 { left: 2cqw; top: 6cqw; } .ritualistic-case-study .rx-bub--1 { left: 48cqw; top: 2cqw; } .ritualistic-case-study .rx-bub--2 { left: 40cqw; top: 84cqw; } .ritualistic-case-study .rx-bub--3 { left: 4cqw; top: 100cqw; }
+  /* 04: panels in two columns below the storefront, gently tilted */
+  .ritualistic-case-study .rx-eco__scene { aspect-ratio: 100 / 172; font-size: max(9px, 2.5cqw); perspective: 900px; }
+  .ritualistic-case-study .rx-obj__gl { aspect-ratio: 1 / 1.45; }
+  .ritualistic-case-study .rx-pdp__btn--2, .ritualistic-case-study .rx-pdp__note { display: none; }
+  .ritualistic-case-study .rx-pdp__frame { left: -12vw; right: -12vw; bottom: calc(-1 * (100% + 22vw)); }
+  .ritualistic-case-study .rx-pdp__top { left: -12vw; right: -12vw; }
+  .ritualistic-case-study .rx-pdp__info { left: -6vw; width: calc(100% + 12vw); }
+  .ritualistic-case-study .rx-pdp__chips { flex-wrap: nowrap; font-size: .68rem; gap: 6px; }
+  .ritualistic-case-study .rx-pdp__chips span { padding: 5px 10px; white-space: nowrap; }
+  .ritualistic-case-study .rx-eco__world { top: 31%; left: 50%; transform: rotateX(6deg); }
+  .ritualistic-case-study .rx-eco__store { left: -44cqw; top: -50cqw; width: 88cqw; }
+  .ritualistic-case-study .rx-eco__store .rx-bar { font-size: max(9px, 2.4cqw); }
+  .ritualistic-case-study .rx-eco__shot { height: 44cqw; }
+  .ritualistic-case-study .rx-chip { font-size: max(9px, 2.4cqw); }
+  .ritualistic-case-study .rx-eco__chips { gap: 1.6cqw; top: calc(100% + 2.4cqw); }
+  .ritualistic-case-study .rx-ly__k { font-size: max(8px, 2.2cqw); }
+  .ritualistic-case-study .rx-ly { width: 43cqw; padding: 2.6cqw; border-radius: 2.4cqw; transform: none; }
+  .ritualistic-case-study .rx-ly--amz { left: -44cqw; top: 18cqw; } .ritualistic-case-study .rx-ly--fk { left: 1cqw; top: 18cqw; }
+  .ritualistic-case-study .rx-ly--ads { left: -44cqw; top: 48cqw; } .ritualistic-case-study .rx-ly--inf { left: 1cqw; top: 48cqw; }
+  .ritualistic-case-study .rx-ly--seo { left: -44cqw; top: 80cqw; } .ritualistic-case-study .rx-ly--pop { left: 1cqw; top: 80cqw; }
+  .ritualistic-case-study .rx-mk { grid-template-columns: 11cqw 1fr; gap: 2cqw; } .ritualistic-case-study .rx-mk__t p { font-size: max(9px, 2.3cqw); } .ritualistic-case-study .rx-mk__t em { font-size: max(8px, 2cqw); }
+  .ritualistic-case-study .rx-ad { grid-template-columns: 10cqw 1fr; gap: .4cqw 2cqw; } .ritualistic-case-study .rx-ad .rx-k { font-size: max(8px, 2cqw); }
+  .ritualistic-case-study .rx-q, .ritualistic-case-study .rx-serp, .ritualistic-case-study .rx-pop { font-size: max(9px, 2.3cqw); } .ritualistic-case-study .rx-q { margin-top: 2cqw; padding-top: 2cqw; }
+  .ritualistic-case-study .rx-inf { grid-template-columns: 11cqw 1fr; gap: 2cqw; } .ritualistic-case-study .rx-inf__v span { font-size: max(7px, 1.6cqw); } .ritualistic-case-study .rx-inf__tv { font-size: max(8px, 2cqw); padding: 1.6cqw; }
+  .ritualistic-case-study .rx-serp__r { margin-top: 1.6cqw; }
+  .ritualistic-case-study .rx-pop { grid-template-columns: 12cqw 1fr; gap: 2cqw; }
+  .ritualistic-case-study .rx-eco__floor { display: none; }
+  .ritualistic-case-study .rx-end__h .rx-ln:nth-child(2) { padding-left: 0; }
+}
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .ritualistic-case-study .rx-br__copy, .ritualistic-case-study .rx-ret__copy { width: 31vw; }
+  .ritualistic-case-study .rx-br__scene { width: 58vw; }
+  .ritualistic-case-study .rx-ret__steps { display: none; }
+}
+@media (max-height: 800px) and (min-width: 1024px) {
+  .ritualistic-case-study .rx-obj__h, .ritualistic-case-study .rx-br__h, .ritualistic-case-study .rx-eco__h, .ritualistic-case-study .rx-ret__h { font-size: clamp(1.8rem, 2.9vw, 3rem); }
+  .ritualistic-case-study .rx-obj__copy, .ritualistic-case-study .rx-br__copy, .ritualistic-case-study .rx-eco__copy, .ritualistic-case-study .rx-ret__copy { top: 100px; }
+  .ritualistic-case-study .rx-ws { padding: 6px 0; }
+  .ritualistic-case-study .rx-ret__fig { font-size: clamp(2.4rem, 4.4vw, 4.6rem); margin-top: 16px; }
+  .ritualistic-case-study .rx-ret__p2 { display: none; }
+  .ritualistic-case-study .rx-ch__d { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ritualistic-case-study *, .ritualistic-case-study *::before, .ritualistic-case-study *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+@media (min-width: 1024px) {
+  .ritualistic-case-study:not(.rx--desk) .rx-ws p { display: none; }
+}
