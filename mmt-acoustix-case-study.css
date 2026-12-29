@@ -1,3 +1,4 @@
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 /* MMT Acoustix case study — "The Science of Silence".  Every selector is scoped to .mmt-acoustix-case-study (.mmt-acoustix-case-study).
    The CSS default of every scene is its composed final state (no JavaScript, reduced motion): GSAP timelines in
    main.js animate from the "before" states. .mmt-acoustix-case-study.mx--live = GSAP running; .mmt-acoustix-case-study.mx--desk = desktop pinned mode (>= 1024px).
@@ -30,8 +31,8 @@
 .mmt-acoustix-case-study .mx-folio span { padding-right: .9em; border-right: 1px solid currentColor; }
 .mmt-acoustix-case-study .mx-ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
 .mmt-acoustix-case-study .mx-ln > span { display: block; }
-.mmt-acoustix-case-study .mx-h2 { font-size: var(--h2); font-weight: 300; letter-spacing: -.035em; line-height: 1.03; margin-top: 18px; }
-.mmt-acoustix-case-study .mx-h3 { font-size: clamp(22px, 1.9vw, 30px); font-weight: 300; letter-spacing: -.025em; line-height: 1.15; }
+.mmt-acoustix-case-study .mx-h2 { font-size: var(--h2); font-weight: var(--ms-fw-display, 350); letter-spacing: -.035em; line-height: 1.03; margin-top: 18px; }
+.mmt-acoustix-case-study .mx-h3 { font-size: clamp(22px, 1.9vw, 30px); font-weight: 400; letter-spacing: -.025em; line-height: 1.15; }
 .mmt-acoustix-case-study .mx-p { margin-top: 20px; max-width: 46ch; font-size: clamp(15px, 1.05vw, 17px); color: var(--k2); }
 .mmt-acoustix-case-study .mx-cap { font-size: .72rem; line-height: 1.45; color: var(--k3); max-width: 72ch; }
 .mmt-acoustix-case-study .mx-dark .mx-p, .mmt-acoustix-case-study .mx-ink .mx-p { color: var(--k4); }
@@ -50,7 +51,7 @@
 .mmt-acoustix-case-study .mx-hero__svg { z-index: -1; display: none; }
 .mmt-acoustix-case-study.mx--js .mx-hero__svg { display: block; }
 .mmt-acoustix-case-study .mx-hero__copy { position: relative; }
-.mmt-acoustix-case-study .mx-hero__h { margin-top: 14px; font-size: clamp(40px, 11.4vw, 72px); font-weight: 300; letter-spacing: -.045em; line-height: .98; }
+.mmt-acoustix-case-study .mx-hero__h { margin-top: 14px; font-size: clamp(40px, 11.4vw, 72px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.045em; line-height: .98; }
 .mmt-acoustix-case-study .mx-hero__sub { margin-top: 18px; max-width: 40ch; font-size: clamp(15px, 4vw, 18px); line-height: 1.45; color: var(--k4); }
 .mmt-acoustix-case-study .mx-hero__legend { display: none; }
 .mmt-acoustix-case-study .mx-hero__meta { display: grid; gap: 6px; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: .78rem; color: var(--k4); }
@@ -66,7 +67,7 @@
 .mmt-acoustix-case-study .mx-brand__stage { padding: var(--sy) var(--pad); display: grid; gap: 44px; }
 .mmt-acoustix-case-study .mx-brand__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(8, 8, 8, .14); }
 .mmt-acoustix-case-study .mx-brand__facts dt { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
-.mmt-acoustix-case-study .mx-brand__facts dd { margin-top: 4px; font-size: clamp(15px, 1.2vw, 19px); font-weight: 300; }
+.mmt-acoustix-case-study .mx-brand__facts dd { margin-top: 4px; font-size: clamp(15px, 1.2vw, 19px); font-weight: 400; }
 .mmt-acoustix-case-study .mx-ex { position: relative; display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 22px 20px; align-items: center; }
 .mmt-acoustix-case-study .mx-ex__plates, .mmt-acoustix-case-study .mx-ex__labels { display: contents; }
 .mmt-acoustix-case-study .mx-ex__room, .mmt-acoustix-case-study .mx-ex__profile, .mmt-acoustix-case-study .mx-ex__sect { display: none; }
@@ -117,7 +118,7 @@
 .mmt-acoustix-case-study .mx-env__panel + .mx-env__panel { margin-top: 28px; }
 .mmt-acoustix-case-study.mx--js .mx-env__panel + .mx-env__panel { margin-top: 0; }
 .mmt-acoustix-case-study .mx-env__panel[hidden] { display: none; }
-.mmt-acoustix-case-study .mx-env__space { font-size: clamp(22px, 2.2vw, 34px); font-weight: 300; letter-spacing: -.025em; line-height: 1.1; }
+.mmt-acoustix-case-study .mx-env__space { font-size: clamp(22px, 2.2vw, 34px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.025em; line-height: 1.1; }
 .mmt-acoustix-case-study .mx-env__panel dl { display: grid; gap: 16px; margin-top: 20px; }
 .mmt-acoustix-case-study .mx-env__panel dt { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
 .mmt-acoustix-case-study .mx-env__panel dd { margin-top: 4px; font-size: .95rem; color: var(--k5); max-width: 46ch; }
@@ -181,7 +182,7 @@
 .mmt-acoustix-case-study .mx-ui ul, .mmt-acoustix-case-study .mx-ui ol { display: grid; gap: 3px; margin-top: 6px; }
 .mmt-acoustix-case-study .mx-ui--edu ol { counter-reset: s; }
 .mmt-acoustix-case-study .mx-ui--edu li::before { counter-increment: s; content: counter(s) ". "; color: var(--k3); }
-.mmt-acoustix-case-study .mx-ui__t { margin-top: 6px; font-size: clamp(16px, 1.4vw, 22px); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; color: var(--k1); }
+.mmt-acoustix-case-study .mx-ui__t { margin-top: 6px; font-size: clamp(16px, 1.4vw, 22px); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; color: var(--k1); }
 .mmt-acoustix-case-study .mx-ui__s { margin-top: 6px; color: var(--k3); }
 .mmt-acoustix-case-study .mx-ui--land { background: var(--k1); color: var(--k4); border-color: var(--k1); }
 .mmt-acoustix-case-study .mx-ui--land .mx-ui__t { color: var(--k6); }
@@ -246,7 +247,7 @@
 .mmt-acoustix-case-study .mx-map__core { fill: var(--k0); }
 .mmt-acoustix-case-study .mx-map__prod { position: absolute; left: 0; bottom: -6%; width: 22%; aspect-ratio: 1; border: 1px solid var(--k5); background: var(--k6); }
 .mmt-acoustix-case-study .mx-glob__fig { display: grid; gap: 8px; }
-.mmt-acoustix-case-study .mx-glob__n { font-size: clamp(84px, 13vw, 200px); font-weight: 300; letter-spacing: -.06em; line-height: .86; }
+.mmt-acoustix-case-study .mx-glob__n { font-size: clamp(84px, 13vw, 200px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.06em; line-height: .86; }
 .mmt-acoustix-case-study .mx-glob__nl { font-size: .86rem; color: var(--k3); }
 .mmt-acoustix-case-study .mx-glob__out { display: grid; gap: 0; border-top: 1px solid var(--k1); }
 .mmt-acoustix-case-study .mx-glob__out li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--k5); font-size: clamp(16px, 1.2vw, 19px); letter-spacing: -.01em; }
@@ -256,16 +257,16 @@
 .mmt-acoustix-case-study .mx-close__stage { padding-top: var(--sy); }
 .mmt-acoustix-case-study .mx-close__voice { padding: 0 var(--pad) var(--sy); }
 .mmt-acoustix-case-study .mx-close__q { margin-top: 32px; max-width: 54ch; }
-.mmt-acoustix-case-study .mx-close__q p { font-size: clamp(19px, 1.9vw, 30px); font-weight: 300; letter-spacing: -.02em; line-height: 1.3; color: var(--k5); }
+.mmt-acoustix-case-study .mx-close__q p { font-size: clamp(19px, 1.9vw, 30px); font-weight: 400; letter-spacing: -.02em; line-height: 1.3; color: var(--k5); }
 .mmt-acoustix-case-study .mx-close__by { margin-top: 18px; font-size: .84rem; color: var(--k3); }
 .mmt-acoustix-case-study .mx-close__room { position: relative; height: min(78svh, 700px); min-height: 420px; background: var(--k5); color: var(--k1); overflow: hidden; }
 .mmt-acoustix-case-study .mx-close__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mmt-acoustix-case-study .mx-close__arch path { fill: none; stroke: var(--k4); stroke-width: 1.2; }
 .mmt-acoustix-case-study .mx-close__arch .mx-close__door { stroke: var(--k3); }
 .mmt-acoustix-case-study .mx-close__svg [data-mx-waves] path { fill: none; stroke: var(--k6); stroke-width: 1.2; }
-.mmt-acoustix-case-study .mx-close__end { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(40px, 9vh, 90px); font-size: clamp(30px, 5vw, 84px); font-weight: 300; letter-spacing: -.045em; line-height: 1; }
+.mmt-acoustix-case-study .mx-close__end { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(40px, 9vh, 90px); font-size: clamp(30px, 5vw, 84px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.045em; line-height: 1; }
 .mmt-acoustix-case-study .mx-close__nav { display: grid; grid-template-columns: 1fr; border-top: 1px solid rgba(255, 255, 255, .14); }
-.mmt-acoustix-case-study .mx-close__link { display: block; padding: 28px var(--pad); font-size: clamp(22px, 2.4vw, 38px); font-weight: 300; letter-spacing: -.025em; color: var(--k6); transition: background .4s var(--e); }
+.mmt-acoustix-case-study .mx-close__link { display: block; padding: 28px var(--pad); font-size: clamp(22px, 2.4vw, 38px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.025em; color: var(--k6); transition: background .4s var(--e); }
 .mmt-acoustix-case-study .mx-close__link + .mx-close__link { border-top: 1px solid rgba(255, 255, 255, .14); }
 .mmt-acoustix-case-study .mx-close__link span { display: block; font-size: .72rem; letter-spacing: .04em; color: var(--k3); margin-bottom: 6px; }
 .mmt-acoustix-case-study .mx-close__link:hover { background: var(--k2); }
@@ -273,7 +274,7 @@
 /* ================================================================ tablet (700–1023) */
 @media (min-width: 700px) and (max-width: 1023px) {
   .mmt-acoustix-case-study .mx-hero__stage { --screen: min(62svh, 72vw); }
-  .mmt-acoustix-case-study .mx-hero__h { font-size: clamp(56px, 8.4vw, 84px); }
+  .mmt-acoustix-case-study .mx-hero__h { font-size: clamp(56px, 8.4vw, 84px); font-weight: var(--ms-fw-display, 350); }
   .mmt-acoustix-case-study .mx-hero__meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mmt-acoustix-case-study .mx-ex { grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); gap: 28px 36px; }
   .mmt-acoustix-case-study .mx-chal__field { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 30px; }
@@ -305,7 +306,7 @@
   .mmt-acoustix-case-study .mx-hero__photo, .mmt-acoustix-case-study .mx-hero__shade, .mmt-acoustix-case-study .mx-hero__svg { height: 100%; }
   .mmt-acoustix-case-study .mx-hero__shade { background: rgba(8, 8, 8, .42); }
   .mmt-acoustix-case-study .mx-hero__copy { position: absolute; left: var(--pad); bottom: clamp(110px, 17vh, 170px); width: min(60vw, 960px); }
-  .mmt-acoustix-case-study .mx-hero__h { font-size: clamp(56px, min(6.4vw, 11.5vh), 118px); }
+  .mmt-acoustix-case-study .mx-hero__h { font-size: clamp(56px, min(6.4vw, 11.5vh), 118px); font-weight: var(--ms-fw-display, 350); }
   .mmt-acoustix-case-study .mx-hero__sub { font-size: clamp(16px, 1.2vw, 20px); max-width: 44ch; }
   .mmt-acoustix-case-study .mx-hero__meta { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(28px, 5vh, 48px); margin: 0; display: flex; gap: 36px; }
   .mmt-acoustix-case-study .mx-hero__pcap { bottom: auto; top: calc(var(--top) - 6px); }
@@ -334,7 +335,7 @@
   .mmt-acoustix-case-study .mx-chal__stage { grid-template-columns: minmax(0, 1fr); }
   .mmt-acoustix-case-study .mx-chal__field { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
   .mmt-acoustix-case-study.mx--desk .mx-chal__stage { height: 100vh; height: 100svh; min-height: 700px; align-content: space-between; padding-block: var(--top) 7vh; }
-  .mmt-acoustix-case-study.mx--desk .mx-chal__noise { display: block; position: absolute; left: -2vw; top: 38%; font-size: 18vw; font-weight: 300; letter-spacing: -.06em; line-height: 1; color: var(--k5); z-index: 0; pointer-events: none; white-space: nowrap; }
+  .mmt-acoustix-case-study.mx--desk .mx-chal__noise { display: block; position: absolute; left: -2vw; top: 38%; font-size: 18vw; font-weight: var(--ms-fw-display, 350); letter-spacing: -.06em; line-height: 1; color: var(--k5); z-index: 0; pointer-events: none; white-space: nowrap; }
   .mmt-acoustix-case-study .mx-lane { z-index: 1; }
 
   .mmt-acoustix-case-study .mx-strat__stage { grid-template-columns: minmax(0, 1fr); }
@@ -410,4 +411,20 @@
 .mmt-acoustix-case-study.mx--pre .mx-hero__copy, .mmt-acoustix-case-study.mx--pre .mx-hero__meta { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mmt-acoustix-case-study *, .mmt-acoustix-case-study *::before, .mmt-acoustix-case-study *::after { transition-duration: 0s !important; }
+}
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.mx-hero__h,
+.mx-strat__head .mx-h2,
+.mx-env__space,
+.mx-acq__head .mx-h2,
+.mx-close__voice .mx-h2,
+.mx-close__link { --ms-fw-display: 300; }
+
+
+/* phones: text that shrinks below ~24px reads better in Regular */
+@media (max-width: 760px) {
+  .mmt-acoustix-case-study .mx-env__space,
+  .mmt-acoustix-case-study .mx-close__link { font-weight: 400; }
 }

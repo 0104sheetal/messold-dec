@@ -1,3 +1,4 @@
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 /* Esme Crystals case study — "The Art of Every Detail".  Every selector is scoped to .esme-crystals-case-study (.esme-crystals-case-study).
    The CSS default of every scene is its composed final state (no JavaScript, reduced motion): GSAP timelines in
    main.js animate from the "before" states. .esme-crystals-case-study.es--live = GSAP running; .esme-crystals-case-study.es--desk = desktop pinned mode (>= 1024px).
@@ -31,7 +32,7 @@
 .esme-crystals-case-study .es-folio span { padding-right: .9em; border-right: 1px solid currentColor; }
 .esme-crystals-case-study .es-ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
 .esme-crystals-case-study .es-ln > span { display: block; }
-.esme-crystals-case-study .es-h2 { margin-top: 18px; font-size: var(--h2); font-weight: 300; letter-spacing: -.03em; line-height: 1.04; text-transform: uppercase; }
+.esme-crystals-case-study .es-h2 { margin-top: 18px; font-size: var(--h2); font-weight: var(--ms-fw-display, 350); letter-spacing: -.03em; line-height: 1.04; text-transform: uppercase; }
 .esme-crystals-case-study .es-p { margin-top: 20px; max-width: 46ch; font-size: clamp(15px, 1.05vw, 17px); color: var(--k2); }
 .esme-crystals-case-study .es-dark .es-p, .esme-crystals-case-study .es-chal .es-p, .esme-crystals-case-study .es-jour .es-p { color: var(--k4); }
 .esme-crystals-case-study .es-cap { font-size: .72rem; line-height: 1.45; color: var(--k3); max-width: 64ch; }
@@ -41,7 +42,7 @@
 
 /* ================================================================ 01 HERO */
 .esme-crystals-case-study .es-hero__stage { position: relative; display: grid; gap: 26px; padding: var(--top) var(--pad) var(--sy); overflow: hidden; isolation: isolate; }
-.esme-crystals-case-study .es-hero__h { margin-top: 14px; font-size: clamp(38px, 10.6vw, 72px); font-weight: 300; letter-spacing: -.04em; line-height: .98; text-transform: uppercase; }
+.esme-crystals-case-study .es-hero__h { margin-top: 14px; font-size: clamp(38px, 10.6vw, 72px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.04em; line-height: .98; text-transform: uppercase; }
 .esme-crystals-case-study .es-hero__sub { margin-top: 18px; max-width: 38ch; font-size: clamp(15px, 4vw, 18px); line-height: 1.45; color: var(--k4); }
 .esme-crystals-case-study .es-hero__meta { display: grid; gap: 6px; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: .78rem; color: var(--k4); }
 .esme-crystals-case-study .es-hero__meta li:first-child { color: var(--k6); }
@@ -68,7 +69,7 @@
 .esme-crystals-case-study .es-ex__item { flex: none; width: min(76vw, 420px); scroll-snap-align: start; }
 .esme-crystals-case-study .es-ex__plate { aspect-ratio: 1; background: var(--k6); border: 1px solid rgba(8, 8, 8, .08); overflow: hidden; }
 .esme-crystals-case-study .es-ex__plate img { object-fit: contain; }
-.esme-crystals-case-study .es-ex__item figcaption { display: grid; margin-top: 12px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 300; letter-spacing: -.01em; }
+.esme-crystals-case-study .es-ex__item figcaption { display: grid; margin-top: 12px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 400; letter-spacing: -.01em; }
 .esme-crystals-case-study .es-ex__item figcaption span { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--k3); }
 
 /* ================================================================ 03 THE CHALLENGE */
@@ -89,7 +90,7 @@
 .esme-crystals-case-study .es-ch { display: grid; border-top: 1px solid rgba(255, 255, 255, .14); }
 .esme-crystals-case-study .es-ch__i { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
 .esme-crystals-case-study .es-ch__n { grid-row: span 2; font-size: .74rem; color: var(--k3); padding-top: .4em; }
-.esme-crystals-case-study .es-ch__i h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 300; letter-spacing: -.015em; line-height: 1.2; }
+.esme-crystals-case-study .es-ch__i h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 400; letter-spacing: -.015em; line-height: 1.2; }
 .esme-crystals-case-study .es-ch__i p { margin-top: 8px; font-size: .92rem; color: var(--k4); max-width: 48ch; }
 
 /* ================================================================ 04 THE EXPERIENCE */
@@ -106,7 +107,7 @@
 .esme-crystals-case-study .es-exp__cap { font-size: .66rem; }
 .esme-crystals-case-study .es-xp { display: grid; border-top: 1px solid rgba(8, 8, 8, .14); }
 .esme-crystals-case-study .es-xp__i { padding: 18px 0; border-bottom: 1px solid rgba(8, 8, 8, .14); transition: opacity .5s var(--e); }
-.esme-crystals-case-study .es-xp__i h3 { font-size: clamp(18px, 1.5vw, 22px); font-weight: 300; letter-spacing: -.01em; line-height: 1.2; }
+.esme-crystals-case-study .es-xp__i h3 { font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
 .esme-crystals-case-study .es-xp__i p { margin-top: 6px; font-size: .9rem; color: var(--k2); max-width: 44ch; }
 
 /* ================================================================ 05 LIMITED EDITION */
@@ -115,7 +116,7 @@
 .esme-crystals-case-study .es-box { display: none; }
 .esme-crystals-case-study .es-lim__photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--k1); }
 .esme-crystals-case-study .es-lim__img { transform-origin: 50% 55%; }
-.esme-crystals-case-study .es-lim__title { position: absolute; left: 16px; right: 16px; bottom: 14px; display: grid; font-size: clamp(24px, 6vw, 40px); font-weight: 300; letter-spacing: -.025em; line-height: 1.05; color: var(--k6); }
+.esme-crystals-case-study .es-lim__title { position: absolute; left: 16px; right: 16px; bottom: 14px; display: grid; font-size: clamp(24px, 6vw, 40px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.025em; line-height: 1.05; color: var(--k6); }
 .esme-crystals-case-study .es-lim__title span { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .75); margin-bottom: 6px; }
 .esme-crystals-case-study .es-lim__title em { margin-top: 6px; font-size: .78rem; letter-spacing: 0; color: rgba(255, 255, 255, .8); }
 .esme-crystals-case-study .es-lp { position: relative; background: var(--k6); color: var(--k1); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7); }
@@ -127,13 +128,13 @@
 .esme-crystals-case-study .es-lp__tag { position: absolute; left: 12px; top: 12px; padding: 4px 9px; background: var(--k0); color: var(--k6); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; }
 .esme-crystals-case-study .es-lp__body { padding: 14px 14px 16px; display: grid; gap: 8px; }
 .esme-crystals-case-study .es-lp__k { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
-.esme-crystals-case-study .es-lp__name { font-size: 1.4rem; font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.esme-crystals-case-study .es-lp__name { font-size: 1.4rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
 .esme-crystals-case-study .es-lp__story { font-size: .74rem; color: var(--k3); padding: 10px; border: 1px dashed var(--k4); }
 .esme-crystals-case-study .es-lp__slots { display: flex; flex-wrap: wrap; gap: 6px; }
 .esme-crystals-case-study .es-lp__slots span { padding: 5px 9px; border: 1px solid var(--k4); border-radius: 999px; font-size: .64rem; color: var(--k2); }
 .esme-crystals-case-study .es-lp__cta { padding: 10px; background: var(--k1); color: var(--k6); text-align: center; font-size: .74rem; }
 .esme-crystals-case-study .es-drop { display: grid; border-top: 1px solid rgba(255, 255, 255, .14); }
-.esme-crystals-case-study .es-drop li { display: flex; gap: 1em; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: .96rem; font-weight: 300; transition: color .4s var(--e); }
+.esme-crystals-case-study .es-drop li { display: flex; gap: 1em; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: .96rem; font-weight: 400; transition: color .4s var(--e); }
 .esme-crystals-case-study .es-drop span { font-size: .7rem; color: var(--k3); padding-top: .3em; width: 2em; flex: none; }
 
 /* ================================================================ 06 THE GROWTH ENGINE */
@@ -164,7 +165,7 @@
 .esme-crystals-case-study .es-ge__list { display: grid; border-top: 1px solid rgba(8, 8, 8, .14); }
 .esme-crystals-case-study .es-ge__c { padding: 18px 0; border-bottom: 1px solid rgba(8, 8, 8, .14); transition: opacity .5s var(--e); }
 .esme-crystals-case-study .es-ge__stage { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--k3); }
-.esme-crystals-case-study .es-ge__c h3 { margin-top: 6px; font-size: clamp(19px, 1.6vw, 24px); font-weight: 300; letter-spacing: -.015em; line-height: 1.2; }
+.esme-crystals-case-study .es-ge__c h3 { margin-top: 6px; font-size: clamp(19px, 1.6vw, 24px); font-weight: 400; letter-spacing: -.015em; line-height: 1.2; }
 .esme-crystals-case-study .es-ge__c p:last-child { margin-top: 6px; font-size: .9rem; color: var(--k2); max-width: 46ch; }
 
 /* ================================================================ 07 THE CUSTOMER JOURNEY */
@@ -207,14 +208,14 @@
 .esme-crystals-case-study.es--js .es-jr__p { display: none; }
 .esme-crystals-case-study.es--js .es-jr__p.is-on { display: block; }
 .esme-crystals-case-study .es-jr__p ul { display: grid; border-top: 1px solid rgba(255, 255, 255, .14); }
-.esme-crystals-case-study .es-jr__p li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 1.02rem; font-weight: 300; }
+.esme-crystals-case-study .es-jr__p li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 1.02rem; font-weight: 400; }
 
 /* ================================================================ 08 THE RESULTS */
 .esme-crystals-case-study .es-res__stage { padding: var(--sy) var(--pad); display: grid; gap: 30px; overflow: hidden; }
 .esme-crystals-case-study .es-res__core { position: relative; display: grid; gap: 26px; }
 .esme-crystals-case-study .es-res__gem { position: relative; width: min(84vw, 440px); aspect-ratio: 1; justify-self: center; }
-.esme-crystals-case-study .es-res__v { font-size: clamp(76px, 25vw, 200px); font-weight: 300; letter-spacing: -.06em; line-height: .9; }
-.esme-crystals-case-study .es-res__v--b { font-size: clamp(34px, 9.4vw, 72px); letter-spacing: -.04em; }
+.esme-crystals-case-study .es-res__v { font-size: clamp(76px, 25vw, 200px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.06em; line-height: .9; }
+.esme-crystals-case-study .es-res__v--b { font-size: clamp(34px, 9.4vw, 72px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.04em; }
 .esme-crystals-case-study .es-res__l { margin-top: 10px; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--k4); }
 .esme-crystals-case-study .es-res__m--b { padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .16); }
 .esme-crystals-case-study .es-res__p { max-width: 58ch; font-size: clamp(15px, 1.1vw, 18px); color: var(--k4); }
@@ -222,7 +223,7 @@
 /* ================================================================ 09 CLIENT VOICE + NEXT */
 .esme-crystals-case-study .es-voice { padding: var(--sy) var(--pad); display: grid; gap: 34px; background: var(--k5); }
 .esme-crystals-case-study .es-voice__q { margin-top: 28px; }
-.esme-crystals-case-study .es-voice__q p:first-child { font-size: clamp(18px, 1.7vw, 25px); font-weight: 300; letter-spacing: -.015em; line-height: 1.42; max-width: 44ch; }
+.esme-crystals-case-study .es-voice__q p:first-child { font-size: clamp(18px, 1.7vw, 25px); font-weight: 400; letter-spacing: -.015em; line-height: 1.42; max-width: 44ch; }
 .esme-crystals-case-study .es-voice__by { margin-top: 20px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
 .esme-crystals-case-study .es-voice__img { width: min(100%, 420px); }
 .esme-crystals-case-study .es-voice__img img { aspect-ratio: 4 / 5; height: auto; }
@@ -233,7 +234,7 @@
 .esme-crystals-case-study .es-next__img { width: 100%; height: 100%; object-fit: contain; transform-origin: 38% 64%; }
 .esme-crystals-case-study .es-next__gem { inset: 0; width: 100%; height: 100%; z-index: 2; }
 .esme-crystals-case-study .es-next__copy { position: relative; z-index: 3; }
-.esme-crystals-case-study .es-next__t { margin-top: 14px; font-size: clamp(44px, min(12.4vw, 6.4vw + 20px), 118px); font-weight: 300; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }
+.esme-crystals-case-study .es-next__t { margin-top: 14px; font-size: clamp(44px, min(12.4vw, 6.4vw + 20px), 118px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }
 .esme-crystals-case-study .es-next__d { margin-top: 16px; max-width: 34ch; font-size: clamp(16px, 1.3vw, 20px); color: var(--k4); }
 .esme-crystals-case-study .es-next__a { display: inline-flex; gap: 12px; align-items: center; min-height: 52px; margin-top: 28px; padding: 14px 24px; border: 1px solid var(--k6); border-radius: 999px; font-size: .96rem; transition: background .4s var(--e), color .4s var(--e); }
 .esme-crystals-case-study .es-next__a:hover, .esme-crystals-case-study .es-next__a:focus-visible { background: var(--k6); color: var(--k0); }
@@ -253,9 +254,9 @@
   .esme-crystals-case-study .es-hero__copy { grid-row: 1; grid-column: 1; }
   .esme-crystals-case-study .es-hero__frame, .esme-crystals-case-study .es-hero__plate { grid-row: 1; grid-column: 2; }
   .esme-crystals-case-study .es-hero__plate { width: 38%; }
-  .esme-crystals-case-study .es-hero__h { font-size: clamp(38px, 6.6vw, 72px); }
-  .esme-crystals-case-study .es-res__v--b { font-size: clamp(30px, 5.2vw, 58px); }
-  .esme-crystals-case-study .es-next__t { font-size: clamp(40px, 5.6vw, 118px); }
+  .esme-crystals-case-study .es-hero__h { font-size: clamp(38px, 6.6vw, 72px); font-weight: var(--ms-fw-display, 350); }
+  .esme-crystals-case-study .es-res__v--b { font-size: clamp(30px, 5.2vw, 58px); font-weight: var(--ms-fw-display, 350); }
+  .esme-crystals-case-study .es-next__t { font-size: clamp(40px, 5.6vw, 118px); font-weight: var(--ms-fw-display, 350); }
   .esme-crystals-case-study .es-chal__stage { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); column-gap: 40px; align-items: start; }
   .esme-crystals-case-study .es-chal__head { grid-column: 1 / -1; }
   .esme-crystals-case-study .es-exp__stage, .esme-crystals-case-study .es-lim__stage, .esme-crystals-case-study .es-grow__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
@@ -281,7 +282,7 @@
   .esme-crystals-case-study .es-hero__stage { --fh: calc(100svh - var(--top) - 56px); --fw: calc(var(--fh) * .8); height: 100svh; min-height: 640px; grid-template-columns: minmax(0, 1fr) var(--fw); column-gap: clamp(36px, 5vw, 90px); padding-bottom: 56px; align-items: end; }
   .esme-crystals-case-study .es-hero__frame { height: var(--fh); width: var(--fw); max-height: none; aspect-ratio: auto; }
   .esme-crystals-case-study .es-hero__plate { width: calc(var(--fw) * .3); margin: 0 16px 16px 0; justify-self: start; margin-left: 16px; }
-  .esme-crystals-case-study .es-hero__h { font-size: clamp(44px, min(6vw, 10.4vh), 110px); }
+  .esme-crystals-case-study .es-hero__h { font-size: clamp(44px, min(6vw, 10.4vh), 110px); font-weight: var(--ms-fw-display, 350); }
   .esme-crystals-case-study .es-hero__sub { font-size: clamp(16px, 1.25vw, 20px); }
   .esme-crystals-case-study .es-hero__meta { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 28px; }
   .esme-crystals-case-study .es-hero__cue { display: block; position: absolute; left: var(--pad); top: calc(var(--top) - 8px); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); }
@@ -329,8 +330,8 @@
   .esme-crystals-case-study .es-res__gem { grid-column: 2; grid-row: 1 / span 2; width: min(56svh, 36vw); }
   .esme-crystals-case-study .es-res__m--a { grid-column: 1; grid-row: 1 / span 2; align-self: center; justify-self: end; text-align: right; }
   .esme-crystals-case-study .es-res__m--b { grid-column: 3; grid-row: 1 / span 2; align-self: center; border-top: 0; padding-top: 0; }
-  .esme-crystals-case-study .es-res__v { font-size: clamp(96px, min(11vw, 19vh), 210px); }
-  .esme-crystals-case-study .es-res__v--b { font-size: clamp(30px, min(3.5vw, 6vh), 58px); }
+  .esme-crystals-case-study .es-res__v { font-size: clamp(96px, min(11vw, 19vh), 210px); font-weight: var(--ms-fw-display, 350); }
+  .esme-crystals-case-study .es-res__v--b { font-size: clamp(30px, min(3.5vw, 6vh), 58px); font-weight: var(--ms-fw-display, 350); }
   .esme-crystals-case-study .es-res__p { justify-self: end; }
   /* voice + next */
   .esme-crystals-case-study .es-voice { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); column-gap: clamp(40px, 6vw, 120px); }
@@ -412,3 +413,15 @@
 @media (prefers-reduced-motion: reduce) {
   .esme-crystals-case-study *, .esme-crystals-case-study *::before, .esme-crystals-case-study *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.es-hero__h,
+.es-chal__head .es-h2,
+.es-lim__head .es-h2,
+.es-lim__title,
+.es-jour__head .es-h2,
+.es-res__head .es-h2,
+.es-res__v,
+.es-next__t { --ms-fw-display: 300; }
+

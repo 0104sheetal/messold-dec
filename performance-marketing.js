@@ -1,5 +1,5 @@
 /* =====================================================================
-   PM · Performance Marketing — v7 behaviour
+   PM · Performance Marketing — v10 behaviour
    ---------------------------------------------------------------------
    Two layers.
    1. CORE (vanilla JS, always on): growth-gap renderer, engine,
@@ -88,31 +88,37 @@
      eases from the previous block's tone to its own, so the change of
      tone travels up the screen with the content and never leaves text
      on a background of the same colour. */
-  var TONES = { light: [243, 241, 236], paper: [232, 230, 224], dark: [21, 21, 20], ink: [13, 13, 12] };
   function initTones() {
+    // Black-and-white theme. Sections keep pure black or white backgrounds,
+    // never a grey in between. In place of the old colour fade, each black
+    // section that follows a white one opens out: it enters as an inset,
+    // rounded black panel and widens to full bleed as it rises up the screen,
+    // like the hero canvas. Works without GSAP; reduced motion shows it full width.
     var blocks = $$('[data-pm-bg]');
     var list = [];
     blocks.forEach(function (el, i) {
       if (!i) return;
-      var from = TONES[blocks[i - 1].getAttribute('data-pm-bg')], to = TONES[el.getAttribute('data-pm-bg')];
-      if (!from || !to || from.join() === to.join()) return;
-      list.push({ el: el, from: from, to: to, last: -1 });
+      var prev = blocks[i - 1].getAttribute('data-pm-bg'), cur = el.getAttribute('data-pm-bg');
+      var isDark = function (t) { return t === 'dark' || t === 'ink'; };
+      if (isDark(cur) && !isDark(prev)) list.push({ el: el, last: -1 });
     });
     if (!list.length) return;
     page.classList.add('pm-tones');
     scrollFns.push(function () {
-      var vh = window.innerHeight;
+      var vh = window.innerHeight, vw = document.documentElement.clientWidth;
+      var gutter = Math.max(16, vw / 2 - 660, Math.min(64, vw * 0.05));  // same inset as the hero canvas
       list.forEach(function (b) {
         var t = b.el.getBoundingClientRect().top;
-        var p = reduced() ? 1 : clamp((vh - t) / (vh * 0.42), 0, 1);
-        p = 1 - Math.pow(1 - p, 2);
-        var k = Math.round(p * 100);
+        var p = reduced() ? 1 : clamp((vh - t) / (vh * 0.85), 0, 1);
+        p = smooth(p);
+        var k = Math.round(p * 200);
         if (k === b.last) return; b.last = k;
-        b.el.style.backgroundColor = 'rgb(' + b.from.map(function (c, j) { return Math.round(c + (b.to[j] - c) * p); }).join(',') + ')';
+        b.el.style.clipPath = k >= 200 ? '' : 'inset(0px ' + ((1 - p) * gutter).toFixed(1) + 'px round ' + ((1 - p) * 18).toFixed(1) + 'px)';
       });
     });
-    cleanups.push(function () { list.forEach(function (b) { b.el.style.backgroundColor = ''; }); });
+    cleanups.push(function () { list.forEach(function (b) { b.el.style.clipPath = ''; }); });
   }
+
 
   /* ------------------------------------------------------------------ */
   /* Rail                                                                */
@@ -498,6 +504,145 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Pointer-following label inside a block (pointer:fine only)          */
+  /* ------------------------------------------------------------------ */
+  function pill(host, text) {
+    if (!host) return null;
+    var el = document.createElement('span');
+    el.className = 'pm-follow'; el.setAttribute('aria-hidden', 'true'); el.textContent = text;
+    host.appendChild(el);
+    var x = 0, y = 0, cx = 0, cy = 0, raf = 0, act = false;
+    function draw() { el.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) translate(-50%,-50%)'; }
+    function tick() {
+      var k = reduced() ? 1 : 0.2;
+      cx += (x - cx) * k; cy += (y - cy) * k; draw();
+      raf = (act || Math.abs(x - cx) + Math.abs(y - cy) > 0.5) ? requestAnimationFrame(tick) : 0;
+    }
+    function pos(e) { var r = host.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; }
+    on(host, 'pointerenter', function (e) {
+      if (!fineQuery.matches || e.pointerType !== 'mouse') return;
+      pos(e); if (!act) { cx = x; cy = y; draw(); }
+      act = true; el.classList.add('pm-is-on'); if (!raf) raf = requestAnimationFrame(tick);
+    });
+    on(host, 'pointermove', function (e) { if (act) pos(e); });
+    on(host, 'pointerleave', function () { act = false; el.classList.remove('pm-is-on'); });
+    cleanups.push(function () { cancelAnimationFrame(raf); el.remove(); });
+    return el;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 06 · Case-study gallery                                             */
+  /* ------------------------------------------------------------------ */
+  // Desktop with motion: the gallery pins and the page scroll moves the
+  // track sideways (see the pinned block in initMotion: cs.st, cs.render).
+  // Everywhere else it is a native horizontal scroller with snap points,
+  // mouse drag, and previous / next buttons. Each card links to its case
+  // study; the counter and line show where you are.
+  var cs = { st: null, render: function () {}, mode: function () {} };
+  var cleanupsMotion = null;   // undoes the pinned gallery's rail change when the motion layer reverts
+  function initCs() {
+    var root = $('[data-pm-cs]'); if (!root) return;
+    var view = $('[data-pm-cs-viewport]', root), track = $('[data-pm-cs-track]', root);
+    var items = $$('[data-pm-cs-item]', root), cards = $$('[data-pm-cs-card]', root);
+    var num = $('[data-pm-cs-num]', root), prog = $('[data-pm-cs-prog]', root);
+    var prev = $('[data-pm-cs-prev]', root), next = $('[data-pm-cs-next]', root);
+    var last = items.length - 1, nCases = cards.length, idx = 0, dragged = false;
+    if (!view || !track || !items.length) return;
+
+    function render(p) {
+      p = clamp(p || 0, 0, 1);
+      idx = Math.round(p * last);
+      if (num) num.textContent = ('0' + (Math.min(idx, nCases - 1) + 1)).slice(-2);
+      if (prog) prog.style.setProperty('--pm-cs-p', Math.max(1 / items.length, p).toFixed(4));
+      if (prev) prev.disabled = p < 0.01;
+      if (next) next.disabled = p > 0.99;
+    }
+    function nativeP() { var m = view.scrollWidth - view.clientWidth; return m > 0 ? view.scrollLeft / m : 0; }
+    function go(i) {
+      i = clamp(i, 0, last);
+      if (motionOn() && cs.st) { var st = cs.st; scrollToY(st.start + (st.end - st.start) * i / last); return; }
+      view.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reduced() ? 'auto' : 'smooth' });
+    }
+    cs.render = render;
+    cs.mode = function () { view.scrollLeft = 0; if (!motionOn()) track.style.transform = ''; render(motionOn() && cs.st ? cs.st.progress : nativeP()); };
+
+    on(view, 'scroll', function () { if (!motionOn()) render(nativeP()); }, { passive: true });
+    on(prev, 'click', function () { go(idx - 1); });
+    on(next, 'click', function () { go(idx + 1); });
+    // keyboard focus on a card that is off to the side: bring it into the pinned view
+    on(track, 'focusin', function (e) {
+      if (!motionOn() || !cs.st) return;
+      var it = e.target.closest('[data-pm-cs-item]'); if (!it) return;
+      view.scrollLeft = 0; go(items.indexOf(it));
+    });
+    // mouse drag on the native scroller
+    var sx = 0, sl = 0, down = false;
+    on(view, 'pointerdown', function (e) {
+      if (motionOn() || e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; dragged = false; sx = e.clientX; sl = view.scrollLeft;
+    });
+    on(window, 'pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!dragged && Math.abs(dx) > 6) { dragged = true; view.classList.add('pm-is-drag'); }
+      if (dragged) view.scrollLeft = sl - dx;
+    });
+    on(window, 'pointerup', function () {
+      if (!down) return; down = false;
+      if (dragged) {
+        view.classList.remove('pm-is-drag');
+        // settle on the nearest card
+        var best = 0, d = Infinity;
+        items.forEach(function (it, k) { var dd = Math.abs(it.offsetLeft - items[0].offsetLeft - view.scrollLeft); if (dd < d) { d = dd; best = k; } });
+        go(best);
+      }
+    });
+    on(view, 'click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    on(view, 'dragstart', function (e) { e.preventDefault(); });
+    cards.forEach(function (c) { pill(c, 'View case study'); });
+    render(0);
+    cleanups.push(function () { track.style.transform = ''; view.classList.remove('pm-is-drag'); if (prog) prog.style.removeProperty('--pm-cs-p'); cs.render = cs.mode = function () {}; });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Counting figures (case-study cards + In numbers)                    */
+  /* ------------------------------------------------------------------ */
+  // The final figure is in the HTML, so it shows without JS. Figures
+  // already on screen at load, and every figure under reduced motion,
+  // stay as written; the rest count up once, the first time they're seen.
+  function initCounts() {
+    var els = $$('[data-pm-count]'); if (!els.length) return;
+    var rafs = [];
+    function num(el, v) {
+      if (el.getAttribute('data-pm-fmt') === 'in') return Math.round(v).toLocaleString('en-IN');
+      return v.toFixed(+(el.getAttribute('data-pm-dec') || 0));
+    }
+    function fmt(el, v) { return (el.getAttribute('data-pm-prefix') || '') + num(el, v) + (el.getAttribute('data-pm-suffix') || ''); }
+    function finish(el) { el.textContent = fmt(el, +el.getAttribute('data-pm-count')); }
+    function host(el) { return el.closest('.pm-proof__item, .pm-cs__card'); }
+    function run(el) {
+      var h = host(el); if (h) h.classList.add('pm-is-in');
+      if (reduced()) { finish(el); return; }
+      var end = +el.getAttribute('data-pm-count'), t0 = 0, dur = 1900;
+      rafs.push(requestAnimationFrame(function f(now) {
+        if (!t0) t0 = now;
+        var u = clamp((now - t0) / dur, 0, 1);
+        el.textContent = fmt(el, end * (1 - Math.pow(1 - u, 4)));
+        if (u < 1) rafs.push(requestAnimationFrame(f)); else finish(el);
+      }));
+    }
+    var o = io(function (es) { es.forEach(function (e) { if (e.isIntersecting) { o.unobserve(e.target); run(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var seen = r.top < window.innerHeight && r.bottom > 0 && r.left < window.innerWidth && r.right > 0;
+      if (reduced() || seen) { var h = host(el); if (h) h.classList.add('pm-is-in'); return; }
+      el.textContent = fmt(el, 0);
+      o.observe(el);
+    });
+    cleanups.push(function () { rafs.forEach(cancelAnimationFrame); els.forEach(finish); els.forEach(function (el) { var h = host(el); if (h) h.classList.remove('pm-is-in'); }); });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* MOTION LAYER (GSAP + ScrollTrigger)                                 */
   /* ------------------------------------------------------------------ */
   function initMotion() {
@@ -579,14 +724,20 @@
          two supporting creatives follow. Anything already on screen at
          load is left as it is. */
       var below = function (el) { var r = el.getBoundingClientRect(); return !(r.top < window.innerHeight * 0.9 && r.bottom > 0); };
-      var aeRoot = $('[data-pm-ae]');
-      if (aeRoot && below(aeRoot)) {
-        var aeMain = $('[data-pm-ae-main]', aeRoot), aeSide = $$('[data-pm-ae-side]', aeRoot);
-        var aeTl = gsap.timeline({ defaults: { ease: 'expo.out' }, scrollTrigger: { trigger: aeRoot, start: 'top 80%', once: true } });
-        aeTl.fromTo(aeMain, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, clearProps: 'clipPath' }, 0)
-          .fromTo($('.pm-ae__media', aeMain), { scale: 1.12 }, { scale: 1, duration: 2.2, clearProps: 'transform' }, 0)
-          .fromTo($('.pm-ae__type', aeMain), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.1, clearProps: 'opacity,transform' }, 0.6)
-          .fromTo(aeSide, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 1.3, stagger: 0.16, clearProps: 'opacity,transform' }, 0.35);
+      /* 06 · case studies: the cards unmask one after another */
+      var csRoot0 = $('[data-pm-cs]');
+      if (csRoot0 && below(csRoot0)) {
+        var csCards = $$('[data-pm-cs-item] > a', csRoot0);
+        gsap.timeline({ defaults: { ease: 'expo.out' }, scrollTrigger: { trigger: csRoot0, start: 'top 82%', once: true } })
+          .fromTo(csCards, { clipPath: 'inset(100% 0% 0% 0% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', duration: 1.4, stagger: 0.09, clearProps: 'clipPath' }, 0)
+          .fromTo($$('.pm-cs__media', csRoot0), { scale: 1.25 }, { scale: 1, duration: 2, stagger: 0.09, clearProps: 'scale' }, 0)
+          .fromTo($$('.pm-cs__top, .pm-cs__metric, .pm-cs__foot', csRoot0), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.03, clearProps: 'opacity,transform' }, 0.5)
+          .fromTo($('.pm-cs__bar', csRoot0), { opacity: 0 }, { opacity: 1, duration: 1, clearProps: 'opacity' }, 0.6);
+      }
+      /* In numbers: the lead figure rises in */
+      var proofLead = $('.pm-proof__item--lead .pm-proof__num');
+      if (proofLead && below(proofLead)) {
+        gsap.fromTo(proofLead, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: proofLead, start: 'top 88%', once: true } });
       }
 
       /* 08 · analytics report: settles in, metrics follow, the trend draws */
@@ -645,10 +796,32 @@
         });
         if (cx.mode) cx.mode();
       }
+      /* 06 · case studies: the gallery pins and the page scroll moves it sideways */
+      var csRoot = $('[data-pm-cs]'), csTrack = $('[data-pm-cs-track]'), csView = $('[data-pm-cs-viewport]');
+      if (csRoot && csTrack && csView) {
+        csView.scrollLeft = 0;
+        var csDist = function () { return Math.max(0, csTrack.scrollWidth - csView.clientWidth); };
+        var csTween = gsap.to(csTrack, { x: function () { return -csDist(); }, ease: 'none' });
+        cs.st = ST.create({
+          trigger: csRoot, pin: true, start: 'top top', end: function () { return '+=' + Math.round(csDist() * 1.15); },
+          animation: csTween, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: function (s) { cs.render(s.progress); },
+          // the fixed chapter rail would sit over the right-hand card while pinned
+          onToggle: function (s) { var r = $('[data-pm-rail]'); if (r) r.classList.toggle('pm-is-muted', s.isActive); }
+        });
+        // each photograph drifts against the movement
+        $$('.pm-cs__media', csRoot).forEach(function (m) {
+          gsap.fromTo(m, { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: m.closest('[data-pm-cs-item]'), containerAnimation: csTween, start: 'left right', end: 'right left', scrub: true } });
+        });
+        cs.mode();
+        cleanupsMotion = function () { var r = $('[data-pm-rail]'); if (r) r.classList.remove('pm-is-muted'); };
+      }
       ST.refresh();
       return function () {
         page.classList.remove('pm-motion');
-        engine.st = gg.st = cx.st = null;
+        engine.st = gg.st = cx.st = cs.st = null;
+        if (cs.mode) cs.mode();
+        if (cleanupsMotion) { cleanupsMotion(); cleanupsMotion = null; }
         gg.mode();
         if (cx.mode) cx.mode();
       };
@@ -678,7 +851,7 @@
       splitWords();
       initFades(); initTones(); initRail(); initVideo();
       initGG(); initEngine(); initCx();
-      initLens(); initTime(); initWhy(); initInds(); initFaq(); initMagnetic();
+      initLens(); initTime(); initWhy(); initInds(); initFaq(); initMagnetic(); initCs(); initCounts();
       if (hasGsap && !reduced()) initMotion();
       else if (hasGsap) initMotion();
       else page.classList.remove('pm-intro');
@@ -710,6 +883,31 @@
     destroy: destroy
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  /* GSAP loader. The page's own copies (assets/vendor/pm-gsap.min.js and
+     pm-ScrollTrigger.min.js) load first through the <script> tags. If they are
+     missing on the server, try the site's shared copies, then the same version
+     (3.15.1) from the jsDelivr CDN that other Messold pages already use. Without
+     this, a missing file silently switched off every scroll animation. */
+  var GSAP_SOURCES = [
+    ['assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js'],
+    ['https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js', 'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js']
+  ];
+  function loadScript(src, done) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    s.onload = function () { done(true); }; s.onerror = function () { s.remove(); done(false); };
+    document.head.appendChild(s);
+  }
+  function ensureGsap(cb, i) {
+    i = i || 0;
+    if (window.gsap && window.ScrollTrigger) { cb(); return; }
+    var set = GSAP_SOURCES[i]; if (!set) { cb(); return; }
+    var need = (window.gsap ? [] : [set[0]]).concat(window.ScrollTrigger ? [] : [set[1]]);
+    var left = need.length;
+    need.forEach(function (src) { loadScript(src, function () { if (--left === 0) ensureGsap(cb, i + 1); }); });
+  }
+  function boot() { ensureGsap(function () { hasGsap = !!(window.gsap && window.ScrollTrigger); init(); }); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
 })();

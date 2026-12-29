@@ -1,3 +1,4 @@
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 /* Rock Your Baby — Messold case study. "Fashion in Motion. Commerce in Focus."
    Every rule is scoped to .rock-your-baby-case-study (expanded by tools/gen.py). Interface palette: #080808 #111111 #242424 #777777 #B5B5B5 #E9E9E9 #FFFFFF.
    Photography and storefront captures keep their own colour.
@@ -22,15 +23,15 @@
 .rock-your-baby-case-study em { font-style: normal; }
 
 /* ---------------------------------------------------------------- type */
-.rock-your-baby-case-study .ryb-h1 { font-size: clamp(2.7rem, 6.6vw, 7.2rem); font-weight: 300; line-height: .96; letter-spacing: -.05em; color: var(--k6); }
-.rock-your-baby-case-study .ryb-h2 { font-size: clamp(2rem, 4.1vw, 4.1rem); font-weight: 300; line-height: 1.02; letter-spacing: -.04em; max-width: 16ch; color: var(--fg); }
+.rock-your-baby-case-study .ryb-h1 { font-size: clamp(2.7rem, 6.6vw, 7.2rem); font-weight: var(--ms-fw-display, 350); line-height: .96; letter-spacing: -.05em; color: var(--k6); }
+.rock-your-baby-case-study .ryb-h2 { font-size: clamp(2rem, 4.1vw, 4.1rem); font-weight: var(--ms-fw-display, 350); line-height: 1.02; letter-spacing: -.04em; max-width: 16ch; color: var(--fg); }
 .rock-your-baby-case-study .ryb-h3 { font-size: clamp(1.02rem, 1.2vw, 1.24rem); font-weight: 400; line-height: 1.3; letter-spacing: -.012em; color: var(--fg); }
-.rock-your-baby-case-study .ryb-lead { font-size: clamp(1.02rem, 1.25vw, 1.25rem); font-weight: 300; line-height: 1.5; color: var(--fg2); max-width: 44ch; }
-.rock-your-baby-case-study .ryb-body { font-size: clamp(.92rem, .96vw, 1rem); font-weight: 300; line-height: 1.6; color: var(--fg2); }
+.rock-your-baby-case-study .ryb-lead { font-size: clamp(1.02rem, 1.25vw, 1.25rem); font-weight: 400; line-height: 1.5; color: var(--fg2); max-width: 44ch; }
+.rock-your-baby-case-study .ryb-body { font-size: clamp(.92rem, .96vw, 1rem); font-weight: 400; line-height: 1.6; color: var(--fg2); }
 .rock-your-baby-case-study .ryb-label { font-size: .7rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--fg2); display: flex; gap: 1em; align-items: center; margin-bottom: clamp(18px, 2vw, 28px); }
 .rock-your-baby-case-study .ryb-label > span { color: var(--fg); }
 .rock-your-baby-case-study .ryb-label > span::after { content: ''; display: inline-block; width: 32px; height: 1px; background: currentColor; margin-left: 1em; vertical-align: middle; opacity: .45; }
-.rock-your-baby-case-study .ryb-cap { font-size: .74rem; font-weight: 300; line-height: 1.5; color: var(--k3); margin-top: 14px; max-width: 64ch; }
+.rock-your-baby-case-study .ryb-cap { font-size: .74rem; font-weight: 400; line-height: 1.5; color: var(--k3); margin-top: 14px; max-width: 64ch; }
 .rock-your-baby-case-study .ryb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .rock-your-baby-case-study .ryb-chips li { font-size: .72rem; line-height: 1.3; font-weight: 400; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); max-width: 100%; }
 
@@ -120,7 +121,7 @@
 .rock-your-baby-case-study .ryb-mail { padding: 1em; display: flex; flex-direction: column; gap: .8em; }
 .rock-your-baby-case-study .ryb-mail__hd { display: flex; justify-content: space-between; font-size: .85em; color: var(--k3); border-bottom: 1px solid var(--k5); padding-bottom: .6em; }
 .rock-your-baby-case-study .ryb-mail__hd b { color: var(--k1); letter-spacing: .08em; text-transform: uppercase; font-size: .9em; }
-.rock-your-baby-case-study .ryb-mail__t { font-size: 1.5em; line-height: 1.1; letter-spacing: -.02em; font-weight: 300; }
+.rock-your-baby-case-study .ryb-mail__t { font-size: 1.5em; line-height: 1.1; letter-spacing: -.02em; font-weight: 400; }
 .rock-your-baby-case-study .ryb-mail__imgs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5em; }
 .rock-your-baby-case-study .ryb-mail__imgs img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--k5); border-radius: 6px; padding: .4em; }
 .rock-your-baby-case-study .ryb-mail__cta { align-self: flex-start; background: var(--k1); color: var(--k6); padding: .55em 1.1em; border-radius: 99px; font-size: .9em; }
@@ -144,7 +145,7 @@
 .rock-your-baby-case-study .ryb-hero__lead { color: var(--k4); margin-top: clamp(18px, 2vw, 28px); }
 .rock-your-baby-case-study .ryb-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--k2); padding-top: 18px; }
 .rock-your-baby-case-study .ryb-meta dt { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); margin-bottom: 6px; }
-.rock-your-baby-case-study .ryb-meta dd { font-size: .9rem; font-weight: 300; line-height: 1.4; color: var(--k5); }
+.rock-your-baby-case-study .ryb-meta dd { font-size: .9rem; font-weight: 400; line-height: 1.4; color: var(--k5); }
 .rock-your-baby-case-study.ryb--motion .ryb-hero__label, .rock-your-baby-case-study.ryb--motion .ryb-hero__lead, .rock-your-baby-case-study.ryb--motion .ryb-meta > div, .rock-your-baby-case-study.ryb--motion .ryb-hero__slate { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 1s var(--e), transform 1.2s var(--e); }
 .rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-hero__label { opacity: 1; transform: none; }
 .rock-your-baby-case-study.ryb--motion .ryb-hero.is-in .ryb-hero__lead { opacity: 1; transform: none; transition-delay: .35s; }
@@ -170,8 +171,8 @@
   .rock-your-baby-case-study .ryb-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: min(64vw, 900px); }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
-  .rock-your-baby-case-study .ryb-h1 { font-size: clamp(2.7rem, 5.6vw, 6rem); }
-  .rock-your-baby-case-study.ryb--pin .ryb-h2 { font-size: clamp(1.9rem, 3.4vw, 3.3rem); }
+  .rock-your-baby-case-study .ryb-h1 { font-size: clamp(2.7rem, 5.6vw, 6rem); font-weight: var(--ms-fw-display, 350); }
+  .rock-your-baby-case-study.ryb--pin .ryb-h2 { font-size: clamp(1.9rem, 3.4vw, 3.3rem); font-weight: var(--ms-fw-display, 350); }
   .rock-your-baby-case-study.ryb--pin .ryb-st__it, .rock-your-baby-case-study.ryb--pin .ryb-sf__step, .rock-your-baby-case-study.ryb--pin .ryb-rt__m, .rock-your-baby-case-study.ryb--pin .ryb-tk__it { padding-block: 10px; }
   .rock-your-baby-case-study.ryb--pin .ryb-label { margin-bottom: 14px; }
   .rock-your-baby-case-study .ryb-meta { margin-top: 22px; }
@@ -198,10 +199,10 @@
 .rock-your-baby-case-study .ryb-ch__list { margin-top: clamp(48px, 7vw, 110px); }
 .rock-your-baby-case-study .ryb-ch__row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px clamp(16px, 3vw, 48px); padding: clamp(24px, 3.4vw, 44px) 0; align-items: end; }
 .rock-your-baby-case-study .ryb-ch__row::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--k2); transform-origin: 0 50%; }
-.rock-your-baby-case-study .ryb-ch__n { display: block; overflow: hidden; font-size: clamp(3.6rem, 11vw, 10.5rem); font-weight: 300; line-height: .82; letter-spacing: -.06em; color: var(--k6); padding-top: .04em; }
+.rock-your-baby-case-study .ryb-ch__n { display: block; overflow: hidden; font-size: clamp(3.6rem, 11vw, 10.5rem); font-weight: var(--ms-fw-display, 350); line-height: .82; letter-spacing: -.06em; color: var(--k6); padding-top: .04em; }
 .rock-your-baby-case-study .ryb-ch__n > span { display: block; }
-.rock-your-baby-case-study .ryb-ch__t { font-size: clamp(1.35rem, 2.3vw, 2.3rem); font-weight: 300; line-height: 1.1; letter-spacing: -.03em; color: var(--k6); }
-.rock-your-baby-case-study .ryb-ch__d { grid-column: 1 / -1; font-size: clamp(.94rem, 1vw, 1.04rem); font-weight: 300; line-height: 1.6; color: var(--k4); max-width: 46ch; }
+.rock-your-baby-case-study .ryb-ch__t { font-size: clamp(1.35rem, 2.3vw, 2.3rem); font-weight: var(--ms-fw-display, 350); line-height: 1.1; letter-spacing: -.03em; color: var(--k6); }
+.rock-your-baby-case-study .ryb-ch__d { grid-column: 1 / -1; font-size: clamp(.94rem, 1vw, 1.04rem); font-weight: 400; line-height: 1.6; color: var(--k4); max-width: 46ch; }
 @media (min-width: 1024px) {
   .rock-your-baby-case-study .ryb-ch__row { grid-template-columns: minmax(0, 3.2fr) minmax(0, 4.4fr) minmax(0, 4.4fr); }
   .rock-your-baby-case-study .ryb-ch__d { grid-column: auto; }
@@ -261,7 +262,7 @@
 .rock-your-baby-case-study .ryb-sf__size { position: absolute; left: -3%; right: -3%; top: 26%; height: 52%; border: 2px solid var(--k1); border-radius: 8px; opacity: 0; }
 .rock-your-baby-case-study .ryb-sf__fit { position: absolute; right: 1%; top: 34%; width: 25%; padding: 1.2em; background: var(--k6); border-radius: 10px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); opacity: 0; color: var(--k1); }
 .rock-your-baby-case-study .ryb-sf__fit p { font-size: .8em; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
-.rock-your-baby-case-study .ryb-sf__fit b { display: block; font-size: 1.35em; line-height: 1.15; margin: .4em 0 .6em; font-weight: 300; }
+.rock-your-baby-case-study .ryb-sf__fit b { display: block; font-size: 1.35em; line-height: 1.15; margin: .4em 0 .6em; font-weight: 400; }
 .rock-your-baby-case-study .ryb-sf__fit span { display: block; font-size: .8em; color: var(--k3); margin-top: 1em; }
 .rock-your-baby-case-study .ryb-sf__pair { position: absolute; right: 2%; top: 6%; width: 22%; background: var(--k6); border-radius: 10px; overflow: hidden; padding: 2%; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); }
 .rock-your-baby-case-study .ryb-sf__like { position: absolute; left: 20%; bottom: 3%; width: 44%; background: var(--k6); border-radius: 10px; overflow: hidden; padding: 1.4%; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); }
@@ -272,7 +273,7 @@
 .rock-your-baby-case-study .ryb-sf__phone .ryb-phone__scr { border-radius: 2.8cqw; }
 .rock-your-baby-case-study .ryb-sf__phone img { width: 100%; height: auto; }
 .rock-your-baby-case-study .ryb-sf__co { position: absolute; right: 31%; top: 22%; width: 27%; padding: 1.2em; background: var(--k6); border-radius: 10px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(181, 181, 181, .7); opacity: 0; color: var(--k1); }
-.rock-your-baby-case-study .ryb-sf__cot { font-size: 1.3em; font-weight: 300; margin-bottom: .6em; }
+.rock-your-baby-case-study .ryb-sf__cot { font-size: 1.3em; font-weight: 400; margin-bottom: .6em; }
 .rock-your-baby-case-study .ryb-sf__cos { border-top: 1px solid var(--k5); padding: .6em 0; font-size: .8em; color: var(--k3); }
 .rock-your-baby-case-study .ryb-sf__co > b { display: block; text-align: center; background: var(--k1); color: var(--k6); border-radius: 99px; padding: .6em; font-size: .9em; margin-top: .4em; }
 .rock-your-baby-case-study .ryb-sf__ord { display: flex; gap: .5em; margin-top: .8em; }
@@ -284,9 +285,9 @@
 
 /* ================================================================ 06 ACQUISITION — campaign image planes */
 .rock-your-baby-case-study .ryb-aq__ch { margin-top: clamp(22px, 2.6vw, 34px); padding-top: 18px; border-top: 1px solid var(--k2); transition: opacity .6s var(--e); }
-.rock-your-baby-case-study .ryb-aq__ch .ryb-h3 span { color: var(--k3); font-weight: 300; margin-left: .4em; }
+.rock-your-baby-case-study .ryb-aq__ch .ryb-h3 span { color: var(--k3); font-weight: 400; margin-left: .4em; }
 .rock-your-baby-case-study .ryb-aq__ch .ryb-body { margin-top: 8px; max-width: 46ch; }
-.rock-your-baby-case-study .ryb-aq__arrive { margin-top: 24px; font-size: .95rem; font-weight: 300; color: var(--k6); display: flex; align-items: center; gap: 14px; transition: opacity .6s var(--e); }
+.rock-your-baby-case-study .ryb-aq__arrive { margin-top: 24px; font-size: .95rem; font-weight: 400; color: var(--k6); display: flex; align-items: center; gap: 14px; transition: opacity .6s var(--e); }
 .rock-your-baby-case-study .ryb-aq__arrive i { flex: none; width: 36px; height: 1px; background: var(--k6); transform-origin: 0 50%; transition: transform .8s var(--e); }
 .rock-your-baby-case-study.ryb--pin .ryb-aq__ch:not(.is-on) { opacity: .32; }
 .rock-your-baby-case-study.ryb--pin .ryb-aq:not(.is-arrived) .ryb-aq__arrive { opacity: .32; }
@@ -322,7 +323,7 @@
 .rock-your-baby-case-study .ryb-rt__list { margin-top: clamp(22px, 3vw, 34px); }
 .rock-your-baby-case-study .ryb-rt__box { aspect-ratio: 1 / .98; perspective: 1400px; }
 .rock-your-baby-case-study .ryb-rt__when { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.rock-your-baby-case-study .ryb-rt__when span { position: absolute; left: 0; top: 50%; width: 46%; transform: translate3d(0, -50%, 0); font-size: 8.6cqw; font-weight: 300; letter-spacing: -.05em; line-height: .98; color: var(--k1); opacity: 0; transform-origin: 0 50%; }
+.rock-your-baby-case-study .ryb-rt__when span { position: absolute; left: 0; top: 50%; width: 46%; transform: translate3d(0, -50%, 0); font-size: 8.6cqw; font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: .98; color: var(--k1); opacity: 0; transform-origin: 0 50%; }
 .rock-your-baby-case-study .ryb-rt__when span:first-child { opacity: 1; }
 .rock-your-baby-case-study .ryb-rt__phone { position: absolute; left: 70%; top: 50%; width: 40%; aspect-ratio: 9 / 18.6; margin: calc(-40% * 18.6 / 9 / 2) 0 0 -20%; transform: rotateY(-8deg) rotateX(4deg); border-radius: 6cqw; }
 .rock-your-baby-case-study .ryb-rt__phone .ryb-phone__scr { border-radius: 4.6cqw; }
@@ -337,7 +338,7 @@
 .rock-your-baby-case-study .ryb-ok { text-align: center; padding: 1em 0 1.2em; border-bottom: 1px solid var(--k5); }
 .rock-your-baby-case-study .ryb-ok i { display: block; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--k1); margin: 0 auto .8em; position: relative; }
 .rock-your-baby-case-study .ryb-ok i::after { content: ''; position: absolute; left: 36%; top: 26%; width: 26%; height: 40%; border: solid var(--k6); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.rock-your-baby-case-study .ryb-ok b { display: block; font-size: 1.5em; font-weight: 300; letter-spacing: -.02em; }
+.rock-your-baby-case-study .ryb-ok b { display: block; font-size: 1.5em; font-weight: 400; letter-spacing: -.02em; }
 .rock-your-baby-case-study .ryb-ok span { display: block; font-size: .85em; color: var(--k3); margin-top: .2em; }
 .rock-your-baby-case-study .ryb-ord { display: flex; align-items: center; gap: .8em; font-size: .9em; }
 .rock-your-baby-case-study .ryb-ord img { width: 3.4em; height: 3.4em; object-fit: contain; background: var(--k5); border-radius: .4em; padding: .2em; flex: none; }
@@ -375,12 +376,12 @@
 .rock-your-baby-case-study .ryb-tc__tags { display: flex; flex-wrap: wrap; gap: .5em; }
 .rock-your-baby-case-study .ryb-tc__tags span { font-size: .85em; color: var(--k5); border: 1px solid var(--k3); border-radius: 99px; padding: .3em .8em; }
 .rock-your-baby-case-study .ryb-tc--card { width: 24%; background: var(--k2); border: 1px solid var(--k3); border-radius: 8px; padding: .9em 1em; color: var(--k5); box-shadow: 0 30px 40px -20px rgba(0, 0, 0, .7); }
-.rock-your-baby-case-study .ryb-tc--card b { display: block; font-size: 1.3em; font-weight: 300; color: var(--k6); }
+.rock-your-baby-case-study .ryb-tc--card b { display: block; font-size: 1.3em; font-weight: 400; color: var(--k6); }
 .rock-your-baby-case-study .ryb-tc--card span { display: block; font-size: .8em; color: var(--k4); margin-top: .3em; }
 .rock-your-baby-case-study .ryb-tc--meta { transform: translate(-50%, -50%) translate3d(-36cqw, -13cqw, 70px); }
 .rock-your-baby-case-study .ryb-tc--google { transform: translate(-50%, -50%) translate3d(-36cqw, 10cqw, 70px); }
 .rock-your-baby-case-study .ryb-tc--mail { transform: translate(-50%, -50%) translate3d(36cqw, -3cqw, 70px); }
-.rock-your-baby-case-study .ryb-tw { position: absolute; transform-origin: 50% 100%; font-size: 4.4em; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--k6); white-space: nowrap; transform: translate(-50%, -100%) rotateZ(32deg) translateZ(110px) rotateX(-90deg); }
+.rock-your-baby-case-study .ryb-tw { position: absolute; transform-origin: 50% 100%; font-size: 4.4em; font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: 1; color: var(--k6); white-space: nowrap; transform: translate(-50%, -100%) rotateZ(32deg) translateZ(110px) rotateX(-90deg); }
 .rock-your-baby-case-study .ryb-tw--acq { left: 14%; top: 34%; }
 .rock-your-baby-case-study .ryb-tw--conv { left: 52%; top: 26%; }
 .rock-your-baby-case-study .ryb-tw--ret { left: 86%; top: 40%; }
@@ -397,7 +398,7 @@
 .rock-your-baby-case-study .ryb-q { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); margin-top: clamp(80px, 11vw, 160px); padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--k1); align-items: start; }
 .rock-your-baby-case-study .ryb-q__img { overflow: hidden; max-width: 340px; }
 .rock-your-baby-case-study .ryb-q__img img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.6s var(--e); }
-.rock-your-baby-case-study .ryb-q__text { font-size: clamp(1.4rem, 2.5vw, 2.45rem); font-weight: 300; line-height: 1.28; letter-spacing: -.025em; color: var(--k1); max-width: 34ch; }
+.rock-your-baby-case-study .ryb-q__text { font-size: clamp(1.4rem, 2.5vw, 2.45rem); font-weight: var(--ms-fw-display, 350); line-height: 1.28; letter-spacing: -.025em; color: var(--k1); max-width: 34ch; }
 .rock-your-baby-case-study .ryb-qw { transition: color .45s ease; }
 .rock-your-baby-case-study.ryb--motion .ryb-qw { color: var(--k4); }
 .rock-your-baby-case-study.ryb--motion .ryb-qw.is-on { color: var(--k1); }
@@ -421,10 +422,10 @@
 .rock-your-baby-case-study .ryb-nx__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform-origin: 50% 60%; }
 .rock-your-baby-case-study .ryb-nx__copy { padding-block: 0 clamp(44px, 8vh, 90px); z-index: 2; }
 .rock-your-baby-case-study .ryb-nx__label { color: var(--k4); }
-.rock-your-baby-case-study .ryb-nx__h { font-size: clamp(3.2rem, 12vw, 12.5rem); font-weight: 300; line-height: .9; letter-spacing: -.06em; display: flex; }
+.rock-your-baby-case-study .ryb-nx__h { font-size: clamp(3.2rem, 12vw, 12.5rem); font-weight: var(--ms-fw-display, 350); line-height: .9; letter-spacing: -.06em; display: flex; }
 .rock-your-baby-case-study .ryb-nx__c { display: inline-block; overflow: hidden; padding-bottom: .06em; }
 .rock-your-baby-case-study .ryb-nx__c > span { display: inline-block; }
-.rock-your-baby-case-study .ryb-nx__sub { margin-top: 14px; font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 300; color: var(--k5); }
+.rock-your-baby-case-study .ryb-nx__sub { margin-top: 14px; font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 400; color: var(--k5); }
 .rock-your-baby-case-study .ryb-nx__link { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; font-size: .95rem; font-weight: 400; text-decoration: none; color: var(--k6); padding: 8px 0; }
 .rock-your-baby-case-study .ryb-nx__link i { width: 44px; height: 1px; background: currentColor; transition: width .5s var(--e); }
 .rock-your-baby-case-study .ryb-nx__link:hover i, .rock-your-baby-case-study .ryb-nx__link:focus-visible i { width: 72px; }
@@ -461,11 +462,29 @@
   .rock-your-baby-case-study .ryb-tk__box { aspect-ratio: 1 / 1.05; }
   .rock-your-baby-case-study .ryb-tk__world { font-size: 2.2cqw; }
   .rock-your-baby-case-study .ryb-tw { font-size: 3.6em; }
-  .rock-your-baby-case-study .ryb-ch__n { font-size: clamp(3.4rem, 19vw, 5.6rem); }
-  .rock-your-baby-case-study .ryb-nx__h { font-size: clamp(2.9rem, 15vw, 5rem); }
+  .rock-your-baby-case-study .ryb-ch__n { font-size: clamp(3.4rem, 19vw, 5.6rem); font-weight: var(--ms-fw-display, 350); }
+  .rock-your-baby-case-study .ryb-nx__h { font-size: clamp(2.9rem, 15vw, 5rem); font-weight: var(--ms-fw-display, 350); }
 }
 
 /* ---------------------------------------------------------------- reduced motion: composed stills, no transitions */
 @media (prefers-reduced-motion: reduce) {
   .rock-your-baby-case-study *, .rock-your-baby-case-study *::before, .rock-your-baby-case-study *::after { transition-duration: 0s !important; animation: none !important; }
+}
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.ryb-h1,
+.ryb-ch__head .ryb-h2,
+.ryb-ch__n,
+.ryb-ch__t,
+.ryb-aq__copy .ryb-h2,
+.ryb-tk__copy .ryb-h2,
+.ryb-nx__h,
+.ryb-tw { --ms-fw-display: 300; }
+
+
+/* phones: text that shrinks below ~24px reads better in Regular */
+@media (max-width: 760px) {
+  .rock-your-baby-case-study .ryb-ch__t,
+  .rock-your-baby-case-study .ryb-q__text { font-weight: 400; }
 }

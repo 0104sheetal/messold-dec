@@ -1,3 +1,4 @@
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 /* Ritualistic case study — "A Brand, Recomposed."  Every selector is scoped to .ritualistic-case-study (.ritualistic-case-study).
    The CSS default of every scene is its composed, final state (no JavaScript, reduced motion). GSAP timelines in
    main.js animate from the "before" states. .ritualistic-case-study.rx--live = GSAP running; .ritualistic-case-study.rx--desk = desktop (pinned) mode. */
@@ -31,7 +32,7 @@
 .ritualistic-case-study .rx-bar { display: flex; align-items: center; gap: .4em; padding: .7em .9em; border-bottom: 1px solid rgba(8, 8, 8, .08); font-size: .78em; color: var(--k3); background: var(--k6); }
 .ritualistic-case-study .rx-bar i { width: .55em; height: .55em; border-radius: 50%; background: var(--k5); }
 .ritualistic-case-study .rx-bar span { margin: 0 auto; padding: .15em 1.4em; border-radius: 99px; background: var(--k5); color: var(--k3); }
-.ritualistic-case-study h2 { font-weight: 300; }
+.ritualistic-case-study h2 { font-weight: 400; }
 
 /* ---------------------------------------------------------------- chapter index (desktop) */
 .ritualistic-case-study .rx-index { position: fixed; left: 50%; transform: translateX(-50%); bottom: 20px; z-index: 40; display: none; align-items: center; gap: 12px;
@@ -66,9 +67,9 @@
 .ritualistic-case-study .rx-open__copy { position: absolute; left: var(--pad); right: var(--pad); top: 50%; transform: translateY(-46%); color: var(--k6); pointer-events: none; }
 .ritualistic-case-study .rx-open__kicker { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .72); margin-bottom: clamp(18px, 3vh, 34px); }
 .ritualistic-case-study .rx-open__kicker span { margin: 0 .5em; opacity: .5; }
-.ritualistic-case-study .rx-open__h { font-size: clamp(3.1rem, 10.6vw, 12.6rem); font-weight: 300; line-height: .86; letter-spacing: -.05em; text-transform: uppercase; }
+.ritualistic-case-study .rx-open__h { font-size: clamp(3.1rem, 10.6vw, 12.6rem); font-weight: var(--ms-fw-display, 350); line-height: .86; letter-spacing: -.05em; text-transform: uppercase; }
 .ritualistic-case-study .rx-open__h .rx-ln:nth-child(2) { padding-left: 16vw; }
-.ritualistic-case-study .rx-open__sub { max-width: 31ch; margin: clamp(22px, 4vh, 44px) 0 0 16vw; font-size: clamp(1rem, 1.3vw, 1.28rem); font-weight: 300; line-height: 1.45; color: rgba(255, 255, 255, .86); }
+.ritualistic-case-study .rx-open__sub { max-width: 31ch; margin: clamp(22px, 4vh, 44px) 0 0 16vw; font-size: clamp(1rem, 1.3vw, 1.28rem); font-weight: 400; line-height: 1.45; color: rgba(255, 255, 255, .86); }
 .ritualistic-case-study .rx-open__cap { position: absolute; left: var(--pad); bottom: 96px; max-width: 34ch; font-size: .74rem; line-height: 1.5; color: var(--k3); opacity: 0; visibility: hidden; }
 .ritualistic-case-study .rx-open__meta { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
   padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .18); color: var(--k6); }
@@ -89,7 +90,7 @@
 .ritualistic-case-study .rx-fb__img { width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(8, 8, 8, .22)); }
 .ritualistic-case-study .rx-obj__gl.is-live .rx-fb { opacity: 0; }
 .ritualistic-case-study .rx-obj__copy { position: absolute; left: var(--pad); top: max(110px, 15vh); width: min(34vw, 470px); z-index: 4; }
-.ritualistic-case-study .rx-obj__h { margin-top: clamp(18px, 3vh, 30px); font-size: clamp(2rem, 3.5vw, 3.8rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-obj__h { margin-top: clamp(18px, 3vh, 30px); font-size: clamp(2rem, 3.5vw, 3.8rem); font-weight: var(--ms-fw-display, 350); line-height: 1.02; letter-spacing: -.035em; }
 .ritualistic-case-study .rx-obj__a, .ritualistic-case-study .rx-obj__b { display: block; }
 .ritualistic-case-study .rx-obj__b { margin-top: .12em; }
 .ritualistic-case-study .rx-obj__p { margin-top: clamp(18px, 3vh, 28px); max-width: 38ch; font-size: .95rem; line-height: 1.6; color: var(--k3); }
@@ -123,10 +124,10 @@
 /* ================================================================ 03 THE BREAKPOINT */
 .ritualistic-case-study .rx-br__stage { position: relative; height: 100vh; min-height: 660px; overflow: hidden; }
 .ritualistic-case-study .rx-br__copy { position: absolute; left: var(--pad); top: max(108px, 14vh); width: min(29vw, 420px); z-index: 3; }
-.ritualistic-case-study .rx-br__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.4vw, 3.7rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-br__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.4vw, 3.7rem); font-weight: var(--ms-fw-display, 350); line-height: 1.02; letter-spacing: -.035em; }
 .ritualistic-case-study .rx-br__ch { margin-top: clamp(22px, 4vh, 40px); display: grid; gap: 18px; }
 .ritualistic-case-study .rx-ch { display: grid; grid-template-columns: 3.4rem 1fr; column-gap: 8px; }
-.ritualistic-case-study .rx-ch__n { grid-row: span 2; font-size: 2.2rem; font-weight: 300; line-height: 1; letter-spacing: -.04em; color: var(--k4); }
+.ritualistic-case-study .rx-ch__n { grid-row: span 2; font-size: 2.2rem; font-weight: var(--ms-fw-display, 350); line-height: 1; letter-spacing: -.04em; color: var(--k4); }
 .ritualistic-case-study .rx-ch__t { font-size: 1rem; line-height: 1.3; color: var(--k1); }
 .ritualistic-case-study .rx-ch__d { margin-top: 6px; font-size: .84rem; line-height: 1.55; color: var(--k3); }
 .ritualistic-case-study.rx--desk .rx-br__ch { position: relative; display: block; min-height: 150px; }
@@ -178,7 +179,7 @@
 .ritualistic-case-study .rx-eco__stage { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
 .ritualistic-case-study .rx-eco__copy { position: absolute; left: var(--pad); top: max(112px, 15vh); width: min(27vw, 390px); z-index: 3; }
 .ritualistic-case-study .rx-eco__copy .rx-label { color: var(--k4); }
-.ritualistic-case-study .rx-eco__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.3vw, 3.6rem); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-eco__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.3vw, 3.6rem); font-weight: var(--ms-fw-display, 350); line-height: 1.02; letter-spacing: -.035em; }
 .ritualistic-case-study .rx-eco__p { margin-top: 18px; font-size: .9rem; line-height: 1.6; color: var(--k4); }
 .ritualistic-case-study .rx-eco__ws { margin-top: clamp(18px, 3vh, 30px); border-top: 1px solid rgba(255, 255, 255, .12); }
 .ritualistic-case-study .rx-ws { display: grid; grid-template-columns: 2.2rem 1fr; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: var(--k6); }
@@ -238,8 +239,8 @@
 /* ================================================================ 05 RETENTION */
 .ritualistic-case-study .rx-ret__stage { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
 .ritualistic-case-study .rx-ret__copy { position: absolute; left: var(--pad); top: max(112px, 15vh); width: min(29vw, 420px); z-index: 3; }
-.ritualistic-case-study .rx-ret__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.3vw, 3.6rem); line-height: 1.02; letter-spacing: -.035em; }
-.ritualistic-case-study .rx-ret__fig { display: flex; align-items: baseline; gap: .25em; margin-top: clamp(20px, 4vh, 40px); font-size: clamp(2.8rem, 5.6vw, 6.2rem); font-weight: 300; line-height: .95; letter-spacing: -.05em; }
+.ritualistic-case-study .rx-ret__h { margin-top: clamp(16px, 2.6vh, 26px); font-size: clamp(2rem, 3.3vw, 3.6rem); font-weight: var(--ms-fw-display, 350); line-height: 1.02; letter-spacing: -.035em; }
+.ritualistic-case-study .rx-ret__fig { display: flex; align-items: baseline; gap: .25em; margin-top: clamp(20px, 4vh, 40px); font-size: clamp(2.8rem, 5.6vw, 6.2rem); font-weight: var(--ms-fw-display, 350); line-height: .95; letter-spacing: -.05em; }
 .ritualistic-case-study .rx-ret__fig i { font-size: .5em; color: var(--k3); }
 .ritualistic-case-study .rx-ret__a { color: var(--k4); }
 .ritualistic-case-study .rx-ret__k { margin-top: 8px; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--k3); }
@@ -303,14 +304,14 @@
 .ritualistic-case-study .rx-rev__stage { position: relative; height: 100vh; min-height: 700px; overflow: hidden; }
 .ritualistic-case-study .rx-rev__head { position: absolute; left: var(--pad); top: max(108px, 13vh); }
 .ritualistic-case-study .rx-rev__h { margin-top: 10px; font-size: .95rem; letter-spacing: 0; color: var(--k3); }
-.ritualistic-case-study .rx-big { font-size: clamp(3.4rem, 9vw, 10.5rem); font-weight: 300; line-height: .88; letter-spacing: -.055em; white-space: nowrap; }
-.ritualistic-case-study .rx-big--x { font-size: clamp(5rem, 17vw, 19rem); letter-spacing: -.07em; }
-.ritualistic-case-study .rx-mid { font-size: clamp(2.2rem, 4.4vw, 4.8rem); font-weight: 300; line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
+.ritualistic-case-study .rx-big { font-size: clamp(3.4rem, 9vw, 10.5rem); font-weight: var(--ms-fw-display, 350); line-height: .88; letter-spacing: -.055em; white-space: nowrap; }
+.ritualistic-case-study .rx-big--x { font-size: clamp(5rem, 17vw, 19rem); font-weight: var(--ms-fw-display, 350); letter-spacing: -.07em; }
+.ritualistic-case-study .rx-mid { font-size: clamp(2.2rem, 4.4vw, 4.8rem); font-weight: var(--ms-fw-display, 350); line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
 .ritualistic-case-study .rx-big span, .ritualistic-case-study .rx-mid span { display: inline-block; }
 .ritualistic-case-study .rx-rev__k { margin-top: 10px; font-size: .7rem; line-height: 1.45; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
 .ritualistic-case-study .rx-rev__from, .ritualistic-case-study .rx-rev__to, .ritualistic-case-study .rx-rev__x, .ritualistic-case-study .rx-m { position: absolute; will-change: transform; transform-origin: 50% 50%; }
 .ritualistic-case-study .rx-rev__from { left: var(--pad); top: 27vh; }
-.ritualistic-case-study .rx-rev__from .rx-big { font-size: clamp(1.8rem, 2.6vw, 2.8rem); letter-spacing: -.03em; color: var(--k3); }
+.ritualistic-case-study .rx-rev__from .rx-big { font-size: clamp(1.8rem, 2.6vw, 2.8rem); font-weight: var(--ms-fw-display, 350); letter-spacing: -.03em; color: var(--k3); }
 .ritualistic-case-study .rx-rev__to { left: var(--pad); top: 36vh; }
 .ritualistic-case-study .rx-rev__x { right: var(--pad); top: 21vh; text-align: right; }
 .ritualistic-case-study .rx-m--roas { right: 30vw; top: 57vh; }
@@ -338,10 +339,10 @@
 .ritualistic-case-study .rx-estrip--4 { left: calc(400cqw / 7); } .ritualistic-case-study .rx-estrip--4 img { left: calc(-400cqw / 7); }
 .ritualistic-case-study .rx-estrip--5 { left: calc(500cqw / 7); } .ritualistic-case-study .rx-estrip--5 img { left: calc(-500cqw / 7); }
 .ritualistic-case-study .rx-estrip--6 { left: calc(600cqw / 7); width: calc(100cqw / 7); } .ritualistic-case-study .rx-estrip--6 img { left: calc(-600cqw / 7); }
-.ritualistic-case-study .rx-end__h { position: relative; margin-top: clamp(36px, 6vh, 72px); font-size: clamp(2.4rem, 6vw, 6.8rem); line-height: .96; letter-spacing: -.045em; max-width: 19ch; }
+.ritualistic-case-study .rx-end__h { position: relative; margin-top: clamp(36px, 6vh, 72px); font-size: clamp(2.4rem, 6vw, 6.8rem); font-weight: var(--ms-fw-display, 350); line-height: .96; letter-spacing: -.045em; max-width: 19ch; }
 .ritualistic-case-study .rx-end__h .rx-ln:nth-child(2) { padding-left: .9em; }
 .ritualistic-case-study .rx-voice { padding: clamp(60px, 12vh, 140px) var(--pad) clamp(90px, 16vh, 180px); max-width: 1320px; }
-.ritualistic-case-study .rx-voice__q { font-size: clamp(1.5rem, 3vw, 3.1rem); font-weight: 300; line-height: 1.2; letter-spacing: -.025em; }
+.ritualistic-case-study .rx-voice__q { font-size: clamp(1.5rem, 3vw, 3.1rem); font-weight: var(--ms-fw-display, 350); line-height: 1.2; letter-spacing: -.025em; }
 .ritualistic-case-study .rx-vw { transition: color .5s var(--e); }
 .ritualistic-case-study.rx--live .rx-vw { color: var(--k2); }
 .ritualistic-case-study.rx--live .rx-vw.is-on { color: var(--k6); }
@@ -353,7 +354,7 @@
 .ritualistic-case-study .rx-next__link { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) min(32vw, 460px); grid-template-rows: auto auto auto 1fr; column-gap: 5vw;
   padding: clamp(80px, 14vh, 160px) var(--pad) clamp(60px, 10vh, 120px); color: var(--k6); border-top: 1px solid rgba(255, 255, 255, .08); }
 .ritualistic-case-study .rx-next__k { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--k3); }
-.ritualistic-case-study .rx-next__name { margin-top: 14px; font-size: clamp(3.6rem, 12vw, 14rem); font-weight: 300; line-height: .88; letter-spacing: -.06em; }
+.ritualistic-case-study .rx-next__name { margin-top: 14px; font-size: clamp(3.6rem, 12vw, 14rem); font-weight: var(--ms-fw-display, 350); line-height: .88; letter-spacing: -.06em; }
 .ritualistic-case-study .rx-next__sub { margin-top: 18px; font-size: .95rem; color: var(--k4); }
 .ritualistic-case-study .rx-next__go { align-self: end; margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; font-size: .9rem; }
 .ritualistic-case-study .rx-next__go i { width: 46px; height: 1px; background: currentColor; position: relative; transition: width .5s var(--e); }
@@ -401,9 +402,9 @@
   .ritualistic-case-study .rx-rev__from { margin-bottom: -30px; }
   .ritualistic-case-study .rx-bars { width: 100%; height: 120px; }
   .ritualistic-case-study .rx-bars__note { margin-top: -34px; }
-  .ritualistic-case-study .rx-big { font-size: clamp(3rem, 13vw, 6rem); }
-  .ritualistic-case-study .rx-big--x { font-size: clamp(5rem, 30vw, 12rem); }
-  .ritualistic-case-study .rx-mid { font-size: clamp(2.4rem, 10vw, 4.4rem); }
+  .ritualistic-case-study .rx-big { font-size: clamp(3rem, 13vw, 6rem); font-weight: var(--ms-fw-display, 350); }
+  .ritualistic-case-study .rx-big--x { font-size: clamp(5rem, 30vw, 12rem); font-weight: var(--ms-fw-display, 350); }
+  .ritualistic-case-study .rx-mid { font-size: clamp(2.4rem, 10vw, 4.4rem); font-weight: var(--ms-fw-display, 350); }
   .ritualistic-case-study .rx-m--aov { align-self: flex-end; text-align: right; }
   /* 07 / 08 */
   .ritualistic-case-study .rx-end__art { width: 100%; aspect-ratio: 16 / 11; }
@@ -414,7 +415,7 @@
   .ritualistic-case-study .rx-next__media { grid-column: 1; grid-row: auto; margin-top: 34px; max-width: 520px; }
 }
 @media (max-width: 767px) {
-  .ritualistic-case-study .rx-open__h { font-size: clamp(2.4rem, 12.6vw, 5.2rem); line-height: .92; }
+  .ritualistic-case-study .rx-open__h { font-size: clamp(2.4rem, 12.6vw, 5.2rem); font-weight: var(--ms-fw-display, 350); line-height: .92; }
   .ritualistic-case-study .rx-open__h .rx-ln:nth-child(2) { padding-left: 0; }
   .ritualistic-case-study .rx-open__copy { top: 40%; }
   .ritualistic-case-study .rx-open__sub { margin-left: 0; font-size: 1rem; max-width: 28ch; }
@@ -479,10 +480,10 @@
   .ritualistic-case-study .rx-ret__steps { display: none; }
 }
 @media (max-height: 800px) and (min-width: 1024px) {
-  .ritualistic-case-study .rx-obj__h, .ritualistic-case-study .rx-br__h, .ritualistic-case-study .rx-eco__h, .ritualistic-case-study .rx-ret__h { font-size: clamp(1.8rem, 2.9vw, 3rem); }
+  .ritualistic-case-study .rx-obj__h, .ritualistic-case-study .rx-br__h, .ritualistic-case-study .rx-eco__h, .ritualistic-case-study .rx-ret__h { font-size: clamp(1.8rem, 2.9vw, 3rem); font-weight: var(--ms-fw-display, 350); }
   .ritualistic-case-study .rx-obj__copy, .ritualistic-case-study .rx-br__copy, .ritualistic-case-study .rx-eco__copy, .ritualistic-case-study .rx-ret__copy { top: 100px; }
   .ritualistic-case-study .rx-ws { padding: 6px 0; }
-  .ritualistic-case-study .rx-ret__fig { font-size: clamp(2.4rem, 4.4vw, 4.6rem); margin-top: 16px; }
+  .ritualistic-case-study .rx-ret__fig { font-size: clamp(2.4rem, 4.4vw, 4.6rem); font-weight: var(--ms-fw-display, 350); margin-top: 16px; }
   .ritualistic-case-study .rx-ret__p2 { display: none; }
   .ritualistic-case-study .rx-ch__d { font-size: .8rem; }
 }
@@ -492,3 +493,12 @@
 @media (min-width: 1024px) {
   .ritualistic-case-study:not(.rx--desk) .rx-ws p { display: none; }
 }
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.rx-open__h,
+.rx-eco__h,
+.rx-end__h,
+.rx-voice__q,
+.rx-next__name { --ms-fw-display: 300; }
+

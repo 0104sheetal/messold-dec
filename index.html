@@ -19,12 +19,13 @@
     />
     <link
       rel="preload"
-      href="assets/fonts/GeneralSans-Light.woff2"
+      href="assets/fonts/GeneralSans-Variable.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cursor-btn.css" />
     <!-- ===== END HOMEPAGE HEAD ===== -->
     <style>
       /* page wrapper for this standalone file only; your site's own body styles take over when embedded */
@@ -34,7 +35,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-ms-cursor="dot">
     <!-- (your site header goes here) -->
 
     <!-- ===== HOMEPAGE START: copy from here to HOMEPAGE END into your site, between the header and footer ===== -->
@@ -57,6 +58,7 @@
         })(document);
       </script>
       <script src="header.js" data-page="home" defer></script>
+      
       <div class="home-opening">
         <section
           class="home-hero"
@@ -147,17 +149,12 @@
                 </p>
                 <div class="home-hero__ctas">
                   <a
-                    class="home-btn home-btn--light"
+                    class="ms-interaction-btn-split"
                     href="work.html"
                     target="_blank"
-                    ><span>Explore Our Work</span
-                    ><svg
-                      class="home-arrow"
-                      viewBox="0 0 20 20"
-                      aria-hidden="true"
-                    >
-                      <path d="M3 10h13M11 5l5 5-5 5" /></svg
-                  ></a>
+                    style="--ms-ix-fg: #fbfaf8; --ms-ix-bg: #0d0d0c"
+                    >Explore Our Work</a
+                  >
                   <a class="home-hero__talk" href="contact.html" target="_blank"
                     ><span>Start a Conversation</span
                     ><svg
@@ -535,7 +532,8 @@
               <figure class="home-proj__media">
                 <a
                   class="home-proj__clip"
-                  href="#"
+                  href="rb-organics.html" 
+                  target="_blank"
                   tabindex="-1"
                   aria-hidden="true"
                   ><span class="home-proj__img"
@@ -596,7 +594,7 @@
                 </p>
                 <a
                   class="home-proj__link"
-                  href="#"
+                  href="rb-organics.html" target="_blank"
                   data-home-meta
                   style="--m: 4"
                   ><span
@@ -1744,17 +1742,16 @@
               ></span
             >
           </h2>
-          <div class="home-closing__aside" data-home-reveal>
+          <div class="home-closing__aside" data-home-reveal data-ms-contact-cta>
             <p class="home-closing__copy">
               Tell us where your brand is today and where you want it to go.
             </p>
             <a
-              class="home-btn home-btn--light"
+              class="ms-interaction-btn-split"
               href="contact.html" target="_blank"
-              ><span>Start a Conversation</span
-              ><svg class="home-arrow" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M3 10h13M11 5l5 5-5 5" /></svg
-            ></a>
+              style="--ms-ix-fg: #fbfaf8; --ms-ix-bg: #0d0d0c"
+              >Start a Conversation</a
+            >
           </div>
         </div>
       </section>
@@ -1799,5 +1796,6 @@
 
     <!-- (your site footer goes here) -->
     <script src="footer.js" defer></script>
+    <script src="cursor-btn.js" defer></script>
   </body>
 </html>

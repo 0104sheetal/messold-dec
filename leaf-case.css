@@ -15,8 +15,7 @@
    .leaf-case / .leaf-case-*; nothing global is styled.
    ===================================================================== */
 
-@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 
 .leaf-case {
   --font-editorial: "General Sans", "Geist", "Inter", -apple-system, sans-serif;
@@ -61,15 +60,15 @@
 }
 .leaf-case :where(h1, h2, h3, p, ul, ol, li, dl, dt, dd, figure) { margin: 0; padding: 0; }
 .leaf-case :where(ul, ol) { list-style: none; }
-.leaf-case :where(h1, h2, h3) { font-weight: 300; }
+.leaf-case :where(h1, h2, h3) { font-weight: 400; }
 .leaf-case :where(img) { display: block; max-width: 100%; height: auto; }
 .leaf-case :where(a) { color: inherit; text-decoration: none; }
 .leaf-case :where(a, button, [tabindex]):focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 .leaf-case-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .leaf-case-k { font-size: var(--lc-fs-label); letter-spacing: .14em; text-transform: uppercase; color: var(--lc-mute); line-height: 1.5; margin-bottom: 18px; }
-.leaf-case-h1 { font-size: var(--lc-fs-h1); line-height: 1.08; letter-spacing: -.025em; }
-.leaf-case :where(h2) { font-size: var(--lc-fs-h2); line-height: 1.12; letter-spacing: -.02em; }
+.leaf-case-h1 { font-size: var(--lc-fs-h1); font-weight: var(--ms-fw-display, 350); line-height: 1.08; letter-spacing: -.025em; }
+.leaf-case :where(h2) { font-size: var(--lc-fs-h2); font-weight: var(--ms-fw-display, 350); line-height: 1.12; letter-spacing: -.02em; }
 .leaf-case :where(h3) { font-size: var(--lc-fs-h3); line-height: 1.25; letter-spacing: -.01em; }
 .leaf-case-cap { font-size: var(--lc-fs-label); letter-spacing: .1em; text-transform: uppercase; color: var(--lc-mute); line-height: 1.6; padding-top: 10px; }
 .leaf-case-note { font-size: 12px; line-height: 1.55; color: var(--lc-mute); max-width: 62ch; }
@@ -132,7 +131,7 @@
 .leaf-case-bar h3 { margin-bottom: 8px; }
 .leaf-case-bar p:last-child, .leaf-case-princ p:last-child, .leaf-case-step p:last-child, .leaf-case-layer p:last-child, .leaf-case-cap-i p { font-size: var(--lc-fs-small); line-height: 1.55; color: var(--lc-mute); }
 .leaf-case-bar__n, .leaf-case-princ__n, .leaf-case-step__n, .leaf-case-layer__n { font-size: var(--lc-fs-label); letter-spacing: .14em; color: var(--lc-mute); margin-bottom: 8px; }
-.leaf-case-chal__end { margin-top: 48px; font-size: var(--lc-fs-h2); font-weight: 300; line-height: 1.15; letter-spacing: -.02em; }
+.leaf-case-chal__end { margin-top: 48px; font-size: var(--lc-fs-h2); font-weight: var(--ms-fw-display, 350); line-height: 1.15; letter-spacing: -.02em; }
 
 /* 03 conversion */
 .leaf-case-princs { display: grid; gap: 24px; margin-top: 36px; }
@@ -151,7 +150,7 @@
 .leaf-case-case[data-lc-case="buds"] .leaf-case-case__ph--open { opacity: 0; transform: scale(1.04); }
 .leaf-case-case[data-lc-case="buds"] .leaf-case-case__ph--buds { opacity: 1; transform: none; }
 .leaf-case-case[data-lc-case="buds"] .leaf-case-case__ph--closed { opacity: 0; }
-.leaf-case-case__name { font-size: var(--lc-fs-h3); font-weight: 300; margin-bottom: 14px; }
+.leaf-case-case__name { font-size: var(--lc-fs-h3); font-weight: 400; margin-bottom: 14px; }
 .leaf-case-case__ctl { display: inline-flex; border: 1px solid var(--lc-line-2); border-radius: 999px; padding: 3px; }
 .leaf-case-case__ctl button { font: inherit; font-size: var(--lc-fs-small); color: var(--lc-fg); background: none; border: 0; border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; transition: background-color .35s ease, color .35s ease; }
 .leaf-case-case__ctl button[aria-pressed="true"] { background: var(--lc-black); color: var(--lc-white); }
@@ -205,7 +204,7 @@
 .leaf-case-cap-i h3 { margin-bottom: 4px; }
 
 /* 07 growth */
-.leaf-case-grow__fig { font-size: var(--lc-fs-num); font-weight: 300; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.leaf-case-grow__fig { font-size: var(--lc-fs-num); font-weight: var(--ms-fw-display, 350); line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .leaf-case-grow__fy { margin-top: 12px; font-size: var(--lc-fs-small); color: var(--lc-mute); letter-spacing: .04em; }
 .leaf-case-grow__sum { display: grid; gap: 4px; margin-top: 26px; font-size: var(--lc-fs-small); color: var(--lc-mute); }
 .leaf-case-grow__sum b { font-weight: 400; color: var(--lc-fg); margin-right: 8px; }
@@ -238,20 +237,20 @@
 .leaf-case-jy { display: grid; gap: 18px; }
 .leaf-case-jy__fig .leaf-case-crop { aspect-ratio: 4 / 3; }
 .leaf-case-jy__fy { font-size: var(--lc-fs-label); letter-spacing: .14em; text-transform: uppercase; color: var(--lc-mute); margin-bottom: 8px; }
-.leaf-case-jy h3 { font-size: var(--lc-fs-h2); line-height: 1.12; letter-spacing: -.02em; }
+.leaf-case-jy h3 { font-size: var(--lc-fs-h2); font-weight: var(--ms-fw-display, 350); line-height: 1.12; letter-spacing: -.02em; }
 .leaf-case-jy__did { margin-top: 10px; color: var(--lc-mute); max-width: 46ch; }
 .leaf-case-jy__nums { display: flex; gap: 28px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--lc-line); }
 .leaf-case-jy__nums dt { font-size: var(--lc-fs-label); letter-spacing: .14em; text-transform: uppercase; color: var(--lc-mute); }
-.leaf-case-jy__nums dd { font-size: 18px; font-weight: 300; font-variant-numeric: tabular-nums; }
+.leaf-case-jy__nums dd { font-size: 18px; font-weight: 400; font-variant-numeric: tabular-nums; }
 
 /* 10 closing */
 .leaf-case-close__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.leaf-case-close__h { font-size: var(--lc-fs-h1); line-height: 1.08; letter-spacing: -.025em; }
+.leaf-case-close__h { font-size: var(--lc-fs-h1); font-weight: var(--ms-fw-display, 350); line-height: 1.08; letter-spacing: -.025em; }
 .leaf-case-close__prod { width: min(78%, 420px); justify-self: end; }
 .leaf-case-close__prod .leaf-case-prod__img { transform: rotate(var(--lc-cr, -10deg)); transition: transform 1.4s var(--lc-ease); }
 .leaf-case-close__prod.is-in .leaf-case-prod__img { --lc-cr: 0deg; }
 .leaf-case-close__wave { height: 90px; margin-top: -40px; }
-.leaf-case-close__num { font-size: var(--lc-fs-num); font-weight: 300; line-height: 1; letter-spacing: -.035em; }
+.leaf-case-close__num { font-size: var(--lc-fs-num); font-weight: var(--ms-fw-display, 350); line-height: 1; letter-spacing: -.035em; }
 .leaf-case-close__sub { margin-top: 12px; font-size: var(--lc-fs-small); color: var(--lc-mute); }
 .leaf-case-close__mk { display: flex; gap: 0; margin-top: 22px; font-size: var(--lc-fs-small); letter-spacing: .14em; text-transform: uppercase; }
 .leaf-case-close__mk li + li::before { content: ""; display: inline-block; width: 26px; height: 1px; background: var(--lc-grey); vertical-align: middle; margin: 0 14px; }
@@ -263,7 +262,7 @@
 .leaf-case-next__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 1.2s var(--lc-ease); }
 .leaf-case-next__link:hover .leaf-case-next__img img { transform: scale(1.03); }
 .leaf-case-next__k { font-size: var(--lc-fs-label); letter-spacing: .14em; text-transform: uppercase; color: var(--lc-mute); }
-.leaf-case-next__name { font-size: var(--lc-fs-h2); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.leaf-case-next__name { font-size: var(--lc-fs-h2); font-weight: var(--ms-fw-display, 350); letter-spacing: -.02em; line-height: 1.1; }
 .leaf-case-next__cta, .leaf-case-next__all { display: inline-flex; align-items: center; gap: 10px; font-size: var(--lc-fs-small); margin-top: 8px; }
 .leaf-case-next svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .4s var(--lc-ease); }
 .leaf-case-next a:hover svg { transform: translateX(4px); }
@@ -513,3 +512,8 @@
 @media (prefers-reduced-motion: reduce) {
   .leaf-case *, .leaf-case *::before, .leaf-case *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transition-delay: 0s !important; animation-delay: 0s !important; }
 }
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.leaf-case-jour__head { --ms-fw-display: 300; }
+

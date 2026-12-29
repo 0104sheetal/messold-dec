@@ -1,3 +1,4 @@
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 /* KimTrue case study — "The Formula of Growth".  Every selector is scoped to .kimtrue-case-study (.kimtrue-case-study).
    The CSS default of every scene is its composed final state (no JavaScript, reduced motion); GSAP timelines in main.js
    animate from the "before" states.  .kimtrue-case-study.kt--live = GSAP running; .kimtrue-case-study.kt--desk = desktop (pinned) mode. */
@@ -26,7 +27,7 @@
 .kimtrue-case-study .kt-label span { font-variant-numeric: tabular-nums; color: inherit; padding: .2em .55em; border: 1px solid currentColor; border-radius: 99px; line-height: 1; letter-spacing: .08em; }
 .kimtrue-case-study .kt-ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
 .kimtrue-case-study .kt-ln > span { display: block; }
-.kimtrue-case-study h2 { font-size: var(--h2); font-weight: 300; letter-spacing: -.035em; line-height: 1.02; }
+.kimtrue-case-study h2 { font-size: var(--h2); font-weight: var(--ms-fw-display, 350); letter-spacing: -.035em; line-height: 1.02; }
 .kimtrue-case-study .kt-k { font-size: .74em; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
 .kimtrue-case-study .kt-sk { display: block; height: .5em; border-radius: 99px; background: currentColor; opacity: .1; margin-top: .55em; width: 92%; }
 .kimtrue-case-study .kt-sk + .kt-sk { width: 64%; }
@@ -69,7 +70,7 @@
   background: linear-gradient(180deg, rgba(233, 233, 233, .55), rgba(233, 233, 233, 0) 30%, rgba(233, 233, 233, 0) 62%, rgba(233, 233, 233, .7)); }
 .kimtrue-case-study .kt-open__k { position: absolute; left: var(--pad); top: clamp(92px, 13vh, 128px); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--k2); }
 .kimtrue-case-study .kt-open__k span { color: var(--k3); margin: 0 .5em; }
-.kimtrue-case-study .kt-open__h { position: absolute; inset: 0; pointer-events: none; font-size: clamp(42px, 6.3vw, 112px); font-weight: 300; letter-spacing: -.045em; line-height: .98; color: var(--k1); }
+.kimtrue-case-study .kt-open__h { position: absolute; inset: 0; pointer-events: none; font-size: clamp(42px, 6.3vw, 112px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.045em; line-height: .98; color: var(--k1); }
 .kimtrue-case-study .kt-open__a { position: absolute; left: var(--pad); top: calc(clamp(92px, 13vh, 128px) + 2.2rem); }
 .kimtrue-case-study .kt-open__b { position: absolute; right: var(--pad); bottom: calc(clamp(118px, 19vh, 184px)); text-align: right; }
 .kimtrue-case-study .kt-open__sub { position: absolute; left: var(--pad); bottom: calc(clamp(118px, 19vh, 184px) + .3em); max-width: 25ch; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.4; color: var(--k2); }
@@ -112,7 +113,7 @@
 .kimtrue-case-study .kt-sys__reg { display: flex; gap: 6px; padding: 12px 14px 0; flex-wrap: wrap; }
 .kimtrue-case-study .kt-sys__reg span { padding: .3em .8em; border-radius: 99px; border: 1px solid rgba(8, 8, 8, .12); color: var(--k3); }
 .kimtrue-case-study .kt-sys__reg span.is-on { background: var(--k1); color: var(--k6); border-color: var(--k1); }
-.kimtrue-case-study .kt-sys__reg b { font-weight: 500; margin-left: .3em; }
+.kimtrue-case-study .kt-sys__reg b { font-weight: 400; margin-left: .3em; }
 .kimtrue-case-study .kt-sys__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px; }
 .kimtrue-case-study .kt-sys__p img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--k5); }
 .kimtrue-case-study .kt-sys__refill, .kimtrue-case-study .kt-sys__acq { background: var(--k6); border-radius: 10px; padding: 12px 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, .28); border: 1px solid rgba(8, 8, 8, .06); }
@@ -120,7 +121,7 @@
 .kimtrue-case-study .kt-sys__acq { margin: 0 14px 14px; }
 .kimtrue-case-study .kt-q { margin-top: 6px; padding: .45em .75em; border-radius: 99px; background: var(--k5); color: var(--k2); }
 .kimtrue-case-study .kt-sys__ad { margin-top: 8px; color: var(--k3); }
-.kimtrue-case-study .kt-sys__ad b { font-weight: 500; color: var(--k1); margin-right: .4em; }
+.kimtrue-case-study .kt-sys__ad b { font-weight: 400; color: var(--k1); margin-right: .4em; }
 .kimtrue-case-study .kt-att__cap { position: relative; z-index: 3; margin-top: 26px; }
 .kimtrue-case-study .kt-att__frames { display: flex; gap: 12px; }
 
@@ -174,7 +175,7 @@
 .kimtrue-case-study .kt-sf__plane { background: var(--k6); color: var(--k1); border-radius: 12px; overflow: hidden; font-size: 11.5px; box-shadow: 0 40px 90px rgba(0, 0, 0, .45); }
 .kimtrue-case-study .kt-sf__in { padding: 0 0 14px; }
 .kimtrue-case-study .kt-sf__top { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid rgba(8, 8, 8, .06); }
-.kimtrue-case-study .kt-sf__logo { font-weight: 500; letter-spacing: .22em; font-size: 11px; }
+.kimtrue-case-study .kt-sf__logo { font-weight: 400; letter-spacing: .22em; font-size: 11px; }
 .kimtrue-case-study .kt-sf__top ul { display: flex; gap: 12px; color: var(--k3); flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
 .kimtrue-case-study .kt-sf__cur { padding: .15em .6em; border-radius: 99px; background: var(--k1); color: var(--k6); font-size: 10.5px; }
 .kimtrue-case-study .kt-sf__hero { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
@@ -188,7 +189,7 @@
 .kimtrue-case-study .kt-sf__p img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 .kimtrue-case-study .kt-sf__add { margin: 12px 14px 0; text-align: center; padding: .6em; border-radius: 6px; border: 1px solid var(--k1); }
 .kimtrue-case-study .kt-sf__meta { margin-top: 16px; display: grid; gap: 4px; font-size: 13px; color: var(--k4); }
-.kimtrue-case-study .kt-sf__name { font-size: clamp(18px, 1.5vw, 22px); color: var(--k6); font-weight: 300; margin-bottom: 4px; }
+.kimtrue-case-study .kt-sf__name { font-size: clamp(18px, 1.5vw, 22px); color: var(--k6); font-weight: 400; margin-bottom: 4px; }
 .kimtrue-case-study .kt-sf__meta p:not(.kt-sf__name) { display: grid; grid-template-columns: 96px 1fr; gap: 10px; }
 .kimtrue-case-study .kt-sf__meta p > span { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); padding-top: .25em; }
 .kimtrue-case-study .kt-glb__cap { margin-top: 4px; }
@@ -230,11 +231,11 @@
 .kimtrue-case-study .kt-vial__glass { fill: none; stroke: rgba(8, 8, 8, .25); stroke-width: 1; }
 .kimtrue-case-study .kt-vial__liq { fill: var(--k4); transform: translateY(108.6px); }
 .kimtrue-case-study .kt-vial__mark { stroke: var(--k3); stroke-width: 1; }
-.kimtrue-case-study .kt-rf__ret { font-size: clamp(34px, 3.6vw, 58px); font-weight: 300; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.kimtrue-case-study .kt-rf__ret { font-size: clamp(34px, 3.6vw, 58px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
 .kimtrue-case-study .kt-rf__ret span { color: var(--k4); }
 .kimtrue-case-study .kt-rf__ret i { color: var(--k4); font-size: .6em; vertical-align: .2em; }
-.kimtrue-case-study .kt-rf__ret b { font-weight: 300; font-variant-numeric: tabular-nums; }
-.kimtrue-case-study .kt-rf__aov { margin-top: 22px; font-size: clamp(26px, 2.4vw, 40px); font-weight: 300; letter-spacing: -.03em; line-height: 1; }
+.kimtrue-case-study .kt-rf__ret b { font-weight: inherit; font-variant-numeric: tabular-nums; }
+.kimtrue-case-study .kt-rf__aov { margin-top: 22px; font-size: clamp(26px, 2.4vw, 40px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.03em; line-height: 1; }
 .kimtrue-case-study .kt-rf__nums .kt-k { margin-top: 6px; font-size: .64rem; }
 .kimtrue-case-study .kt-rf__work { margin-top: 22px; display: grid; gap: 0; font-size: 13px; color: var(--k2); }
 .kimtrue-case-study .kt-rf__work li { padding: 6px 0; border-top: 1px solid rgba(8, 8, 8, .1); }
@@ -247,12 +248,12 @@
 .kimtrue-case-study .kt-rev__from { font-size: clamp(16px, 1.4vw, 22px); color: var(--k3); }
 .kimtrue-case-study .kt-rev__from span { display: inline-block; }
 .kimtrue-case-study .kt-rev__svg { width: 100%; height: auto; margin-top: 4px; }
-.kimtrue-case-study .kt-rev__svg text { font-family: var(--f); font-size: 260px; font-weight: 300; letter-spacing: -14px; }
+.kimtrue-case-study .kt-rev__svg text { font-family: var(--f); font-size: 260px; font-weight: var(--ms-fw-display, 350); letter-spacing: -14px; }
 .kimtrue-case-study .kt-rev__out { fill: none; stroke: var(--k1); stroke-width: 1.2; }
 .kimtrue-case-study .kt-rev__in { fill: var(--k1); }
 .kimtrue-case-study .kt-rev__k { margin-top: 6px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k3); }
 .kimtrue-case-study .kt-rev__x { margin-top: 34px; display: grid; grid-template-columns: auto 1fr; gap: 0 22px; align-items: end; }
-.kimtrue-case-study .kt-rev__xv { font-size: clamp(56px, 7vw, 120px); font-weight: 300; letter-spacing: -.05em; line-height: .9; overflow: hidden; }
+.kimtrue-case-study .kt-rev__xv { font-size: clamp(56px, 7vw, 120px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: .9; overflow: hidden; }
 .kimtrue-case-study .kt-rev__xv span { display: block; }
 .kimtrue-case-study .kt-rev__xl { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--k2); padding-bottom: .5em; }
 .kimtrue-case-study .kt-scale { grid-column: 1 / -1; margin-top: 18px; display: grid; gap: 8px; }
@@ -265,7 +266,7 @@
 .kimtrue-case-study .kt-spec__list { margin-top: 10px; }
 .kimtrue-case-study .kt-spec__r { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; padding: 16px 0 14px; align-items: baseline; }
 .kimtrue-case-study .kt-spec__rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(8, 8, 8, .2); transform-origin: left; }
-.kimtrue-case-study .kt-spec__v { grid-column: 1 / -1; overflow: hidden; font-size: clamp(38px, 4vw, 66px); font-weight: 300; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.kimtrue-case-study .kt-spec__v { grid-column: 1 / -1; overflow: hidden; font-size: clamp(38px, 4vw, 66px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
 .kimtrue-case-study .kt-spec__v > span { display: block; }
 .kimtrue-case-study .kt-spec__l { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
 .kimtrue-case-study .kt-spec__d { font-size: 12.5px; color: var(--k3); text-align: right; }
@@ -276,19 +277,19 @@
 .kimtrue-case-study .kt-end__media { position: relative; width: min(100%, 520px); }
 .kimtrue-case-study .kt-end__svg { width: 100%; height: auto; aspect-ratio: 600 / 834; }
 .kimtrue-case-study .kt-end__media figcaption { margin-top: 10px; font-size: .7rem; color: var(--k3); }
-.kimtrue-case-study .kt-end__h { font-size: clamp(36px, 5.4vw, 92px); letter-spacing: -.045em; line-height: .98; }
+.kimtrue-case-study .kt-end__h { font-size: clamp(36px, 5.4vw, 92px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.045em; line-height: .98; }
 .kimtrue-case-study .kt-voice { max-width: 640px; }
-.kimtrue-case-study .kt-voice blockquote p { font-size: clamp(19px, 1.75vw, 27px); font-weight: 300; line-height: 1.38; letter-spacing: -.012em; --sw: 100%;
+.kimtrue-case-study .kt-voice blockquote p { font-size: clamp(19px, 1.75vw, 27px); font-weight: 400; line-height: 1.38; letter-spacing: -.012em; --sw: 100%;
   -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--sw) - 12%), rgba(0, 0, 0, .18) calc(var(--sw) + 6%));
   mask-image: linear-gradient(100deg, #000 calc(var(--sw) - 12%), rgba(0, 0, 0, .18) calc(var(--sw) + 6%)); }
 .kimtrue-case-study .kt-voice figcaption { margin-top: 22px; display: grid; gap: 2px; font-size: 14px; }
-.kimtrue-case-study .kt-voice figcaption b { font-weight: 500; }
+.kimtrue-case-study .kt-voice figcaption b { font-weight: 400; }
 .kimtrue-case-study .kt-voice figcaption span { color: var(--k3); }
 
 /* ================================================================ NEXT CASE STUDY */
 .kimtrue-case-study .kt-next__link { position: relative; display: grid; gap: 14px; padding: clamp(72px, 11vh, 120px) var(--pad); color: var(--k6); overflow: hidden; }
 .kimtrue-case-study .kt-next__k { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--k3); }
-.kimtrue-case-study .kt-next__name { justify-self: start; font-size: clamp(48px, 8.4vw, 150px); font-weight: 300; letter-spacing: -.05em; line-height: .92; }
+.kimtrue-case-study .kt-next__name { justify-self: start; font-size: clamp(48px, 8.4vw, 150px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: .92; }
 .kimtrue-case-study .kt-next__sub { color: var(--k4); font-size: 15px; }
 .kimtrue-case-study .kt-next__media { display: block; overflow: hidden; border-radius: 6px; width: min(100%, 460px); aspect-ratio: 1; clip-path: inset(0 0 0 0 round 6px); }
 .kimtrue-case-study .kt-next__img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); }
@@ -302,7 +303,7 @@
 /* ================================================================ TABLET + PHONE (< 1024) */
 @media (max-width: 1023px) {
   .kimtrue-case-study .kt-open__stage { min-height: 760px; }
-  .kimtrue-case-study .kt-open__h { font-size: clamp(40px, 11.6vw, 80px); }
+  .kimtrue-case-study .kt-open__h { font-size: clamp(40px, 11.6vw, 80px); font-weight: var(--ms-fw-display, 350); }
   .kimtrue-case-study .kt-open__a { top: calc(clamp(84px, 12vh, 110px) + 1.8rem); }
   .kimtrue-case-study .kt-open__k { top: clamp(84px, 12vh, 110px); }
   .kimtrue-case-study .kt-open__cap { display: none; }
@@ -374,7 +375,7 @@
   /* 03 */
   .kimtrue-case-study .kt-lab__stage { height: 100vh; height: 100svh; min-height: 680px; padding: 0; }
   .kimtrue-case-study .kt-lab__head { position: absolute; left: var(--pad); top: clamp(96px, 14vh, 132px); width: 33vw; max-width: 500px; z-index: 2; }
-  .kimtrue-case-study .kt-lab__h { font-size: clamp(30px, 3.2vw, 56px); }
+  .kimtrue-case-study .kt-lab__h { font-size: clamp(30px, 3.2vw, 56px); font-weight: var(--ms-fw-display, 350); }
   .kimtrue-case-study .kt-lab__p { font-size: clamp(13px, .95vw, 15px); }
   .kimtrue-case-study .kt-lab__scene { position: absolute; left: 38vw; right: 0; top: 0; bottom: 0; margin: 0; }
   .kimtrue-case-study .kt-lab__world { position: absolute; inset: 0; transform: rotateY(-7deg) rotateX(2deg); }
@@ -391,7 +392,7 @@
   .kimtrue-case-study .kt-glb__head { position: relative; flex: none; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px 48px; z-index: 3; }
   .kimtrue-case-study .kt-glb__head .kt-label { grid-column: 1 / -1; }
   .kimtrue-case-study .kt-glb__head .kt-glb__cap { grid-column: 2; justify-self: end; text-align: right; max-width: 64ch; margin: 0; }
-  .kimtrue-case-study .kt-glb__h { font-size: clamp(28px, 2.9vw, 50px); }
+  .kimtrue-case-study .kt-glb__h { font-size: clamp(28px, 2.9vw, 50px); font-weight: var(--ms-fw-display, 350); }
   .kimtrue-case-study .kt-glb__h .kt-ln { display: inline-block; vertical-align: top; margin-right: .26em; }
   .kimtrue-case-study .kt-glb__p { max-width: 64ch; justify-self: end; font-size: clamp(13px, .9vw, 14.5px); line-height: 1.45; }
   .kimtrue-case-study .kt-glb__scene { position: relative; flex: 1; margin: 28px 0 0; container-type: size; }
@@ -411,11 +412,11 @@
   /* 05 */
   .kimtrue-case-study .kt-rf__stage { height: 100vh; height: 100svh; min-height: 700px; padding: 0; }
   .kimtrue-case-study .kt-rf__head { position: absolute; left: var(--pad); top: clamp(96px, 14vh, 132px); width: 27vw; }
-  .kimtrue-case-study .kt-rf__h { font-size: clamp(30px, 3vw, 52px); }
+  .kimtrue-case-study .kt-rf__h { font-size: clamp(30px, 3vw, 52px); font-weight: var(--ms-fw-display, 350); }
   .kimtrue-case-study .kt-rf__ui { position: absolute; left: 35vw; top: 50%; width: min(36vw, 64vh); max-width: none; margin: 0; transform: translateY(-46%); font-size: clamp(10px, .8vw, 12px); }
   .kimtrue-case-study .kt-rf__fig { position: absolute; right: var(--pad); top: clamp(110px, 16vh, 150px); width: 21vw; margin: 0; grid-template-columns: 50px 1fr; gap: 18px; }
   .kimtrue-case-study .kt-vial svg { width: 50px; }
-  .kimtrue-case-study .kt-rf__ret { font-size: clamp(30px, 3.1vw, 54px); }
+  .kimtrue-case-study .kt-rf__ret { font-size: clamp(30px, 3.1vw, 54px); font-weight: var(--ms-fw-display, 350); }
   .kimtrue-case-study .kt-rf__work { font-size: clamp(12px, .86vw, 13.5px); }
   .kimtrue-case-study .kt-rf__cap { position: absolute; right: var(--pad); bottom: 18px; margin: 0; text-align: right; }
 
@@ -478,3 +479,10 @@
 @media (prefers-reduced-motion: reduce) {
   .kimtrue-case-study *, .kimtrue-case-study *::before, .kimtrue-case-study *::after { transition-duration: .01ms !important; }
 }
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.kt-att__h,
+.kt-glb__h,
+.kt-next__name { --ms-fw-display: 300; }
+

@@ -497,10 +497,10 @@
     var mail = !CFG.endpoint && !j.apply_url && CFG.applyEmail
       ? 'mailto:' + CFG.applyEmail + '?subject=' + enc('Application: ' + j.title) + '&body=' + enc('Hi,\n\nI\'d like to apply for the ' + j.title + ' role (' + jobURL(j.slug) + ').\nMy resume is attached.\n\nName:\nPhone:\nLinkedIn:\nPortfolio:\n') : '';
     var apply = mail
-      ? '<a class="careers-btn" href="' + esc(mail) + '"><span>Apply for This Role</span><span class="careers-btn__icon">' + ICON.out + '</span></a>'
+      ? '<a class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" href="' + esc(mail) + '">Apply for This Role</a>'
       : j.apply_url
-      ? '<a class="careers-btn" href="' + esc(j.apply_url) + '" target="_blank" rel="noopener noreferrer"><span>Apply for This Role</span><span class="careers-btn__icon">' + ICON.out + '</span></a>'
-      : '<button type="button" class="careers-btn" data-careers-apply><span>Apply for This Role</span><span class="careers-btn__icon">' + ICON.arrow + '</span></button>';
+      ? '<a class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" href="' + esc(j.apply_url) + '" target="_blank" rel="noopener noreferrer">Apply for This Role</a>'
+      : '<button type="button" class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-careers-apply>Apply for This Role</button>';
     $('[data-careers-view="role"]', body).innerHTML =
       '<header class="careers-role__head">' +
         '<div class="careers-role__dept"><span class="careers-kicker">' + esc(j.department) + '</span>' + (j.featured ? tag('Featured') : '') + (source === 'demo' ? tag('Sample listing') : '') + '</div>' +
@@ -516,7 +516,7 @@
         '<div class="careers-share" id="careers-share" role="region" aria-labelledby="careers-share-h" data-careers-sharepanel hidden><h3 class="careers-share__h" id="careers-share-h">Share this opening</h3><div class="careers-share__grid">' + shareBtns + '</div>' +
         '<p class="careers-share__note">Instagram doesn\'t accept links shared from websites. To post this role there, copy the link' + (native ? ' or use Share…' : '') + ' and paste it into a story or message.</p></div>' +
         apply +
-        '<button type="button" class="careers-btn careers-btn--ghost careers-dock__share" aria-expanded="false" aria-controls="careers-share" aria-label="Share This Opening" data-careers-sharetoggle><span>Share This Opening</span><span class="careers-btn__icon">' + ICON.share + '</span></button>' +
+        '<button type="button" class="careers-btn careers-dock__share ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #3a3a38; --ms-ix-bg: #ffffff" aria-expanded="false" aria-controls="careers-share" aria-label="Share This Opening" data-careers-sharetoggle>Share This Opening</button>' +
       '</div>';
   }
   function toggleShare(on) {

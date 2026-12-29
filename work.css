@@ -5,20 +5,7 @@
    or the site header/footer.
    ===================================================================== */
 
-@font-face {
-  font-family: "General Sans";
-  src: url("assets/fonts/GeneralSans-Light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "General Sans";
-  src: url("assets/fonts/GeneralSans-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 
 /* ---------- Tokens ---------- */
 .work-page {
@@ -83,7 +70,7 @@
 .work-hero__id span:nth-child(n+3)::before { content: "/"; margin-right: 12px; opacity: 0.5; }
 .work-hero__id span:nth-child(2) { color: var(--work-fg); }
 .work-hero__rule { width: 32px; height: 1px; background: var(--work-fg); transform-origin: 0 50%; }
-.work-hero__title { margin-top: clamp(22px, 2.4vw, 34px); max-width: 9.4em; font-size: clamp(38px, 4.5vw, 66px); font-weight: 300; line-height: 1; letter-spacing: -0.045em; }
+.work-hero__title { margin-top: clamp(22px, 2.4vw, 34px); max-width: 9.4em; font-size: clamp(38px, 4.5vw, 66px); font-weight: var(--ms-fw-display, 350); line-height: 1; letter-spacing: -0.045em; }
 .work-hx-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .work-hx-line > span { display: block; }
 .work-hero__copy { max-width: 25em; margin-top: clamp(20px, 2.2vw, 30px); font-size: 15px; color: var(--work-mute); }
@@ -146,7 +133,7 @@
    ===================================================================== */
 .work-project-explorer { padding-bottom: var(--work-pad); }
 .work-explorer__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; }
-.work-explorer__title { font-size: clamp(32px, 3.4vw, 50px); font-weight: 300; letter-spacing: -0.04em; }
+.work-explorer__title { font-size: clamp(32px, 3.4vw, 50px); font-weight: var(--ms-fw-display, 350); letter-spacing: -0.04em; }
 .work-explorer__intro { max-width: 26em; font-size: 14.5px; color: var(--work-mute); }
 
 /* ---------- filters: level 1 category · level 2 industry/channel · search ---------- */
@@ -209,8 +196,6 @@
 .work-project-info { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 16px; min-height: 106px; }
 .work-project-title { display: flex; align-items: baseline; gap: 10px; font-size: 19px; line-height: 1.2; letter-spacing: -0.02em; }
 .work-project-item[data-work-size="feat"] .work-project-title { font-size: 22px; }
-.work-tag { flex: none; padding: 1px 7px; border: 1px solid var(--work-rule); border-radius: 999px; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--work-mute); transform: translateY(-2px); }
-.work-tag--case { border-color: var(--work-ink); background: var(--work-ink); color: #ffffff; }
 .work-arrow { display: inline-flex; width: 16px; height: 16px; margin-left: auto; align-self: center; color: var(--work-mute); transition: transform 0.5s var(--work-ease), color 0.3s ease; }
 .work-arrow svg { width: 100%; height: 100%; }
 .work-project-meta { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--work-mute); transition: transform 0.6s var(--work-ease); }
@@ -342,7 +327,7 @@
    ===================================================================== */
 .work-closing { background: var(--work-ink); color: var(--work-light); }
 .work-closing__in { padding-block: clamp(88px, 10vw, 150px); }
-.work-closing__title { font-size: clamp(38px, 5vw, 72px); font-weight: 300; line-height: 0.98; letter-spacing: -0.045em; }
+.work-closing__title { font-size: clamp(38px, 5vw, 72px); font-weight: var(--ms-fw-display, 350); line-height: 0.98; letter-spacing: -0.045em; }
 .work-closing__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; margin-top: clamp(32px, 3.6vw, 52px); }
 .work-closing__copy { max-width: 26em; color: #a9a69f; }
 .work-cta { position: relative; display: inline-flex; align-items: center; gap: 22px; min-height: 56px; padding: 0 22px 0 28px; border-radius: 999px; background: var(--work-light); color: var(--work-ink); font-size: 15px; overflow: hidden; isolation: isolate; }
@@ -368,7 +353,7 @@
 .work-preview__media { position: relative; overflow: hidden; border-radius: 3px; aspect-ratio: 16 / 11; background: var(--work-paper); container: work-media / size; }
 .work-preview__body { padding-top: 26px; }
 .work-preview__meta { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--work-mute); }
-.work-preview__title { margin-top: 10px; font-size: clamp(28px, 2.8vw, 38px); font-weight: 300; letter-spacing: -0.035em; }
+.work-preview__title { margin-top: 10px; font-size: clamp(28px, 2.8vw, 38px); font-weight: var(--ms-fw-display, 350); letter-spacing: -0.035em; }
 .work-preview__facts { margin-top: 24px; font-size: 14px; }
 .work-preview__facts > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--work-rule); }
 .work-preview__facts dt { font-size: 12.5px; color: var(--work-mute); }
@@ -389,7 +374,7 @@
    ===================================================================== */
 @media (max-width: 1000px) {
   .work-hero__text { grid-column: 1 / span 10; }
-  .work-hero__title { max-width: 12em; font-size: clamp(40px, 6.2vw, 56px); }
+  .work-hero__title { max-width: 12em; font-size: clamp(40px, 6.2vw, 56px); font-weight: var(--ms-fw-display, 350); }
   .work-hx { grid-column: 1 / -1; aspect-ratio: 16 / 8.5; margin-top: 52px; }
   .work-hx__bg { top: 12%; bottom: 14%; left: 30%; }
   .work-hx__piece--stage { left: 0; top: 0; width: 58%; }
@@ -420,7 +405,7 @@
   .work-hero { padding-top: 28px; }
   .work-hero__text { grid-column: 1 / -1; }
   .work-hero__id { font-size: 10.5px; }
-  .work-hero__title { font-size: clamp(36px, 10.6vw, 44px); line-height: 1.02; }
+  .work-hero__title { font-size: clamp(36px, 10.6vw, 44px); font-weight: var(--ms-fw-display, 350); line-height: 1.02; }
   .work-hero__copy { font-size: 14.5px; }
   .work-hero__index { font-size: 10px; letter-spacing: 0.11em; }
   .work-hero__index span:first-child { flex-basis: 100%; margin-bottom: 2px; }
@@ -480,3 +465,50 @@
 @media (prefers-reduced-motion: reduce) {
   .work-page :where(.work-m__stage, .work-m__page img, .work-arrow, .work-project-meta, .work-load-more__btn, .work-load-more__btn::before, .work-cta::before, .work-cta__arrow, .work-dd__chev, .work-hx__slide img) { transition-duration: 0.01ms !important; }
 }
+
+/* =====================================================================
+   PROJECT COUNTS — HIDDEN FOR NOW
+   We have 55 projects. Until there are 100+, every project number on the
+   page is hidden while <main class="work-page"> carries "work-hide-counts".
+   To show them again: remove "work-hide-counts" from <main> in work.html.
+   (Keep these rules; without the class they do nothing.)
+   ===================================================================== */
+.work-hide-counts .work-filter-btn__n,          /* All Projects 55 · Website Development 37 · Performance Marketing 41 */
+.work-hide-counts .work-dd__n,                  /* industry / channel counts in the dropdowns */
+.work-hide-counts .work-filter-status__text,    /* "55 projects" */
+.work-hide-counts .work-load-more__count,       /* "Showing 12 of 55" */
+.work-hide-counts .work-hero__total,            /* hero "50+ Projects" */
+.work-hide-counts .work-preview__count { display: none !important; }   /* "01 / 55" in the project preview */
+/* the hero line then starts with "Website Development": no "/" in front of it */
+.work-hide-counts .work-hero__total + span::before { display: none; }
+/* the preview bar keeps its arrows on the right */
+.work-hide-counts .work-preview__bar { justify-content: flex-end; }
+
+/* =====================================================================
+   PROJECT HOVER — minimal and clearly visible, nothing greyed or blurred:
+   1. the image frame tightens (a clean white margin opens around it)
+      while the picture inside zooms in;
+   2. the project name slides right and gets an underline;
+   3. the arrow turns solid black and moves up-right.
+   Keyboard focus gets the same name underline. Touch screens skip it.
+   ===================================================================== */
+.work-project-media { clip-path: inset(0 round 2px); transition: clip-path 0.7s var(--work-ease); }
+.work-project-title > span:first-child {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--work-ease), transform 0.6s var(--work-ease);
+}
+.work-project:has(:focus-visible) .work-project-title > span:first-child { background-size: 100% 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .work-project:hover .work-project-media { clip-path: inset(14px round 2px); }
+  .work-project:hover .work-m__stage { transform: scale(1.1); }
+  .work-project:hover .work-project-title > span:first-child { background-size: 100% 1px; transform: translateX(6px); }
+  .work-project:hover .work-arrow { color: var(--work-ink); transform: translate(4px, -4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-project-media, .work-project-title > span:first-child { transition-duration: 0.01ms !important; }
+}
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.work-closing__title { --ms-fw-display: 300; }
+

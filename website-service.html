@@ -6,10 +6,11 @@
 <title>Shopify Website Development</title>
 <meta name="claude:search" content="Black-and-white, scroll-driven service page for a Shopify development studio: immersive storefront hero, oversized typographic statement, horizontal project gallery, Shopify expertise studio with an eight-part expertise strip, four build principles on one product page, one storefront across laptop, tablet and phone, project-journey progress track, full-bleed principles visual, structured commerce-system diagram, layered technology composition, editorial statistics, FAQ and a closing statement in an outlined storefront window.">
 <!-- PREVIEW WRAPPER ONLY — on your site, load the CSS/JS and paste the <main class="swd-page"> block. -->
-<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="website-service.css">
+    <link rel="stylesheet" href="cursor-btn.css">
 </head>
-<body style="margin:0">
+<body data-ms-cursor="dot" style="margin:0">
 
 <!-- =====================================================================
      SWD · Shopify Website Development — service page (v7)
@@ -23,7 +24,7 @@
   <script src="header.js" data-page="home" defer></script>
 
   <!-- 01 · HERO ======================================================== -->
-  <!-- Hero video: a scroll-through of kraftsmiths.com, a Messold Shopify build (captured from the live store). -->
+  <!-- Hero video: a scroll-through of labelreyya.com, a Messold Shopify build (captured from the live store, Dec 2026). -->
   <section class="swd-section swd-hero" id="swd-hero" aria-labelledby="swd-hero-title">
     <div class="swd-container">
       <p class="swd-chapter swd-reveal "><span class="swd-chapter__num">01</span><span class="swd-chapter__label">Shopify Website Development</span></p>
@@ -35,22 +36,22 @@
       <div class="swd-hero__sub">
         <p class="swd-lead swd-reveal" style="--swd-d:.45s">We create thoughtful Shopify storefronts that combine distinctive design, intelligent development and seamless shopping experiences.</p>
         <div class="swd-cta-row swd-reveal" style="--swd-d:.55s">
-          <a class="swd-button" id="swd-hero-cta-work" href="work.html" target="_blank"><span>Explore Our Work</span><span class="swd-button__arrow" aria-hidden="true">→</span></a>
+          <a class="ms-interaction-btn-split" id="swd-hero-cta-work" href="work.html" target="_blank" style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff">Explore Our Work</a>
           <a class="swd-text-link" id="swd-hero-cta-start" href="contact.html" target="_blank">Start a Project</a>
         </div>
       </div>
     </div>
     <div class="swd-hero__stage" data-swd-hero-stage>
       <div class="swd-browser swd-hero__browser">
-        <div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">kraftsmiths.com</span></div>
+        <div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">labelreyya.com</span></div>
         <div class="swd-browser__screen">
-          <video class="swd-video swd-hero__video" id="swd-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/kraftsmiths-poster.webp" aria-label="Scrolling through the Kraftsmiths jewellery storefront: hero banner, product categories and customer reviews" data-swd-video>
-            <source src="assets/video/kraftsmiths.mp4" type="video/mp4">
+          <video class="swd-video swd-hero__video" id="swd-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/swd-hero-labelreyya-poster.webp" aria-label="Scrolling through the Label Reyya resort-wear storefront: hero banner, new arrivals, sale edit and collections" data-swd-video>
+            <source src="assets/video/swd-hero-labelreyya.mp4" type="video/mp4">
           </video>
         </div>
         <button class="swd-motion-toggle" id="swd-hero-video-toggle" type="button" aria-pressed="false" aria-controls="swd-hero-video" data-swd-video-toggle>Pause video</button>
       </div>
-      <p class="swd-hero__caption"><span>Kraftsmiths</span><span>Jewellery · Shopify development</span></p>
+      <p class="swd-hero__caption"><span>Label Reyya</span><span>Resort wear · Shopify development</span></p>
     </div>
   </section>
 
@@ -81,7 +82,7 @@
         </header>
         <div class="swd-gallery__track" tabindex="0" role="region" aria-label="Selected projects">
           <article class="swd-proj swd-proj--lune" id="swd-project-lune" aria-labelledby="swd-project-lune-name" data-index="0">
-            <div class="swd-proj__media"><div class="swd-browser swd-proj__frame"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com</span></div><div class="swd-browser__screen"><video class="swd-video" id="swd-lune-video" muted loop playsinline preload="none" poster="assets/video/udd-poster.webp" aria-label="Scrolling through the Udd Studio storefront: seasonal banners, shop by category and the stylist's pick" data-swd-video data-src="assets/video/udd.mp4"></video></div></div></div>
+            <div class="swd-proj__media"><div class="swd-browser swd-proj__frame"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com</span></div><div class="swd-browser__screen"><video class="swd-video" id="swd-lune-video" muted loop playsinline preload="none" poster="assets/video/swd-work-uddstudio-poster.webp" aria-label="Scrolling through the Udd Studio storefront: seasonal banners, shop by category and the stylist's pick" data-swd-video data-src="assets/video/swd-work-uddstudio.mp4"></video></div></div></div>
             <div class="swd-proj__meta">
               <span class="swd-proj__index">01</span>
               <h3 class="swd-proj__name" id="swd-project-lune-name">Udd Studio</h3>
@@ -90,16 +91,16 @@
             </div>
           </article>
           <article class="swd-proj swd-proj--halden" id="swd-project-halden" aria-labelledby="swd-project-halden-name" data-index="1">
-            <div class="swd-proj__media"><div class="swd-browser swd-proj__frame"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">bunastudio.com</span></div><div class="swd-browser__screen" data-swd-gpan><img src="assets/shots/buna-desktop-full-xl.webp" width="1800" height="3136" loading="lazy" decoding="async" alt="Buna Studio storefront: The Sky Within campaign hero, brand story, new arrivals and new collections"></div></div></div>
+            <div class="swd-proj__media"><div class="swd-browser swd-proj__frame"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">ninobello.com</span></div><div class="swd-browser__screen" data-swd-gpan><img src="assets/shots/swd-work-ninobello-desktop.webp" width="1800" height="3136" loading="lazy" decoding="async" alt="Ninobello storefront: kids' carry-ons campaign hero, shop by category, new arrivals and creator reviews"></div></div></div>
             <div class="swd-proj__meta">
               <span class="swd-proj__index">02</span>
-              <h3 class="swd-proj__name" id="swd-project-halden-name">Buna Studio</h3>
-              <dl class="swd-proj__facts"><div><dt>Industry</dt><dd>Fashion &amp; Apparel</dd></div><div><dt>Scope</dt><dd>Shopify development</dd></div></dl>
-              <a class="swd-arrow-link swd-proj__link" id="swd-project-halden-link" href="https://www.bunastudio.com/" target="_blank" rel="noopener" aria-label="Visit website: Buna Studio (opens in a new tab)"><span>Visit website</span><span class="swd-arrow-link__icon" aria-hidden="true">→</span></a>
+              <h3 class="swd-proj__name" id="swd-project-halden-name">Ninobello</h3>
+              <dl class="swd-proj__facts"><div><dt>Industry</dt><dd>Kids &amp; Baby</dd></div><div><dt>Scope</dt><dd>Shopify development · Performance marketing</dd></div></dl>
+              <a class="swd-arrow-link swd-proj__link" id="swd-project-halden-link" href="https://www.ninobello.com/" target="_blank" rel="noopener" aria-label="Visit website: Ninobello (opens in a new tab)"><span>Visit website</span><span class="swd-arrow-link__icon" aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="swd-proj swd-proj--field" id="swd-project-field" aria-labelledby="swd-project-field-name" data-index="2">
-            <div class="swd-proj__media"><div class="swd-proj__stage"><div class="swd-phone"><div class="swd-phone__screen" data-swd-gpan><img src="assets/shots/weavingcult-mobile-full.webp" width="600" height="3560" loading="lazy" decoding="async" alt="Weaving Cult storefront on a phone: campaign hero, new arrivals and shop by collection"></div></div></div></div>
+            <div class="swd-proj__media"><div class="swd-proj__stage"><div class="swd-phone"><div class="swd-phone__screen" data-swd-gpan><img src="assets/shots/swd-work-weavingcult-mobile.webp" width="600" height="3560" loading="lazy" decoding="async" alt="Weaving Cult storefront on a phone: campaign hero, new arrivals and shop by collection"></div></div></div></div>
             <div class="swd-proj__meta">
               <span class="swd-proj__index">03</span>
               <h3 class="swd-proj__name" id="swd-project-field-name">Weaving Cult</h3>
@@ -109,6 +110,7 @@
           </article>
           <div class="swd-gallery__end">
             <p class="swd-gallery__end-text">Every project starts with how the brand needs to feel — and what the store needs to do.</p>
+            <a class="ms-interaction-btn-split swd-gallery__quote" href="contact.html" target="_blank" style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff">Get a Quote</a>
             <a class="swd-text-link" id="swd-projects-all" href="work.html" target="_blank">View all projects</a>
           </div>
         </div>
@@ -132,7 +134,7 @@
           <div class="swd-studio">
             <div class="swd-studio__frame" data-swd-reveal>
               <div class="swd-studio__canvas">
-              <div class="swd-browser swd-studio__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">esmecrystal.com</span></div><div class="swd-browser__screen"><img src="assets/shots/esme-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Esme Crystal storefront homepage: announcement bar, navigation, a bestsellers banner of ear cuffs and The Daily Edit"></div></div>
+              <div class="swd-browser swd-studio__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">esmecrystal.com</span></div><div class="swd-browser__screen"><img src="assets/shots/swd-studio-esme-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Esme Crystal storefront homepage: announcement bar, navigation, a bestsellers banner of ear cuffs and The Daily Edit"></div></div>
               <div class="swd-studio__map" aria-hidden="true">
                 <span class="swd-studio__lead swd-studio__lead--l" style="--swd-y:8.7;--swd-tx:27"><i></i><b>1</b></span>
                 <span class="swd-studio__lead swd-studio__lead--l" style="--swd-y:30;--swd-tx:26.5"><i></i><b>2</b></span>
@@ -142,14 +144,14 @@
               <div class="swd-studio__inset" aria-hidden="true">
                 <div class="swd-browser swd-browser--dark"><div class="swd-browser__bar"><i></i><i></i><i></i><span class="swd-browser__url">admin.shopify.com</span></div>
                   <div class="swd-browser__screen swd-studio__screens">
-                    <img class="swd-studio__shot is-active" src="assets/ui/editor-kraftsmiths.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="0">
-                    <img class="swd-studio__shot" src="assets/ui/code.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="1">
-                    <img class="swd-studio__shot" src="assets/ui/plus.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="2">
-                    <img class="swd-studio__shot" src="assets/ui/api.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="3">
-                    <img class="swd-studio__shot" src="assets/ui/migration.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="4">
-                    <img class="swd-studio__shot" src="assets/ui/apps.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="5">
-                    <img class="swd-studio__shot" src="assets/ui/perf.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="6">
-                    <img class="swd-studio__shot" src="assets/ui/changelog.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="7">
+                    <img class="swd-studio__shot is-active" src="assets/ui/swd-studio-esme-editor.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="" data-index="0">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-code.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="1">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-plus.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="2">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-api.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="3">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-migration.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="4">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-apps.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="5">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-perf.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-index="6">
+                    <img class="swd-studio__shot" src="assets/ui/swd-ui-changelog.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" data-index="7">
                   </div>
                 </div>
               </div>
@@ -216,19 +218,19 @@
       <div class="swd-build__show" data-swd-build>
         <div class="swd-build__stage" data-active="0" data-swd-reveal>
           <div class="swd-build__desk">
-            <div class="swd-browser swd-build__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">kraftsmiths.com/products/meera-emerald-pearl-choker-set</span></div>
-              <div class="swd-browser__screen"><img src="assets/ui/kraftsmiths-pdp.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kraftsmiths product page for the Meera Jadau and Pearl Choker Set: gallery, rating, price, product highlights, quantity and add to cart"><span class="swd-build__focus" aria-hidden="true"></span></div>
+            <div class="swd-browser swd-build__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">powersutra.co/products/tailored-burgundy-blazer-set</span></div>
+              <div class="swd-browser__screen"><img src="assets/ui/swd-build-powersutra-pdp.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="PowerSutra product page for the Women Burgundy Single Breasted Formal Pantsuit: product photo, rating, price, fit badges, size picker, add to cart and try it on"><span class="swd-build__focus" aria-hidden="true"></span></div>
             </div>
           </div>
-          <div class="swd-build__mobile"><div class="swd-phone"><div class="swd-phone__screen"><img src="assets/shots/kraftsmiths-mobile-pdp.webp" width="600" height="2334" loading="lazy" decoding="async" alt="The same Kraftsmiths product page on a phone, with the product image first, then price, highlights and add to cart"></div></div></div>
-          <p class="swd-build__readout" aria-hidden="true"><span data-swd-build-num>01</span><span data-swd-build-note>Add to cart, with delivery and payment reassurance</span></p>
+          <div class="swd-build__mobile"><div class="swd-phone"><div class="swd-phone__screen"><img src="assets/shots/swd-build-powersutra-mobile-pdp.webp" width="600" height="2334" loading="lazy" decoding="async" alt="The same PowerSutra product page on a phone, with the product photo first, then rating, price, sizes and add to cart"></div></div></div>
+          <p class="swd-build__readout" aria-hidden="true"><span data-swd-build-num>01</span><span data-swd-build-note>Add to cart, with try-on and styling help beside it</span></p>
         </div>
         <ol class="swd-build__list">
-          <li class="swd-bp is-active" id="swd-bp-1" data-index="0" data-note="Add to cart, with delivery and payment reassurance" data-box="49.5,85,44.2,10">
+          <li class="swd-bp is-active" id="swd-bp-1" data-index="0" data-note="Add to cart, with try-on and styling help beside it" data-box="52.4,76.8,42.4,14.4">
             <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-1" aria-pressed="true" aria-describedby="swd-bp-text-1"><span class="swd-bp__num">01</span><span class="swd-bp__title">Conversion-focused</span></button></h3>
             <p class="swd-bp__text" id="swd-bp-text-1">Every interaction should help customers navigate, understand and purchase with confidence.</p>
           </li>
-          <li class="swd-bp" id="swd-bp-2" data-index="1" data-note="The main image: the heaviest asset on the page" data-box="10.8,18.9,34.4,55.1">
+          <li class="swd-bp" id="swd-bp-2" data-index="1" data-note="The main image: the heaviest asset on the page" data-box="5.2,25.3,42,74.7">
             <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-2" aria-pressed="false" aria-describedby="swd-bp-text-2"><span class="swd-bp__num">02</span><span class="swd-bp__title">Performance-first</span></button></h3>
             <p class="swd-bp__text" id="swd-bp-text-2">Fast-loading, efficient storefronts that minimise unnecessary complexity.</p>
           </li>
@@ -236,7 +238,7 @@
             <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-3" aria-pressed="false" aria-describedby="swd-bp-text-3"><span class="swd-bp__num">03</span><span class="swd-bp__title">Mobile-first</span></button></h3>
             <p class="swd-bp__text" id="swd-bp-text-3">Experiences designed around the way customers actually browse and shop.</p>
           </li>
-          <li class="swd-bp" id="swd-bp-4" data-index="3" data-note="One template serves every product" data-box="49.5,43,44.2,31">
+          <li class="swd-bp" id="swd-bp-4" data-index="3" data-note="One template serves every product" data-box="52.4,24.6,42.4,21.4">
             <h3 class="swd-bp__heading"><button class="swd-bp__trigger" type="button" id="swd-bp-trigger-4" aria-pressed="false" aria-describedby="swd-bp-text-4"><span class="swd-bp__num">04</span><span class="swd-bp__title">Scalable architecture</span></button></h3>
             <p class="swd-bp__text" id="swd-bp-text-4">Flexible development that supports future features and business growth.</p>
           </li>
@@ -264,10 +266,10 @@
 <div class="swd-sf__header"><div class="swd-sf__nav"><span>Home</span><span>New Arrivals</span><span>Shop</span><span>Most Loved</span><span>Kids</span></div><span class="swd-sf__menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span>
 <span class="swd-sf__logo">BUNA</span>
 <div class="swd-sf__icons"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span><span class="swd-sf__bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></span></div></div>
-<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
+<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/swd-responsive-buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
 <div class="swd-sf__section"><div class="swd-sf__head"><h3 class="swd-sf__h2">New Arrivals</h3><span class="swd-sf__link">View all products</span></div>
-<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
-<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/buna-story.webp" alt="" loading="lazy" decoding="async"></div>
+<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
+<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/swd-responsive-buna-story.webp" alt="" loading="lazy" decoding="async"></div>
 <div class="swd-sf__story-copy"><span class="swd-sf__eyebrow">The slow way of life</span><h3 class="swd-sf__h2">Rooted in culture, craft and community.</h3><p>Natural heritage fabrics, hand-embroidered details and block prints — each garment made to order.</p><span class="swd-sf__link">Know more</span></div></div>
 <ul class="swd-sf__usps"><li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Shipping worldwide</span></li><li><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Made to order</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Handwoven textiles</span></li></ul>
 <div class="swd-sf__footer"><div class="swd-sf__footer-news"><span class="swd-sf__h2">Newsletter</span><span>Sign up to our newsletter to receive exclusive offers.</span><span class="swd-sf__input"><span>E-mail</span><span>→</span></span></div>
@@ -284,10 +286,10 @@
 <div class="swd-sf__header"><div class="swd-sf__nav"><span>Home</span><span>New Arrivals</span><span>Shop</span><span>Most Loved</span><span>Kids</span></div><span class="swd-sf__menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span>
 <span class="swd-sf__logo">BUNA</span>
 <div class="swd-sf__icons"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span><span class="swd-sf__bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></span></div></div>
-<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
+<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/swd-responsive-buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
 <div class="swd-sf__section"><div class="swd-sf__head"><h3 class="swd-sf__h2">New Arrivals</h3><span class="swd-sf__link">View all products</span></div>
-<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
-<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/buna-story.webp" alt="" loading="lazy" decoding="async"></div>
+<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
+<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/swd-responsive-buna-story.webp" alt="" loading="lazy" decoding="async"></div>
 <div class="swd-sf__story-copy"><span class="swd-sf__eyebrow">The slow way of life</span><h3 class="swd-sf__h2">Rooted in culture, craft and community.</h3><p>Natural heritage fabrics, hand-embroidered details and block prints — each garment made to order.</p><span class="swd-sf__link">Know more</span></div></div>
 <ul class="swd-sf__usps"><li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Shipping worldwide</span></li><li><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Made to order</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Handwoven textiles</span></li></ul>
 <div class="swd-sf__footer"><div class="swd-sf__footer-news"><span class="swd-sf__h2">Newsletter</span><span>Sign up to our newsletter to receive exclusive offers.</span><span class="swd-sf__input"><span>E-mail</span><span>→</span></span></div>
@@ -303,10 +305,10 @@
 <div class="swd-sf__header"><div class="swd-sf__nav"><span>Home</span><span>New Arrivals</span><span>Shop</span><span>Most Loved</span><span>Kids</span></div><span class="swd-sf__menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span>
 <span class="swd-sf__logo">BUNA</span>
 <div class="swd-sf__icons"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg></span><span class="swd-sf__bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></span></div></div>
-<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
+<div class="swd-sf__hero swd-sf__hero--overlay"><div class="swd-sf__hero-media"><img src="assets/sf/swd-responsive-buna-hero.webp" alt=""></div><div class="swd-sf__hero-copy"><span class="swd-sf__eyebrow">Of airy layers and quiet details</span><h2 class="swd-sf__title">The Sky Within</h2><span class="swd-sf__btn swd-sf__btn--light">View collection</span></div></div>
 <div class="swd-sf__section"><div class="swd-sf__head"><h3 class="swd-sf__h2">New Arrivals</h3><span class="swd-sf__link">View all products</span></div>
-<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
-<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/buna-story.webp" alt="" loading="lazy" decoding="async"></div>
+<ul class="swd-sf__grid"><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p1.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Daydream Smock Blouse</span><span class="swd-sf__price">₹10,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p2.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Leisurely Days Smock Midi Dress</span><span class="swd-sf__price">₹22,000</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p3.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Baccara Merino Shirt Midi Dress</span><span class="swd-sf__price">₹24,500</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li><li class="swd-sf__card"><div class="swd-sf__card-media"><img src="assets/sf/swd-responsive-buna-p4.webp" alt="" loading="lazy" decoding="async"></div><div class="swd-sf__card-info"><span>Ikigai Wool Coat</span><span class="swd-sf__price">₹29,800</span></div><div class="swd-sf__swatches"><i></i><i></i><i></i></div></li></ul></div>
+<div class="swd-sf__story"><div class="swd-sf__story-media"><img src="assets/sf/swd-responsive-buna-story.webp" alt="" loading="lazy" decoding="async"></div>
 <div class="swd-sf__story-copy"><span class="swd-sf__eyebrow">The slow way of life</span><h3 class="swd-sf__h2">Rooted in culture, craft and community.</h3><p>Natural heritage fabrics, hand-embroidered details and block prints — each garment made to order.</p><span class="swd-sf__link">Know more</span></div></div>
 <ul class="swd-sf__usps"><li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Shipping worldwide</span></li><li><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-2"/></svg><span>Made to order</span></li><li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Handwoven textiles</span></li></ul>
 <div class="swd-sf__footer"><div class="swd-sf__footer-news"><span class="swd-sf__h2">Newsletter</span><span>Sign up to our newsletter to receive exclusive offers.</span><span class="swd-sf__input"><span>E-mail</span><span>→</span></span></div>
@@ -322,7 +324,7 @@
   </section>
 
   <!-- 07 · OUR APPROACH — a project journey on a progress track =========== -->
-  <!-- Stage visuals use Udd Studio, a Messold Shopify build; the wireframe and QA grid are illustrations. -->
+  <!-- Stage visuals use Label Reyya, a Messold Shopify build; the wireframe and QA grid are illustrations. -->
   <section class="swd-section swd-process" id="swd-process" aria-labelledby="swd-process-title">
     <div class="swd-journey" data-swd-process>
       <div class="swd-journey__pin">
@@ -346,7 +348,7 @@
                     <p class="swd-stage__text">Understanding the brand, audience, business requirements and objectives.</p>
                     <p class="swd-stage__out"><span>You get</span>Requirements, technical scope and a project plan</p>
                   </div>
-                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com/collections/all</span></div><div class="swd-browser__screen"><img src="assets/shots/udd-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div><figcaption class="swd-stage__cap">Discovery starts with the catalogue and how customers move through it</figcaption></figure>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">labelreyya.com/collections/boho-white-dresses-for-women</span></div><div class="swd-browser__screen"><img src="assets/shots/swd-approach-labelreyya-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div><figcaption class="swd-stage__cap">Discovery starts with the catalogue and how customers move through it</figcaption></figure>
                 </div>
               </li>
               <li class="swd-stage" id="swd-stage-2" data-index="1">
@@ -370,7 +372,7 @@
                     <p class="swd-stage__text">Building the Shopify storefront, custom functionality and integrations — ERP and inventory, payments and shipping.</p>
                     <p class="swd-stage__out"><span>You get</span>Theme code, custom features and integrations on a staging store</p>
                   </div>
-                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">admin.shopify.com</span></div><div class="swd-browser__screen"><img src="assets/ui/editor-udd.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div><figcaption class="swd-stage__cap">The Udd Studio home page in the Shopify theme editor</figcaption></figure>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">admin.shopify.com</span></div><div class="swd-browser__screen"><img src="assets/ui/swd-approach-labelreyya-editor.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div><figcaption class="swd-stage__cap">The Label Reyya home page in the Shopify theme editor</figcaption></figure>
                 </div>
               </li>
               <li class="swd-stage" id="swd-stage-4" data-index="3">
@@ -394,7 +396,7 @@
                     <p class="swd-stage__text">Taking the store live and supporting its continued growth.</p>
                     <p class="swd-stage__out"><span>You get</span>Launch plan, redirects, monitoring and ongoing support</p>
                   </div>
-                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com</span></div><div class="swd-browser__screen"><img src="assets/shots/udd-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><span class="swd-stage__live">Live</span></div></div><figcaption class="swd-stage__cap">Udd Studio, live</figcaption></figure>
+                  <figure class="swd-stage__visual"><div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">labelreyya.com</span></div><div class="swd-browser__screen"><img src="assets/shots/swd-approach-labelreyya-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><span class="swd-stage__live">Live</span></div></div><figcaption class="swd-stage__cap">Label Reyya, live</figcaption></figure>
                 </div>
               </li>
             </ol>
@@ -412,7 +414,7 @@
       <p class="swd-principles__line swd-principles__line--top" aria-hidden="true" data-swd-split><span data-swd-drift="0.015" class="swd-block">Beautiful is the beginning.</span></p>
     </div>
     <figure class="swd-principles__media" data-swd-open>
-      <div class="swd-principles__frame"><img src="assets/shots/kraftsmiths-grid-xl.webp" width="2160" height="1080" loading="lazy" decoding="async" alt="Kraftsmiths choker sets collection: product cards with photography, prices and add-to-cart buttons"></div>
+      <div class="swd-principles__frame"><img src="assets/shots/swd-principles-weavingcult-grid.webp" width="2160" height="1080" loading="lazy" decoding="async" alt="Weaving Cult dresses collection: editorial product photography with bestseller labels and prices"></div>
     </figure>
     <div class="swd-container">
       <p class="swd-principles__line swd-principles__line--bottom" aria-hidden="true" data-swd-split><span data-swd-drift="-0.015" class="swd-block">Performance makes it work.</span></p>
@@ -487,7 +489,7 @@
         <div class="swd-eco__hub">
           <span class="swd-eco__port swd-eco__port--top" aria-hidden="true"></span>
           <div class="swd-eco__store">
-            <div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">yourstore.com</span></div><div class="swd-browser__screen"><img src="assets/shots/esme-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A Shopify storefront collection page (Esme Crystal) at the centre of the diagram"></div></div>
+            <div class="swd-browser "><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">yourstore.com</span></div><div class="swd-browser__screen"><img src="assets/shots/swd-ecosystem-powersutra-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A Shopify storefront (PowerSutra, Corporate Power Fits) at the centre of the diagram"></div></div>
             <p class="swd-eco__store-label">Your Shopify store</p>
           </div>
           <span class="swd-eco__port swd-eco__port--bottom" aria-hidden="true"></span>
@@ -530,7 +532,7 @@
     </div>
     <div class="swd-layers" data-swd-layers role="img" aria-label="The Udd Studio collection page and the kind of code behind it: the product grid is a Liquid section, placed by a JSON template and kept in stock by an API webhook">
       <div class="swd-layers__base">
-        <div class="swd-browser swd-layers__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com/collections/all</span></div><div class="swd-browser__screen"><img src="assets/shots/udd-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div>
+        <div class="swd-browser swd-layers__browser"><div class="swd-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-browser__url">uddstudio.com/collections/all</span></div><div class="swd-browser__screen"><img src="assets/shots/swd-layers-uddstudio-grid.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""></div></div>
         <span class="swd-layers__outline" aria-hidden="true"><span class="swd-layers__outline-tag">section · featured-collection</span></span>
       </div>
       <div class="swd-layers__frag swd-layers__frag--liquid" aria-hidden="true">
@@ -628,7 +630,7 @@
   </section>
 
   <!-- 13 · CLOSING STATEMENT — an outlined storefront window ============ -->
-  <section class="swd-section swd-section--dark swd-final" id="swd-final-cta" aria-labelledby="swd-final-title">
+  <section class="swd-section swd-section--dark swd-final" id="swd-final-cta" data-ms-contact-cta aria-labelledby="swd-final-title">
     <div class="swd-container">
       <div class="swd-final__window" data-swd-window data-swd-reveal="frame">
         <div class="swd-final__bar" aria-hidden="true"><i></i><i></i><i></i><span class="swd-final__url"><span data-swd-url>yourstore.com</span><span class="swd-final__caret"></span></span><span class="swd-final__load"></span></div>
@@ -637,7 +639,7 @@
           <h2 class="swd-final__title" id="swd-final-title" data-swd-split>Let's create something worth experiencing.</h2>
           <div class="swd-final__row">
             <p class="swd-lead swd-final__lead swd-reveal">Whether you're building a new Shopify store or taking an existing one further, let's create a commerce experience that moves your business forward.</p>
-            <a class="swd-final__cta swd-reveal" style="--swd-d:.2s" id="swd-final-cta-button" href="/contact.html" target="_blank"><span class="swd-final__cta-label">Start a Project</span><span class="swd-final__cta-arrow" aria-hidden="true">→</span></a>
+            <a class="swd-final__cta swd-reveal ms-interaction-btn-split" data-ms-btn style="--swd-d:.2s; --ms-ix-fg: #ffffff; --ms-ix-bg: #111111" id="swd-final-cta-button" href="/contact.html" target="_blank">Start a Project</a>
           </div>
         </div>
       </div>
@@ -648,5 +650,6 @@
  <script src="footer.js" defer></script>
 
 <script src="website-service.js" defer></script>
+<script src="cursor-btn.js" defer></script>
 </body>
 </html>

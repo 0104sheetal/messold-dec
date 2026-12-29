@@ -11,8 +11,7 @@
      light            add data-ms-footer-theme="light" to the <footer>
    ===================================================================== */
 
-@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("../assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 
 .ms-footer {
   --ms-footer-bg: #080808;
@@ -91,6 +90,23 @@
   transform: translate3d(var(--ms-footer-gx), var(--ms-footer-gy), 0); opacity: 0; transition: opacity 0.6s ease;
 }
 
+/* ================================================================ contact call-to-action */
+.ms-footer-cta {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 28px 48px;
+  padding-bottom: clamp(44px, 6vw, 80px); margin-bottom: clamp(44px, 6vw, 80px);
+}
+.ms-footer-cta::after { content: ""; position: absolute; left: var(--ms-footer-gutter); right: var(--ms-footer-gutter); bottom: 0; height: 1px; background: var(--ms-footer-line); }
+.ms-footer-cta-copy { max-width: 34ch; }
+/* button colours follow the footer theme (dark or light) */
+.ms-footer-cta .ms-interaction-btn-split { --ms-ix-fg: var(--ms-footer-ink); --ms-ix-bg: var(--ms-footer-paper); }
+.ms-footer .ms-footer-cta .ms-interaction-btn-split { color: var(--_bg); background-color: var(--_fg); text-decoration: none; }
+/* second button: filled with a softer tone of the same colours */
+.ms-footer-cta .ms-interaction-btn-split.ms-footer-cta-alt { --ms-ix-fg: color-mix(in srgb, var(--ms-footer-ink) 16%, var(--ms-footer-paper)); --ms-ix-bg: var(--ms-footer-ink); }
+.ms-footer-cta-kicker { margin: 0 0 14px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ms-footer-muted); }
+.ms-footer-cta-title { margin: 0; font-size: clamp(26px, 2.6vw, 40px); font-weight: var(--ms-fw-display, 300); line-height: 1.12; letter-spacing: -0.02em; color: var(--ms-footer-ink); }
+.ms-footer[data-ms-footer-theme="light"] .ms-footer-cta-title { --ms-fw-display: 350; }
+@media (max-width: 599px) { .ms-footer-cta-actions { width: 100%; } .ms-footer-cta-actions .ms-interaction-btn-split { flex: 1 1 auto; } }
+
 /* ================================================================ main grid */
 .ms-footer-main {
   display: grid;
@@ -112,7 +128,7 @@
 /* brand */
 .ms-footer-brand-home { display: inline-block; border-radius: 2px; }
 .ms-footer-brand-logo { width: 150px; height: auto; aspect-ratio: 720 / 192; filter: var(--ms-footer-logo-filter); transition: opacity 0.35s ease; }
-.ms-footer-statement { margin-top: 24px; max-width: 22ch; font-weight: 300; font-size: clamp(22px, 1.95vw, 29px); line-height: 1.22; letter-spacing: -0.012em; color: var(--ms-footer-text); }
+.ms-footer-statement { margin-top: 24px; max-width: 22ch; font-weight: 400; font-size: clamp(22px, 1.95vw, 29px); line-height: 1.22; letter-spacing: -0.012em; color: var(--ms-footer-text); }
 .ms-footer-statement-em { color: var(--ms-footer-ink); }
 .ms-footer-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .ms-footer-w > span { display: inline-block; }
@@ -186,7 +202,7 @@
 }
 .ms-footer-band-track { display: flex; width: max-content; padding-block: clamp(10px, 1vw, 14px); }
 .ms-footer-band-set { display: flex; align-items: center; flex: none; transform: skewX(var(--ms-footer-skew)); transition: transform 0.4s var(--ms-footer-ease); }
-.ms-footer-band-word { flex: none; font-weight: 300; font-size: clamp(26px, 3.2vw, 50px); line-height: 1.15; letter-spacing: -0.02em; color: var(--ms-footer-ink); white-space: nowrap; }
+.ms-footer-band-word { flex: none; font-weight: var(--ms-fw-display, 350); font-size: clamp(26px, 3.2vw, 50px); line-height: 1.15; letter-spacing: -0.02em; color: var(--ms-footer-ink); white-space: nowrap; }
 .ms-footer-band-word--line { color: transparent; -webkit-text-stroke: 1px var(--ms-footer-stroke); }
 .ms-footer-band-star { flex: none; margin-inline: clamp(18px, 2.4vw, 40px); color: var(--ms-footer-muted); }
 .ms-footer-band-star svg { width: clamp(14px, 1.3vw, 20px); height: auto; }

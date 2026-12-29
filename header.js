@@ -26,7 +26,7 @@
 
   /* ================================================================ MARKUP (links and labels) */
   var MARKUP = `
-<header class="ms-header" style="background: #000;" data-ms-header-root>
+<header class="ms-header" data-ms-header-root>
   <svg class="ms-header__defs" width="0" height="0" aria-hidden="true" focusable="false">
     <!-- the logo file is white on a black square; this turns its black into transparency so it sits cleanly on any dark surface -->
     <filter id="ms-header-logo-alpha" color-interpolation-filters="sRGB">
@@ -41,12 +41,17 @@
       </span>
     </a>
 
+    <div class="ms-header__actions">
+      <!-- contact call-to-action: long label on wide screens, short on phones (hidden on the contact page) -->
+      <!--<a class="ms-interaction-btn-split ms-interaction-btn-split--sm ms-header__cta ms-header__cta--long" href="/contact.html" data-ms-header-cta style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Book a Consultation</a>
+      <a class="ms-interaction-btn-split ms-interaction-btn-split--sm ms-header__cta ms-header__cta--short" href="/contact.html" data-ms-header-cta style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Contact Us</a>-->
     <button class="ms-header__trigger" type="button" aria-expanded="false" aria-controls="ms-menu" aria-label="Open menu" data-ms-trigger>
       <span class="ms-header__word" aria-hidden="true">
         <span class="ms-header__word-in"><span>Menu</span><span>Close</span></span>
       </span>
       <span class="ms-header__lines" aria-hidden="true"><span class="ms-header__line ms-header__line--a"></span><span class="ms-header__line ms-header__line--b"></span></span>
     </button>
+    </div>
   </div>
 
   <div class="ms-menu" id="ms-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-ms-menu>
@@ -94,7 +99,7 @@
           </li>
           <li class="ms-nav__item" style="--ms-i:4">
             <span class="ms-nav__num" aria-hidden="true">05</span>
-            <a class="ms-nav__link" href="/about.html" data-ms-key="about" target="_blank"><span class="ms-nav__mask"><span class="ms-nav__text">About Us</span></span></a>
+            <a class="ms-nav__link" href="https://messold.notion.site/About-Us-08ba52ddd94544cfb3336057c6c6f471?pvs=4" data-ms-key="about" target="_blank"><span class="ms-nav__mask"><span class="ms-nav__text">About Us</span></span></a>
           </li>
           <li class="ms-nav__item" style="--ms-i:5">
             <span class="ms-nav__num" aria-hidden="true">06</span>
@@ -114,6 +119,10 @@
           <span class="ms-menu__contact-label">Start a project</span>
           <span class="ms-menu__contact-value">hello@messold.com</span>
         </a>
+        <div class="ms-menu__ctas ms-interaction-btn-row">
+          <a class="ms-interaction-btn-split" href="/contact.html" style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Book a Consultation</a>
+          <a class="ms-interaction-btn-split" href="/contact.html" style="--ms-ix-fg: #2a2a27; --ms-ix-bg: #f3f1ec">Get a Quote</a>
+        </div>
       </aside>
 
       <div class="ms-menu__foot">
@@ -129,11 +138,14 @@
 
   /* ================================================================ STYLES (font files are found relative to this script: ../assets/fonts/) */
   var STYLES = `
-@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("../assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 
 /* the header is fixed, so the page never shifts when it arrives; it fades in instead of popping */
 [data-ms-header] { display: contents; }
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.ms-menu__statement,
+.ms-nav__link { --ms-fw-display: 300; }
 @keyframes ms-header-in { from { opacity: 0; } to { opacity: 1; } }
 .ms-header { animation: ms-header-in 0.4s ease both; }
 
@@ -177,7 +189,8 @@
 }
 .ms-header__bar::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: rgba(12, 12, 11, 0.8); border-bottom: 1px solid var(--ms-line);
+  /* the bar's black lives here (not on <header>), so it slides away with the bar when the page scrolls down */
+  background: linear-gradient(rgba(12, 12, 11, 0.8), rgba(12, 12, 11, 0.8)), #000; border-bottom: 1px solid var(--ms-line);
   -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
   transition: opacity 0.4s ease;
 }
@@ -186,6 +199,25 @@
 /* menu open: the overlay is the surface, the bar's own panel steps aside */
 .ms-header.is-open .ms-header__bar::before, .ms-header.is-closing .ms-header__bar::before { opacity: 0; transition-duration: 0.2s; }
 
+.ms-header__actions { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
+.ms-header .ms-header__cta { flex: none; }
+/* page link styles must not recolour the contact buttons */
+.ms-header .ms-interaction-btn-split { color: var(--_bg); background-color: var(--_fg); text-decoration: none; }
+.ms-header .ms-header__cta--short { display: none; }
+@media (max-width: 900px) {
+  .ms-header .ms-header__cta--long { display: none; }
+  .ms-header .ms-header__cta--short { display: inline-flex; height: 36px; padding: 0 14px; font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .ms-header__bar { gap: 10px; }
+  .ms-header__actions { gap: 4px; }
+  .ms-header .ms-header__cta--short { height: 34px; padding: 0 11px; font-size: 10.5px; letter-spacing: .1em; }
+}
+@media (max-width: 374px) { .ms-header .ms-header__cta--short { display: none; } }
+/* menu open: the panel has its own contact buttons, so the bar's one steps aside */
+.ms-header.is-open .ms-header__cta, .ms-header.is-closing .ms-header__cta { opacity: 0; pointer-events: none; }
+.ms-header__cta { transition: opacity .3s ease, scale .15s ease; }
+.ms-menu__ctas { margin-top: 28px; transition-delay: 0.9s !important; }
 .ms-header__logo { display: inline-flex; align-items: center; min-height: 48px; flex: 0 0 auto; }
 .ms-header__logo-crop { position: relative; display: block; height: var(--ms-logo-h); aspect-ratio: 4370 / 1155; overflow: hidden; }
 /* the file is 4500x1445 with black margins; these crop to the drawn logo (4370x1155 at 65,94) without changing its proportions */
@@ -244,7 +276,7 @@
   opacity: 0; transition: opacity 0.6s ease calc(0.5s + var(--ms-i, 0) * 0.055s), color 0.3s ease; }
 .ms-nav__link { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%;
   padding: clamp(5px, 1.05vh, 12px) 0 !important; text-align: left;
-  font-size: clamp(28px, min(3.7vw, 5.1vh), 58px) !important; font-weight: 300 !important; line-height: 1.08; letter-spacing: -0.035em !important;
+  font-size: clamp(28px, min(3.7vw, 5.1vh), 58px) !important; font-weight: var(--ms-fw-display, 350) !important; line-height: 1.08; letter-spacing: -0.035em !important;
   color: var(--ms-fg); transition: color 0.35s ease; }
 .ms-nav__mask { display: block; overflow: hidden; padding: 0.02em 0.08em 0.08em 0; margin-bottom: -0.06em; transition: transform 0.55s var(--ms-out); }
 .ms-nav__text { display: block; transform: translateY(112%); transition: transform 0.8s var(--ms-out) calc(0.3s + var(--ms-i, 0) * 0.055s); }
@@ -301,12 +333,12 @@
 .ms-menu__side > :not(.ms-menu__atmos) { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.9s var(--ms-out); }
 .ms-menu__id { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ms-dim); transition-delay: 0.62s !important; }
 .ms-menu__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ms-amber); }
-.ms-menu__statement { font-size: clamp(30px, 2.8vw, 46px); font-weight: 300; line-height: 1.04; letter-spacing: -0.035em; transition-delay: 0.72s !important; }
+.ms-menu__statement { font-size: clamp(30px, 2.8vw, 46px); font-weight: var(--ms-fw-display, 350); line-height: 1.04; letter-spacing: -0.035em; transition-delay: 0.72s !important; }
 .ms-menu__statement span { display: block; }
 .ms-menu__statement span + span { color: var(--ms-dim); }
 .ms-menu__contact { display: grid; gap: 8px; justify-items: start; transition-delay: 0.82s !important; }
 .ms-menu__contact-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ms-faint); }
-.ms-menu__contact-value { position: relative; padding-bottom: 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 300; }
+.ms-menu__contact-value { position: relative; padding-bottom: 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; }
 .ms-menu__contact-value::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.4; transform-origin: 0 50%; transition: transform 0.5s var(--ms-out), opacity 0.3s ease; }
 .ms-menu__contact:hover .ms-menu__contact-value::after { opacity: 1; transform: scaleX(1.06); }
 .ms-header.is-open .ms-menu__side::before { transform: none; }
@@ -442,6 +474,11 @@
 
     // logo filter needs the inline SVG; if the browser drops it, the plain white-on-black logo still reads on dark
     markCurrent();
+
+    // on the contact page itself the "contact" buttons would point to where the visitor already is
+    if (/\/contact(\.html?)?\/?$/i.test(window.location.pathname) || mount.getAttribute('data-ms-page') === 'contact') {
+      Array.prototype.forEach.call(root.querySelectorAll('[data-ms-header-cta], .ms-menu__ctas'), function (el) { el.parentNode.removeChild(el); });
+    }
 
     /* current page */
     function norm(p) {
@@ -646,3 +683,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load, { once: true });
   else load();
 })();
+

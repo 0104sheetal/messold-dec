@@ -7,14 +7,14 @@
 <meta name="claude:search" content="An immersive About us page for a digital studio, told in chapters: introduction, how it began, beliefs, culture journal, the people, client testimonials, the journey and a closing invitation. Monochrome editorial design with art-directed photography, clickable team profiles, a photo lightbox and a data-driven three-up video testimonial carousel. Story, values, team and client video testimonials come from the agency's own pages; studio photos are labelled placeholders.">
 <meta name="description" content="Inside our world: the people, ideas and story behind the studio.">
 <!-- PREVIEW WRAPPER ONLY — on your site, load about.css and the three scripts, then paste the <main class="about-page"> block between your header and footer. -->
-<link rel="preload" href="assets/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="cursor-btn.css">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script defer src="about.js"></script>
 </head>
-<body style="margin:0">
+<body data-ms-cursor="dot" style="margin:0">
 
 <!-- =====================================================================
      ABOUT US — "Inside our world"
@@ -467,7 +467,7 @@
   </section>
 
   <!-- 07 · THE STORY CONTINUES =========================================== -->
-  <section class="about-closing" id="about-closing" aria-labelledby="about-closing-title" data-about-chapter="07" data-about-chapter-title="The story continues">
+  <section class="about-closing" id="about-closing" data-ms-contact-cta aria-labelledby="about-closing-title" data-about-chapter="07" data-about-chapter-title="The story continues">
     <div class="about-closing__bg" aria-hidden="true" data-about-closing-bg><img src="assets/img/close-1600.webp" srcset="assets/img/close-800.webp 800w, assets/img/close-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div>
     <div class="about-wrap about-closing__in">
       <p class="about-closing__id" data-about-fade>The story continues <span aria-hidden="true">/</span> Messold Technologies</p>
@@ -475,7 +475,7 @@
       <div class="about-closing__row">
         <p class="about-closing__copy" data-about-fade>We&#8217;re still learning, still creating, and still finding new ways to make good ideas happen. Maybe the next chapter includes you.</p>
         <!-- Replace href with your contact page. -->
-        <a class="about-cta" href="/contact.html" target="_blank" data-about-fade><span>Let&#8217;s Talk</span><span class="about-cta__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+        <a class="ms-interaction-btn-split" href="/contact.html" target="_blank" data-about-fade style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Let&#8217;s Talk</a>
       </div>
       <p class="about-closing__end" aria-hidden="true"><span>Chapter 07</span><span>To be continued</span></p>
     </div>
@@ -545,5 +545,6 @@
 
 </main>
  <script src="footer.js" defer></script>
+<script src="cursor-btn.js" defer></script>
 </body>
 </html>

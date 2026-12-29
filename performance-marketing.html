@@ -6,32 +6,33 @@
     <title>Performance Marketing</title>
     <meta
       name="claude:search"
-      content="Performance marketing service page v7: campaign canvas hero, the growth gap (attention, the gap, sustainable growth — one image story), orbital growth engine, editorial service index, inside the commerce experience (pinned storefront from ad to order), the advertising editorial (one dominant ad creative, two supporting), the conversion lens, performance intelligence (one illustrative analytics report), engagement timeline, industries, FAQ, closing CTA. GSAP + ScrollTrigger, monochrome."
+      content="Performance marketing service page v7: campaign canvas hero, the growth gap (attention, the gap, sustainable growth — one image story), orbital growth engine, editorial service index, inside the commerce experience (pinned storefront from ad to order), case studies (an image-led gallery with one published figure per brand), in numbers (counted figures), the conversion lens, performance intelligence (one illustrative analytics report), engagement timeline, industries, FAQ, closing CTA. GSAP + ScrollTrigger, monochrome."
     />
     <!-- PREVIEW WRAPPER ONLY — on your site, load the CSS and the three scripts, then paste the <main class="pm-page"> block. -->
     <link
       rel="preload"
-      href="assets/fonts/GeneralSans-Regular.woff2"
+      href="assets/fonts/GeneralSans-Variable.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link rel="stylesheet" href="performance-marketing.css" />
+    <link rel="stylesheet" href="cursor-btn.css">
   </head>
-  <body style="margin: 0">
+  <body data-ms-cursor="dot" style="margin: 0">
     <!-- =====================================================================
      PM · Performance Marketing — v3 (ten experiences)
      Everything lives inside .pm-page; every class and id uses pm-.
-     Scripts: assets/vendor/gsap.min.js, assets/vendor/ScrollTrigger.min.js,
+     Scripts: assets/vendor/pm-gsap.min.js, assets/vendor/pm-ScrollTrigger.min.js,
      pm-service.js — all deferred. The page is complete without them.
      ===================================================================== -->
     <main class="pm-page" id="pm-page">
       <script>
         document.getElementById("pm-page").classList.add("pm-intro");
       </script>
-      <script src="header.js" data-page="home" defer></script>
+      <script src="header.js" data-page="performance-marketing" defer></script>
 
-      <nav class="pm-rail" aria-label="Page sections" data-pm-rail>
+      <!-- <nav class="pm-rail" aria-label="Page sections" data-pm-rail>
         <ol>
           <li>
             <a href="#pm-hero" data-pm-rail-link><span>Opening</span></a>
@@ -54,7 +55,7 @@
           </li>
           <li>
             <a href="#pm-studio" data-pm-rail-link
-              ><span>Creative strategy</span></a
+              ><span>Case studies</span></a
             >
           </li>
           <li>
@@ -67,10 +68,13 @@
             <a href="#pm-work" data-pm-rail-link><span>How we work</span></a>
           </li>
           <li>
+            <a href="#pm-proof" data-pm-rail-link><span>In numbers</span></a>
+          </li>
+          <li>
             <a href="#pm-final" data-pm-rail-link><span>Next step</span></a>
           </li>
         </ol>
-      </nav>
+      </nav> -->
 
       <!-- 01 · OPENING — the campaign canvas ================================ -->
       <!-- Built from Udd Studio, a Messold client: the video is a capture of uddstudio.com, the creative is their product photography. -->
@@ -101,16 +105,7 @@
               decision work harder.
             </p>
             <div class="pm-hero__ctas" data-pm-intro>
-              <a
-                class="pm-cta"
-                id="pm-hero-cta-approach"
-                href="#pm-engine"
-                data-pm-magnetic
-                ><span class="pm-cta__text">Explore our approach</span
-                ><span class="pm-arrow" aria-hidden="true"
-                  ><svg viewBox="0 0 20 20">
-                    <path d="M3 10h13M11 5l5 5-5 5" /></svg></span
-              ></a>
+              <a class="ms-interaction-btn-split" id="pm-hero-cta-approach" href="#pm-engine" style="--ms-ix-fg: #0d0d0c; --ms-ix-bg: #ffffff">Explore our approach</a>
               <a class="pm-link" id="pm-hero-cta-talk" href="contact.html" target="_blank"
                 ><span>Let&#8217;s talk growth</span
                 ><span class="pm-arrow" aria-hidden="true"
@@ -142,10 +137,10 @@
                     loop
                     playsinline
                     preload="metadata"
-                    poster="assets/video/udd-poster.webp"
+                    poster="assets/video/pm-hero-uddstudio-poster.webp"
                     aria-label="The Udd Studio storefront scrolling through its seasonal banners, categories and stylist's pick"
                   >
-                    <source src="assets/video/udd.mp4" type="video/mp4" />
+                    <source src="assets/video/pm-hero-uddstudio.mp4" type="video/mp4" />
                   </video>
                 </div>
                 <figcaption class="pm-canvas__tag pm-canvas__tag--store">
@@ -155,7 +150,7 @@
               <figure class="pm-canvas__ad" data-pm-intro data-pm-canvas-ad>
                 <div class="pm-canvas__adimg">
                   <img
-                    src="assets/img/udd-sapphire.webp"
+                    src="assets/img/pm-hero-uddstudio-ad.webp"
                     alt="Ad creative built from Udd Studio product photography: the Sapphire saree"
                     width="800"
                     height="1000"
@@ -266,12 +261,12 @@
                 class="pm-gg__frame"
                 data-pm-gg-frame
                 role="img"
-                aria-label="Illustrative campaign built from the Kraftsmiths store: an ad generates traffic, the journey fragments between ad and store, then strategy, creative, acquisition, storefront, conversion and optimisation come together as one experience."
+                aria-label="Illustrative campaign built from the Label Reyya store: an ad generates traffic, the journey fragments between ad and store, then strategy, creative, acquisition, storefront, conversion and optimisation come together as one experience."
               >
                 <div class="pm-gg__slices" data-pm-gg-slices aria-hidden="true">
                   <span class="pm-gg__slice" style="--k: 0"
                     ><img
-                      src="assets/img/kraftsmiths-hero.webp"
+                      src="assets/img/pm-problem-labelreyya.webp"
                       alt=""
                       width="1800"
                       height="1000"
@@ -279,7 +274,7 @@
                       decoding="async" /></span
                   ><span class="pm-gg__slice" style="--k: 1"
                     ><img
-                      src="assets/img/kraftsmiths-hero.webp"
+                      src="assets/img/pm-problem-labelreyya.webp"
                       alt=""
                       width="1800"
                       height="1000"
@@ -287,7 +282,7 @@
                       decoding="async" /></span
                   ><span class="pm-gg__slice" style="--k: 2"
                     ><img
-                      src="assets/img/kraftsmiths-hero.webp"
+                      src="assets/img/pm-problem-labelreyya.webp"
                       alt=""
                       width="1800"
                       height="1000"
@@ -295,7 +290,7 @@
                       decoding="async" /></span
                   ><span class="pm-gg__slice" style="--k: 3"
                     ><img
-                      src="assets/img/kraftsmiths-hero.webp"
+                      src="assets/img/pm-problem-labelreyya.webp"
                       alt=""
                       width="1800"
                       height="1000"
@@ -303,7 +298,7 @@
                       decoding="async" /></span
                   ><span class="pm-gg__slice" style="--k: 4"
                     ><img
-                      src="assets/img/kraftsmiths-hero.webp"
+                      src="assets/img/pm-problem-labelreyya.webp"
                       alt=""
                       width="1800"
                       height="1000"
@@ -311,7 +306,7 @@
                       decoding="async" /></span
                   ><span class="pm-gg__slice" style="--k: 5"
                     ><img
-                      src="assets/img/kraftsmiths-hero.webp"
+                      src="assets/img/pm-problem-labelreyya.webp"
                       alt=""
                       width="1800"
                       height="1000"
@@ -321,22 +316,22 @@
                 </div>
                 <div class="pm-gg__store" data-pm-gg-store aria-hidden="true">
                   <p class="pm-gg__nav">
-                    <span>Shop</span><span>Collections</span><b>KRAFTSMITHS</b
+                    <span>New arrivals</span><span>Collections</span><b>REYYA</b
                     ><span>Search</span><span>Cart</span>
                   </p>
                   <div class="pm-gg__buy">
-                    <small>Meera Jadau &amp; Pearl Choker Set</small>
-                    <p>Regal pearls.</p>
-                    <span>Add to cart — ₹3,999</span>
+                    <small>Afro Beige and White Dress</small>
+                    <p>Vacay in style.</p>
+                    <span>Add to cart</span>
                   </div>
                 </div>
                 <div class="pm-gg__ad" data-pm-gg-ad aria-hidden="true">
                   <p class="pm-gg__adtop">
-                    <i>K</i><b>Kraftsmiths</b><small>Sponsored</small>
+                    <i>R</i><b>Label Reyya</b><small>Sponsored</small>
                   </p>
-                  <p class="pm-gg__adline">Regal<br />pearls.</p>
+                  <p class="pm-gg__adline">Vacay<br />in style.</p>
                   <p class="pm-gg__adfoot">
-                    <span>Meera Jadau &amp; Pearl Choker Set</span
+                    <span>Afro Beige and White Dress</span
                     ><em>Shop now</em>
                   </p>
                 </div>
@@ -373,7 +368,7 @@
                 </ol>
               </div>
               <p class="pm-gg__foot">
-                Illustrative · built from the Kraftsmiths store
+                Illustrative · built from the Label Reyya store
               </p>
             </div>
           </div>
@@ -1445,7 +1440,7 @@
                   <div class="pm-art pm-art--creative">
                     <figure>
                       <img
-                        src="assets/img/esme-virelle-product.webp"
+                        src="assets/img/pm-engine-esme-product.webp"
                         alt=""
                         width="800"
                         height="1000"
@@ -1456,7 +1451,7 @@
                     </figure>
                     <figure>
                       <img
-                        src="assets/img/esme-virelle-worn.webp"
+                        src="assets/img/pm-engine-esme-worn.webp"
                         alt=""
                         width="800"
                         height="1000"
@@ -1483,7 +1478,7 @@
                   <div class="pm-art pm-art--page">
                     <div class="pm-art__pageimg">
                       <img
-                        src="assets/img/esme-solara.webp"
+                        src="assets/img/pm-engine-esme-solara.webp"
                         alt=""
                         width="800"
                         height="1000"
@@ -1817,7 +1812,7 @@
                       </div>
                       <div class="pm-sf__landing">
                         <img
-                          src="assets/img/weavingcult-hero.webp"
+                          src="assets/img/pm-shopify-weavingcult-hero.webp"
                           alt=""
                           width="1800"
                           height="1000"
@@ -1835,7 +1830,7 @@
                         <div class="pm-sf__gallery">
                           <div class="pm-sf__main">
                             <img
-                              src="assets/img/weavingcult-kohl-1.webp"
+                              src="assets/img/pm-shopify-weavingcult-kohl-1.webp"
                               alt=""
                               width="800"
                               height="1000"
@@ -1846,7 +1841,7 @@
                           <div class="pm-sf__thumbs">
                             <span
                               ><img
-                                src="assets/img/weavingcult-kohl-1.webp"
+                                src="assets/img/pm-shopify-weavingcult-kohl-1.webp"
                                 alt=""
                                 width="800"
                                 height="1000"
@@ -1854,7 +1849,7 @@
                                 decoding="async" /></span
                             ><span
                               ><img
-                                src="assets/img/weavingcult-kohl-3.webp"
+                                src="assets/img/pm-shopify-weavingcult-kohl-3.webp"
                                 alt=""
                                 width="800"
                                 height="1000"
@@ -1862,7 +1857,7 @@
                                 decoding="async" /></span
                             ><span
                               ><img
-                                src="assets/img/weavingcult-kohl-2.webp"
+                                src="assets/img/pm-shopify-weavingcult-kohl-2.webp"
                                 alt=""
                                 width="800"
                                 height="1000"
@@ -1916,7 +1911,7 @@
                       <p class="pm-sf__dhead">Your bag <span>1 item</span></p>
                       <div class="pm-sf__line">
                         <img
-                          src="assets/img/weavingcult-kohl-1.webp"
+                          src="assets/img/pm-shopify-weavingcult-kohl-1.webp"
                           alt=""
                           width="800"
                           height="1000"
@@ -1943,7 +1938,7 @@
                         </p>
                         <div class="pm-sf__pimg">
                           <img
-                            src="assets/img/weavingcult-hero.webp"
+                            src="assets/img/pm-shopify-weavingcult-hero.webp"
                             alt=""
                             width="1800"
                             height="1000"
@@ -2037,20 +2032,19 @@
           details are sample
         </p>
       </section>
-      <!-- 06 · THE ADVERTISING EDITORIAL — three creatives, one line ======== -->
-      <!-- Concepts built from client photography and copy (Udd Studio, Weaving Cult, Esme Crystal). Swap in the live ads when approved. -->
+      <!-- 06 · CASE STUDIES — image-led gallery, one figure per brand ========= -->
       <section
         class="pm-studio"
         id="pm-studio"
         data-pm-bg="light"
-        data-pm-chapter="Creative strategy"
+        data-pm-chapter="Case studies"
         aria-labelledby="pm-studio-title"
       >
         <div class="pm-wrap">
           <div class="pm-ae__head">
             <p class="pm-label" data-pm-fade>
               <span class="pm-label__num">06</span
-              ><span>Performance / Creative</span>
+              ><span>Performance / Case studies</span>
             </p>
             <h2 class="pm-ae__title" id="pm-studio-title" data-pm-words>
               Better campaigns start<br />with better decisions.
@@ -2060,88 +2054,109 @@
               <span>Smarter media decisions.</span>
             </p>
           </div>
-          <div class="pm-ae" data-pm-ae>
-            <figure class="pm-ae__ad pm-ae__ad--main" data-pm-ae-main>
-              <div class="pm-ae__media">
-                <img
-                  src="assets/img/udd-sarees.webp"
-                  alt="Advertisement concept for Udd Studio: the hand-painted Maheshwara saree, worn"
-                  width="1200"
-                  height="900"
-                  loading="lazy"
-                  sizes="(min-width: 1001px) 62vw, 100vw"
-                  decoding="async"
-                  style="object-position: 30% 50%"
-                />
-              </div>
-              <figcaption
-                class="pm-ae__type pm-ae__type--main"
-                aria-hidden="true"
-              >
-                <span class="pm-ae__brand">Udd Studio</span>
-                <span class="pm-ae__line">Sarees</span>
-                <span class="pm-ae__sub"
-                  >Inspired by sacred stories.<br />Art that lives on, in every
-                  thread.</span
-                >
-                <span class="pm-ae__cta">Explore sarees</span>
-              </figcaption>
-            </figure>
-            <figure class="pm-ae__ad pm-ae__ad--offer" data-pm-ae-side>
-              <div class="pm-ae__media">
-                <img
-                  src="assets/img/weavingcult-chandrika.webp"
-                  alt="Advertisement concept for Weaving Cult: the Chandrika Chanderi dress in silver-toned checks"
-                  width="800"
-                  height="1000"
-                  loading="lazy"
-                  sizes="(min-width: 1001px) 32vw, 100vw"
-                  decoding="async"
-                  style="object-position: 50% 25%"
-                />
-              </div>
-              <figcaption
-                class="pm-ae__type pm-ae__type--offer"
-                aria-hidden="true"
-              >
-                <span class="pm-ae__brand">Weaving Cult</span>
-                <span class="pm-ae__line">New<br />arrivals.</span>
-                <span class="pm-ae__cta">Shop new arrivals</span>
-              </figcaption>
-            </figure>
-            <figure class="pm-ae__ad pm-ae__ad--life" data-pm-ae-side>
-              <div class="pm-ae__media">
-                <img
-                  src="assets/img/esme-noma.webp"
-                  alt="Advertisement concept for Esme Crystal: the gold Noma ear cuff, worn"
-                  width="800"
-                  height="1000"
-                  loading="lazy"
-                  sizes="(min-width: 1001px) 32vw, 100vw"
-                  decoding="async"
-                  style="object-position: 50% 40%"
-                />
-              </div>
-              <figcaption
-                class="pm-ae__type pm-ae__type--life"
-                aria-hidden="true"
-              >
-                <span class="pm-ae__brand">Esme Crystal</span>
-                <span class="pm-ae__line"
-                  >Bestsellers.<br />Top ear cuffs.</span
-                >
-              </figcaption>
-            </figure>
           </div>
+        <!-- CASE STUDIES — image-led; brand, sector and one published figure each. The full story lives on each case-study page. -->
+        <div class="pm-cs" data-pm-cs>
+          <div class="pm-cs__viewport" data-pm-cs-viewport>
+            <ol class="pm-cs__track" data-pm-cs-track aria-label="Performance marketing case studies">
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="udd.html" data-pm-cs-card aria-label="Udd Studio case study: 5.4x return on ad spend">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-uddstudio.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async" style="object-position: 50% 50%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">01</span><span class="pm-cs__sector">Ethnic wear</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="5.4" data-pm-dec="1" data-pm-suffix="x">5.4x</b><small>Return on ad spend</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Udd Studio</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="leaf.html" data-pm-cs-card aria-label="Leaf Studios case study: 7.3x return on ad spend">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-leafstudios.webp" alt="" width="800" height="1200" loading="lazy" decoding="async" style="object-position: 50% 40%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">02</span><span class="pm-cs__sector">Audio electronics</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="7.3" data-pm-dec="1" data-pm-suffix="x">7.3x</b><small>Return on ad spend</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Leaf Studios</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="phuljhadi.html" data-pm-cs-card aria-label="Phuljhadi case study: 1,02,638 annual orders received">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-phuljhadi.webp" alt="" width="1200" height="1638" loading="lazy" decoding="async" style="object-position: 50% 24%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">03</span><span class="pm-cs__sector">Jewellery</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="102638" data-pm-fmt="in">1,02,638</b><small>Annual orders received</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Phuljhadi</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="janasya.html" data-pm-cs-card aria-label="Janasya case study: 6.1x return on ad spend">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-janasya.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async" style="object-position: 45% 50%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">04</span><span class="pm-cs__sector">Apparel</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="6.1" data-pm-dec="1" data-pm-suffix="x">6.1x</b><small>Return on ad spend</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Janasya</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="powersutra.html" data-pm-cs-card aria-label="Powersutra case study: ₹5.5 crore sales">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-powersutra.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 40%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">05</span><span class="pm-cs__sector">Custom-fit fashion</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="5.5" data-pm-dec="1" data-pm-prefix="₹" data-pm-suffix=" Cr">₹5.5 Cr</b><small>Sales</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Powersutra</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="harrys.html" data-pm-cs-card aria-label="Harry's case study: 4.3x return on ad spend">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-harrys.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async" style="object-position: 50% 40%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">06</span><span class="pm-cs__sector">Grooming</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="4.3" data-pm-dec="1" data-pm-suffix="x">4.3x</b><small>Return on ad spend</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Harry's</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="ritualistic.html" data-pm-cs-card aria-label="Ritualistic case study: 450% roas growth">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-ritualistic.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async" style="object-position: 35% 55%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">07</span><span class="pm-cs__sector">Home decor</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="450" data-pm-suffix="%">450%</b><small>ROAS growth</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">Ritualistic</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item" data-pm-cs-item>
+                <a class="pm-cs__card" href="kimtrue.html" data-pm-cs-card aria-label="KimTrue case study: 55% retention rate">
+                  <span class="pm-cs__media"><img src="assets/img/pm-cases-kimtrue.webp" alt="" width="828" height="772" loading="lazy" decoding="async" style="object-position: 50% 50%" /></span>
+                  <span class="pm-cs__shade" aria-hidden="true"></span>
+                  <span class="pm-cs__top" aria-hidden="true"><span class="pm-cs__idx">08</span><span class="pm-cs__sector">Beauty</span></span>
+                  <span class="pm-cs__metric" aria-hidden="true"><b data-pm-count="55" data-pm-suffix="%">55%</b><small>Retention rate</small></span>
+                  <span class="pm-cs__foot" aria-hidden="true"><span class="pm-cs__brand">KimTrue</span><span class="pm-cs__go"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span></span>
+                </a>
+              </li>
+              <li class="pm-cs__item pm-cs__item--all" data-pm-cs-item>
+                <a class="pm-cs__all" href="work.html">
+                  <span class="pm-cs__allnum" aria-hidden="true">16</span>
+                  <span class="pm-cs__alltext">case studies, every one with its results</span>
+                  <span class="pm-cs__allcta"><span>See all work</span><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span>
+                </a>
+              </li>
+            </ol>
+          </div>
+          <div class="pm-cs__bar">
+            <p class="pm-cs__count" aria-hidden="true"><b>Case studies</b><span data-pm-cs-num>01</span> / 08</p>
+            <span class="pm-cs__progress" aria-hidden="true"><i data-pm-cs-prog></i></span>
+            <div class="pm-cs__nav">
+              <button class="pm-cs__btn" type="button" data-pm-cs-prev aria-label="Previous case study"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17 10H4M9 5l-5 5 5 5" /></svg></span></button>
+              <button class="pm-cs__btn" type="button" data-pm-cs-next aria-label="Next case study"><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="pm-wrap">
           <div class="pm-ae__foot" data-pm-fade>
             <p class="pm-ae__services">
               Meta Ads <i aria-hidden="true">·</i> Google Ads
               <i aria-hidden="true">·</i> Creative Strategy
               <i aria-hidden="true">·</i> Media Planning
             </p>
-            <p class="pm-ae__note">
-              Illustrative concepts · built from client photography
-            </p>
+            <a class="pm-link pm-ae__all" href="work.html"><span>See all case studies</span><span class="pm-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg></span></a>
           </div>
         </div>
       </section>
@@ -2187,7 +2202,7 @@
                     <div class="pm-pdp__gallery" data-pm-lens-region="0">
                       <div class="pm-pdp__hero">
                         <img
-                          src="assets/img/janasya-1.webp"
+                          src="assets/img/pm-lens-janasya-1.webp"
                           alt=""
                           width="800"
                           height="1000"
@@ -2198,7 +2213,7 @@
                       <div class="pm-pdp__thumbs">
                         <span
                           ><img
-                            src="assets/img/janasya-1.webp"
+                            src="assets/img/pm-lens-janasya-1.webp"
                             alt=""
                             width="800"
                             height="1000"
@@ -2206,7 +2221,7 @@
                             decoding="async" /></span
                         ><span
                           ><img
-                            src="assets/img/janasya-2.webp"
+                            src="assets/img/pm-lens-janasya-2.webp"
                             alt=""
                             width="800"
                             height="1000"
@@ -2214,7 +2229,7 @@
                             decoding="async" /></span
                         ><span
                           ><img
-                            src="assets/img/janasya-3.webp"
+                            src="assets/img/pm-lens-janasya-3.webp"
                             alt=""
                             width="800"
                             height="1000"
@@ -2280,7 +2295,7 @@
                     <div class="pm-phone">
                       <div class="pm-phone__screen">
                         <img
-                          src="assets/shots/janasya-mobile-pdp.webp"
+                          src="assets/shots/pm-lens-janasya-mobile-pdp.webp"
                           alt=""
                           width="600"
                           height="3560"
@@ -2657,7 +2672,7 @@
                 ><span class="pm-inds__name">D2C &amp; ecommerce</span
                 ><span class="pm-inds__thumb"
                   ><img
-                    src="assets/shots/udd-landing.webp"
+                    src="assets/shots/pm-industries-uddstudio-landing.webp"
                     alt=""
                     width="1440"
                     height="900"
@@ -2671,7 +2686,7 @@
                 ><span class="pm-inds__name">Fashion &amp; apparel</span
                 ><span class="pm-inds__thumb"
                   ><img
-                    src="assets/img/weavingcult-kohl-3.webp"
+                    src="assets/img/pm-shopify-weavingcult-kohl-3.webp"
                     alt=""
                     width="800"
                     height="1000"
@@ -2684,7 +2699,7 @@
                 ><span class="pm-inds__name">Beauty &amp; personal care</span
                 ><span class="pm-inds__thumb"
                   ><img
-                    src="assets/img/harrys.webp"
+                    src="assets/img/pm-industries-harrys.webp"
                     alt=""
                     width="1200"
                     height="900"
@@ -2698,13 +2713,13 @@
                 ><span class="pm-inds__name">Jewellery &amp; accessories</span
                 ><span class="pm-inds__thumb"
                   ><img
-                    src="assets/img/kraftsmiths-hero.webp"
+                    src="assets/img/pm-industries-esme-earcuff.webp"
                     alt=""
-                    width="1800"
-                    height="1000"
+                    width="1080"
+                    height="1350"
                     loading="lazy"
                     decoding="async"
-                    style="object-position: 70% 50%"
+                    style="object-position: 50% 40%"
                 /></span>
               </li>
               <li class="pm-inds__row" data-pm-ind-row>
@@ -2712,7 +2727,7 @@
                 ><span class="pm-inds__name">Lifestyle &amp; home</span
                 ><span class="pm-inds__thumb"
                   ><img
-                    src="assets/img/ritualistic.webp"
+                    src="assets/img/pm-industries-ritualistic.webp"
                     alt=""
                     width="1800"
                     height="1000"
@@ -2726,7 +2741,7 @@
                 ><span class="pm-inds__name">Consumer brands</span
                 ><span class="pm-inds__thumb"
                   ><img
-                    src="assets/img/leaf-studios.webp"
+                    src="assets/img/pm-industries-leafstudios.webp"
                     alt=""
                     width="800"
                     height="1000"
@@ -2736,36 +2751,72 @@
               </li>
             </ul>
           </div>
-          <!-- CASE STUDY — figures as published on Messold's Udd Studio case study (udd.html). -->
-          <article class="pm-case" id="pm-case">
-            <p class="pm-case__label">Selected work</p>
-            <h3 class="pm-case__title">
-              <a href="udd.html"
-                >Udd Studio — handcrafted ethnic wear, taken from national to
-                international</a
-              >
-            </h3>
-            <dl class="pm-case__results">
-              <div>
-                <dt>ROAS</dt>
-                <dd>5.4x</dd>
-              </div>
-              <div>
-                <dt>Sales, FY24–25</dt>
-                <dd>₹7.1 Cr</dd>
-              </div>
-              <div>
-                <dt>International markets</dt>
-                <dd>8+</dd>
-              </div>
-            </dl>
-          </article>
+          <!-- Get a Quote — kept from the old "Selected work" block -->
+          <div class="pm-inds__cta">
+            <a class="ms-interaction-btn-split" href="contact.html" target="_blank" style="--ms-ix-fg: #ffffff; --ms-ix-bg: #111111">Get a Quote</a>
+          </div>
         </div>
         <div
           class="pm-preview pm-preview--ind"
           data-pm-ind-preview
           aria-hidden="true"
         ></div>
+      </section>
+      <!-- IN NUMBERS — 55+ projects and 41 performance-marketing brands across 7 industries are counted from the Our Work portfolio.
+           100M+ orders and 120% growth are Messold's own published figures; keep the evidence on file.
+           To add a figure (e.g. total revenue generated), copy an <li class="pm-proof__item"> and set data-pm-count / -prefix / -suffix / -dec. -->
+      <section
+        class="pm-proof pm-dark"
+        id="pm-proof"
+        data-pm-bg="ink"
+        data-pm-chapter="In numbers"
+        aria-labelledby="pm-proof-title"
+      >
+        <div class="pm-grain" aria-hidden="true"></div>
+        <div class="pm-wrap">
+          <div class="pm-proof__head">
+            <p class="pm-label" data-pm-fade>
+              <span class="pm-label__num">In numbers</span><span>Messold performance marketing</span>
+            </p>
+            <h2 class="pm-proof__title" id="pm-proof-title" data-pm-words>
+              The work, counted.
+            </h2>
+          </div>
+          <ul class="pm-proof__grid">
+            <li class="pm-proof__item pm-proof__item--lead" data-pm-proof-item>
+              <span class="pm-proof__rule" aria-hidden="true"></span>
+              <b class="pm-proof__num" data-pm-count="55" data-pm-suffix="+" aria-hidden="true">55+</b>
+              <span class="pm-sr">55 or more</span>
+              <span class="pm-proof__name">Projects delivered</span>
+              <span class="pm-proof__note">Campaigns and Shopify builds for consumer brands</span>
+            </li>
+            <li class="pm-proof__item" data-pm-proof-item>
+              <span class="pm-proof__rule" aria-hidden="true"></span>
+              <b class="pm-proof__num" data-pm-count="41" aria-hidden="true">41</b>
+              <span class="pm-sr">41</span>
+              <span class="pm-proof__name">Brands on performance marketing</span>
+              <span class="pm-proof__note">Across 7 industries</span>
+            </li>
+            <li class="pm-proof__item" data-pm-proof-item>
+              <span class="pm-proof__rule" aria-hidden="true"></span>
+              <b class="pm-proof__num" data-pm-count="100" data-pm-suffix="M+" aria-hidden="true">100M+</b>
+              <span class="pm-sr">100 million or more</span>
+              <span class="pm-proof__name">Orders processed for clients</span>
+            </li>
+            <li class="pm-proof__item" data-pm-proof-item>
+              <span class="pm-proof__rule" aria-hidden="true"></span>
+              <b class="pm-proof__num" data-pm-count="120" data-pm-suffix="%" aria-hidden="true">120%</b>
+              <span class="pm-sr">120 percent</span>
+              <span class="pm-proof__name">Average annual client growth</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pm-proof__brands">
+          <p class="pm-wrap pm-proof__blabel">Brands we&#8217;ve run performance marketing for</p>
+          <p class="pm-sr">Udd Studio, Phuljhadi, Theme My Party, Leaf Studios, Powersutra, Mini Klub, Janasya, Harry's, Desi Drama Queen, Rock Your Baby, Sila Atelier, Ritualistic, Mystiq Living, KimTrue, Label Reyya, House of Awadh, MMT Acoustix, Taurus, Esme Crystal, Kent RO, Offiga, Classicuir, Party Supplies India, KindSoul, Fishermans Hub, Bohemian Soul, Mayin Clothing, Ninobello, Ethnic Trends By Shaheen, Kraftsmith, House Of Nitya, Litlmeu, Weaving Cult, Rutambhara, Fibre World, Love A Lot, Nackers, Reprise, Clazep, Toys Market, Spatika Clothing</p>
+          <div class="pm-proof__row" aria-hidden="true"><ul><li>Udd Studio</li><li>Phuljhadi</li><li>Theme My Party</li><li>Leaf Studios</li><li>Powersutra</li><li>Mini Klub</li><li>Janasya</li><li>Harry's</li><li>Desi Drama Queen</li><li>Rock Your Baby</li><li>Sila Atelier</li><li>Ritualistic</li><li>Mystiq Living</li><li>KimTrue</li><li>Label Reyya</li><li>House of Awadh</li><li>MMT Acoustix</li><li>Taurus</li><li>Esme Crystal</li><li>Kent RO</li><li>Offiga</li></ul><ul><li>Udd Studio</li><li>Phuljhadi</li><li>Theme My Party</li><li>Leaf Studios</li><li>Powersutra</li><li>Mini Klub</li><li>Janasya</li><li>Harry's</li><li>Desi Drama Queen</li><li>Rock Your Baby</li><li>Sila Atelier</li><li>Ritualistic</li><li>Mystiq Living</li><li>KimTrue</li><li>Label Reyya</li><li>House of Awadh</li><li>MMT Acoustix</li><li>Taurus</li><li>Esme Crystal</li><li>Kent RO</li><li>Offiga</li></ul></div>
+          <div class="pm-proof__row pm-proof__row--rev" aria-hidden="true"><ul><li>Classicuir</li><li>Party Supplies India</li><li>KindSoul</li><li>Fishermans Hub</li><li>Bohemian Soul</li><li>Mayin Clothing</li><li>Ninobello</li><li>Ethnic Trends By Shaheen</li><li>Kraftsmith</li><li>House Of Nitya</li><li>Litlmeu</li><li>Weaving Cult</li><li>Rutambhara</li><li>Fibre World</li><li>Love A Lot</li><li>Nackers</li><li>Reprise</li><li>Clazep</li><li>Toys Market</li><li>Spatika Clothing</li></ul><ul><li>Classicuir</li><li>Party Supplies India</li><li>KindSoul</li><li>Fishermans Hub</li><li>Bohemian Soul</li><li>Mayin Clothing</li><li>Ninobello</li><li>Ethnic Trends By Shaheen</li><li>Kraftsmith</li><li>House Of Nitya</li><li>Litlmeu</li><li>Weaving Cult</li><li>Rutambhara</li><li>Fibre World</li><li>Love A Lot</li><li>Nackers</li><li>Reprise</li><li>Clazep</li><li>Toys Market</li><li>Spatika Clothing</li></ul></div>
+        </div>
       </section>
       <!-- FAQ — a quiet interlude before the close =========================== -->
       <section
@@ -3077,6 +3128,7 @@
       <!-- 10 · FINAL CONVERSION EXPERIENCE =================================== -->
       <section
         class="pm-final pm-dark"
+        data-ms-contact-cta
         id="pm-final"
         data-pm-bg="ink"
         data-pm-chapter="Next step"
@@ -3108,24 +3160,22 @@
               next move.
             </p>
             <a
-              class="pm-final__cta"
+              class="pm-final__cta ms-interaction-btn-split"
+              data-ms-btn
+              style="--ms-ix-fg: #ffffff; --ms-ix-bg: #111111"
               id="pm-final-cta"
               href="/contact.html" target="_blank"
               data-pm-magnetic
               data-pm-final-cta
-              ><span class="pm-final__ctatext">Discuss your growth goals</span
-              ><span class="pm-final__ctadot" aria-hidden="true"
-                ><span class="pm-arrow" aria-hidden="true"
-                  ><svg viewBox="0 0 20 20">
-                    <path d="M3 10h13M11 5l5 5-5 5" /></svg></span></span
-            ></a>
+              >Discuss your growth goals</a>
           </div>
         </div>
       </section>
     </main>
      <script src="footer.js" defer></script>
-    <script src="assets/vendor/gsap.min.js" defer></script>
-    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/pm-gsap.min.js" defer></script>
+    <script src="assets/vendor/pm-ScrollTrigger.min.js" defer></script>
     <script src="performance-marketing.js" defer></script>
-  </body>
+  <script src="cursor-btn.js" defer></script>
+</body>
 </html>

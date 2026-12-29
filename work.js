@@ -94,6 +94,7 @@
     if (s.q && d.search.indexOf(s.q) < 0) return false;
     return true;
   }
+  // counts keep updating even while hidden (work-hide-counts in work.html / work.css), so they are right the moment they are shown again
   function counts() {
     catBtns.forEach(function (b) {
       var v = b.getAttribute('data-work-cat'), n = data.filter(function (d) { return match(d, { cat: v, ind: state.ind, ch: v === 'mkt' ? state.ch : 'all', q: state.q }); }).length;
@@ -383,7 +384,7 @@
     sum.className = 'work-preview__summary' + (s ? '' : ' work-preview__summary--pending');
     var links = $('[data-work-pv-links]', dlg), site = d.el.getAttribute('data-work-site');
     links.innerHTML = '';
-    if (site) { var a = document.createElement('a'); a.className = 'work-preview__link'; a.href = site; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = '<span>Visit website</span>' + ARROW_UR; links.appendChild(a); }
+    if (site) { var a = document.createElement('a'); a.className = 'work-preview__link ms-interaction-btn-split'; a.setAttribute('data-ms-btn', ''); a.style.cssText = '--ms-ix-fg: #111111; --ms-ix-bg: #ffffff'; a.href = site; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Visit Website'; links.appendChild(a); }
     else { var p = document.createElement('p'); p.className = 'work-preview__pending'; p.textContent = d.el.hasAttribute('data-work-placeholder') ? 'Placeholder project — case study or website link to be added.' : 'No public link for this project.'; links.appendChild(p); }
     pv = d;
   }

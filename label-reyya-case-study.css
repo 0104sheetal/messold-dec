@@ -1,3 +1,4 @@
+@font-face { font-family: "General Sans"; src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 /* Label Reyya case study — "A Life Less Ordinary."  Every selector is scoped to .label-reyya-case-study (.label-reyya-case-study).
    The CSS default of every scene is its composed final state (no JavaScript, reduced motion). GSAP timelines in main.js
    animate from the "before" states. .label-reyya-case-study.ry--live = GSAP running; .label-reyya-case-study.ry--desk = desktop (pinned) mode.
@@ -35,7 +36,7 @@
 .label-reyya-case-study .ry-folio span { color: inherit; padding-right: .9em; border-right: 1px solid currentColor; }
 .label-reyya-case-study .ry-ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
 .label-reyya-case-study .ry-ln > span { display: block; }
-.label-reyya-case-study .ry-h2 { font-size: var(--h2); font-weight: 300; letter-spacing: -.035em; line-height: 1.02; }
+.label-reyya-case-study .ry-h2 { font-size: var(--h2); font-weight: var(--ms-fw-display, 350); letter-spacing: -.035em; line-height: 1.02; }
 .label-reyya-case-study .ry-cap { font-size: .72rem; line-height: 1.45; color: var(--k3); }
 .label-reyya-case-study .ry-ink .ry-cap, .label-reyya-case-study .ry-ink .ry-folio { color: var(--k4); }
 
@@ -57,7 +58,7 @@
 .label-reyya-case-study .ry-hero__cap { position: absolute; left: var(--pad); top: 14px; font-size: .7rem; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
 .label-reyya-case-study .ry-hero__detail { position: absolute; right: var(--pad); bottom: -22%; width: 26%; aspect-ratio: 3 / 4; overflow: hidden; box-shadow: 0 22px 44px rgba(8, 8, 8, .22); z-index: 2; }
 .label-reyya-case-study .ry-hero__detail img { width: 100%; height: 100%; object-fit: cover; }
-.label-reyya-case-study .ry-hero__h { margin-top: clamp(40px, 11vw, 60px); font-size: clamp(46px, 13.4vw, 76px); font-weight: 300; letter-spacing: -.05em; line-height: .92; color: var(--k1); }
+.label-reyya-case-study .ry-hero__h { margin-top: clamp(40px, 11vw, 60px); font-size: clamp(46px, 13.4vw, 76px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: .92; color: var(--k1); }
 .label-reyya-case-study .ry-hero__h .ry-ln:nth-child(2) { padding-left: 1.5em; }
 .label-reyya-case-study .ry-hero__h .ry-ln:nth-child(3) { padding-left: .55em; }
 .label-reyya-case-study .ry-hero__copy { display: grid; gap: 26px; margin-top: 26px; }
@@ -79,7 +80,7 @@
 .label-reyya-case-study .ry-pg__fig img { object-position: 50% 30%; }
 .label-reyya-case-study .ry-pg__txt { margin-top: 16px; display: grid; gap: 4px; max-width: 34ch; }
 .label-reyya-case-study .ry-pg__k { font-size: .74rem; color: var(--k3); }
-.label-reyya-case-study .ry-pg__t { font-size: clamp(18px, 1.6vw, 24px); font-weight: 300; letter-spacing: -.015em; line-height: 1.25; }
+.label-reyya-case-study .ry-pg__t { font-size: clamp(18px, 1.6vw, 24px); font-weight: 400; letter-spacing: -.015em; line-height: 1.25; }
 .label-reyya-case-study .ry-pg--emb { display: grid; }
 .label-reyya-case-study .ry-pg__under { width: 84%; }
 .label-reyya-case-study .ry-pg__over { position: absolute; right: 0; top: 34%; width: 52%; aspect-ratio: 1404 / 1287; overflow: hidden; clip-path: var(--cut-b); box-shadow: 0 30px 60px rgba(8, 8, 8, .22); transform: rotate(-2deg); }
@@ -96,7 +97,7 @@
 .label-reyya-case-study .ry-season__copy { display: grid; gap: 20px; align-content: start; max-width: 560px; }
 .label-reyya-case-study .ry-season__now { display: flex; align-items: baseline; gap: 14px; }
 .label-reyya-case-study .ry-season__nowk { font-size: .74rem; color: var(--k3); }
-.label-reyya-case-study .ry-season__word { position: relative; display: inline-grid; overflow: hidden; font-size: clamp(22px, 2vw, 30px); font-weight: 300; letter-spacing: -.02em; line-height: 1.2; }
+.label-reyya-case-study .ry-season__word { position: relative; display: inline-grid; overflow: hidden; font-size: clamp(22px, 2vw, 30px); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 .label-reyya-case-study .ry-season__word b { grid-area: 1 / 1; }
 .label-reyya-case-study .ry-season__word b:not(:last-child) { visibility: hidden; }
 .label-reyya-case-study .ry-ch { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 13px 0; border-top: 1px solid rgba(8, 8, 8, .14); transition: opacity .5s var(--e); }
@@ -109,7 +110,7 @@
 .label-reyya-case-study .ry-season__world figure { overflow: hidden; }
 .label-reyya-case-study .ry-season__a { grid-column: 1 / 5; aspect-ratio: 2 / 3; clip-path: var(--cut-a); }
 .label-reyya-case-study .ry-season__b { grid-column: 4 / 7; grid-row: 1; margin-top: 30%; aspect-ratio: 2 / 3; clip-path: var(--cut-b); box-shadow: -20px 30px 60px rgba(8, 8, 8, .18); }
-.label-reyya-case-study .ry-season__home { grid-column: 1 / -1; margin-top: 18px; font-size: clamp(44px, 12vw, 108px); font-weight: 300; letter-spacing: -.045em; line-height: .94; }
+.label-reyya-case-study .ry-season__home { grid-column: 1 / -1; margin-top: 18px; font-size: clamp(44px, 12vw, 108px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.045em; line-height: .94; }
 .label-reyya-case-study .ry-season__home .ry-ln { display: inline-block; vertical-align: top; }
 .label-reyya-case-study .ry-season__o { aspect-ratio: 2 / 3; clip-path: var(--cut-c); }
 .label-reyya-case-study .ry-season__o--1 { grid-column: 1 / 3; }
@@ -139,7 +140,7 @@
 .label-reyya-case-study .ry-com__copy { display: grid; gap: 22px; max-width: 560px; align-content: start; }
 .label-reyya-case-study .ry-com__states { display: grid; }
 .label-reyya-case-study .ry-st { padding: 14px 0; border-top: 1px solid rgba(8, 8, 8, .14); transition: color .4s var(--e); }
-.label-reyya-case-study .ry-st h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.label-reyya-case-study .ry-st h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
 .label-reyya-case-study .ry-st ul { margin-top: 8px; display: grid; gap: 2px; font-size: 13.5px; color: var(--k2); }
 .label-reyya-case-study .ry-st ul li::before { content: ""; display: inline-block; width: 12px; height: 1px; margin-right: 9px; vertical-align: middle; background: var(--k3); }
 .label-reyya-case-study .ry-com__scene { position: relative; display: grid; gap: 18px; }
@@ -168,7 +169,7 @@
 .label-reyya-case-study .ry-sc__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5em; margin-top: .5em; }
 .label-reyya-case-study .ry-sc__info { display: grid; gap: .8em; align-content: start; }
 .label-reyya-case-study .ry-sc__k { font-size: .82em; letter-spacing: .08em; text-transform: uppercase; color: var(--k3); }
-.label-reyya-case-study .ry-sc__name { font-size: 1.5em; font-weight: 300; line-height: 1.2; }
+.label-reyya-case-study .ry-sc__name { font-size: 1.5em; font-weight: 400; line-height: 1.2; }
 .label-reyya-case-study .ry-sc__story { color: var(--k2); line-height: 1.45; }
 .label-reyya-case-study .ry-sc__sizes { display: flex; flex-wrap: wrap; gap: .4em; }
 .label-reyya-case-study .ry-sc__sizes span { min-width: 2.6em; text-align: center; padding: .4em 0; border: 1px solid rgba(8, 8, 8, .16); border-radius: .3em; }
@@ -220,7 +221,7 @@
 .label-reyya-case-study .ry-grow__b { width: 58%; margin: -34% 0 0 auto; aspect-ratio: 2 / 3; clip-path: var(--cut-b); box-shadow: -24px 30px 60px rgba(8, 8, 8, .2); }
 .label-reyya-case-study .ry-grow__big { display: none; }
 .label-reyya-case-study .ry-grow__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.label-reyya-case-study .ry-num__v { overflow: hidden; font-size: clamp(76px, 24vw, 150px); font-weight: 300; letter-spacing: -.06em; line-height: .9; }
+.label-reyya-case-study .ry-num__v { overflow: hidden; font-size: clamp(76px, 24vw, 150px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.06em; line-height: .9; }
 .label-reyya-case-study .ry-num__v span { display: block; color: var(--k1); }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .label-reyya-case-study .ry-num__v span, .label-reyya-case-study .ry-big span { color: transparent; -webkit-background-clip: text; background-clip: text; background-size: cover; background-position: 50% 40%; }
@@ -228,13 +229,13 @@
   .label-reyya-case-study .ry-num--2 .ry-num__v span, .label-reyya-case-study .ry-big--2 span { background-image: url(assets/img/red-900.webp); }
 }
 .label-reyya-case-study .ry-num__l { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(8, 8, 8, .2); font-size: .8rem; letter-spacing: .04em; color: var(--k2); }
-.label-reyya-case-study .ry-grow__h { font-size: clamp(34px, 4.4vw, 72px); font-weight: 300; letter-spacing: -.04em; line-height: 1; }
+.label-reyya-case-study .ry-grow__h { font-size: clamp(34px, 4.4vw, 72px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.04em; line-height: 1; }
 .label-reyya-case-study .ry-grow__cap { max-width: 64ch; }
 
 /* ================================================================ VOICE */
 .label-reyya-case-study .ry-voice__stage { position: relative; padding: var(--sy) var(--pad); display: grid; gap: 36px; }
 .label-reyya-case-study .ry-voice__img { width: min(70%, 380px); aspect-ratio: 2 / 3; overflow: hidden; clip-path: var(--cut-c); }
-.label-reyya-case-study .ry-voice__q blockquote p { font-size: clamp(21px, 2.1vw, 34px); font-weight: 300; line-height: 1.32; letter-spacing: -.018em; color: var(--k1); }
+.label-reyya-case-study .ry-voice__q blockquote p { font-size: clamp(21px, 2.1vw, 34px); font-weight: var(--ms-fw-display, 350); line-height: 1.32; letter-spacing: -.018em; color: var(--k1); }
 .label-reyya-case-study .ry-voice__q figcaption { margin-top: 24px; display: grid; gap: 2px; font-size: 14px; }
 .label-reyya-case-study .ry-voice__q figcaption span { color: var(--k3); }
 .label-reyya-case-study .ry-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -245,7 +246,7 @@
 .label-reyya-case-study .ry-next__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 8, .15), rgba(8, 8, 8, .1) 40%, rgba(8, 8, 8, .78)); }
 .label-reyya-case-study .ry-next__img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--e); }
 .label-reyya-case-study .ry-next__k { font-size: .78rem; color: var(--k4); }
-.label-reyya-case-study .ry-next__name { justify-self: start; font-size: clamp(48px, 9vw, 156px); font-weight: 300; letter-spacing: -.05em; line-height: .92; }
+.label-reyya-case-study .ry-next__name { justify-self: start; font-size: clamp(48px, 9vw, 156px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.05em; line-height: .92; }
 .label-reyya-case-study .ry-next__sub { color: var(--k4); font-size: 15px; }
 .label-reyya-case-study .ry-next__go { margin-top: 10px; display: inline-flex; align-items: center; gap: 14px; justify-self: start; font-size: 14px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, .45); }
 .label-reyya-case-study .ry-next__go i { width: 28px; height: 1px; background: currentColor; position: relative; transition: width .5s var(--e); }
@@ -260,7 +261,7 @@
   .label-reyya-case-study .ry-hero__frame { aspect-ratio: 5 / 4; }
   .label-reyya-case-study .ry-hero__img { object-position: 50% 6%; }
   .label-reyya-case-study .ry-hero__detail { width: 23%; right: calc(var(--pad) + 4%); bottom: -16%; }
-  .label-reyya-case-study .ry-hero__h { margin-top: 64px; font-size: clamp(64px, 10.4vw, 100px); }
+  .label-reyya-case-study .ry-hero__h { margin-top: 64px; font-size: clamp(64px, 10.4vw, 100px); font-weight: var(--ms-fw-display, 350); }
   .label-reyya-case-study .ry-hero__copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; margin-top: 36px; }
   .label-reyya-case-study .ry-world__track { grid-template-columns: 1fr 1fr; column-gap: 32px; }
   .label-reyya-case-study .ry-pg--intro { grid-column: 1 / -1; }
@@ -292,7 +293,7 @@
   .label-reyya-case-study .ry-hero__frame { position: absolute; left: var(--fx); right: 0; top: 0; bottom: 0; aspect-ratio: auto; z-index: 2; }
   .label-reyya-case-study .ry-hero__img { object-position: 50% 8%; }
   .label-reyya-case-study .ry-hero__h { position: absolute; left: var(--hx); top: var(--hy); margin: 0; z-index: 1; white-space: nowrap;
-    font-size: clamp(56px, min(7.6vw, 12svh), 140px); }
+    font-size: clamp(56px, min(7.6vw, 12svh), 140px); font-weight: var(--ms-fw-display, 350); }
   .label-reyya-case-study .ry-hero__h .ry-ln:nth-child(2) { padding-left: 3.2em; }
   .label-reyya-case-study .ry-hero__h .ry-ln:nth-child(3) { padding-left: 1.5em; }
   .label-reyya-case-study .ry-hero__h--light { display: block; left: calc(var(--hx) - var(--fx)); color: var(--k6); text-shadow: 0 2px 30px rgba(60, 24, 0, .18); }
@@ -329,7 +330,7 @@
   /* final composition: summer, quiet and greyed, at left; Reyya Home and its objects across the rest */
   .label-reyya-case-study .ry-season__a { position: absolute; left: 3cqw; top: 40cqh; width: 26cqw; height: auto; margin: 0; filter: grayscale(1); opacity: .55; transform-origin: 0 0; }
   .label-reyya-case-study .ry-season__b { position: absolute; left: 15cqw; top: 60cqh; width: 16cqw; height: auto; margin: 0; filter: grayscale(1); opacity: .55; transform-origin: 0 0; }
-  .label-reyya-case-study .ry-season__home { position: absolute; left: 34cqw; top: 14cqh; margin: 0; font-size: clamp(52px, 6vw, 104px); }
+  .label-reyya-case-study .ry-season__home { position: absolute; left: 34cqw; top: 14cqh; margin: 0; font-size: clamp(52px, 6vw, 104px); font-weight: var(--ms-fw-display, 350); }
   .label-reyya-case-study .ry-season__home .ry-ln { display: block; }
   .label-reyya-case-study .ry-season__o { position: absolute; margin: 0; }
   .label-reyya-case-study .ry-season__o--1 { left: 34cqw; top: 44cqh; width: 21cqw; }
@@ -341,7 +342,7 @@
   /* 04: copy column + the gatefold */
   .label-reyya-case-study .ry-exp__stage { --lw: min(calc((63vw - var(--pad) - 70px) / 3.7), 25svh); display: block; height: 100vh; height: 100svh; min-height: 680px; padding: 0; }
   .label-reyya-case-study .ry-exp__copy { position: absolute; left: var(--pad); top: var(--top); width: min(27vw, 420px); }
-  .label-reyya-case-study .ry-exp .ry-h2 { font-size: clamp(28px, 2.75vw, 46px); }
+  .label-reyya-case-study .ry-exp .ry-h2 { font-size: clamp(28px, 2.75vw, 46px); font-weight: var(--ms-fw-display, 350); }
   .label-reyya-case-study .ry-exp__space { position: absolute; left: 33vw; top: 0; bottom: 0; right: 0; display: block; }
   .label-reyya-case-study .ry-exp__hero { position: absolute; left: 0; top: calc(50% - var(--lw) * 1.25 - 47px); height: calc(var(--lw) * 2.5 + 94px); width: calc(var(--lw) * 1.6667 + 62.7px); }
   .label-reyya-case-study .ry-exp__fold { position: absolute; left: calc(var(--lw) * 1.6667 + 63px + 2.2vw); top: calc(50% - var(--lw) * 1.25 - 47px); width: calc(var(--lw) * 2 + 14px); }
@@ -382,13 +383,13 @@
   .label-reyya-case-study .ry-grow__a { position: absolute; left: 55vw; top: 9vh; height: 84vh; width: auto; aspect-ratio: 2 / 3; }
   .label-reyya-case-study .ry-grow__b { position: absolute; left: calc(55vw - 13vh); top: 46vh; height: 40vh; width: auto; margin: 0; }
   .label-reyya-case-study .ry-grow__big { display: block; position: absolute; left: var(--pad); top: calc(var(--top) + 3vh); z-index: 2; pointer-events: none; visibility: hidden; }
-  .label-reyya-case-study .ry-big { position: absolute; left: 0; top: 0; overflow: hidden; font-size: clamp(200px, 46vh, 460px); font-weight: 300; letter-spacing: -.07em; line-height: .86; }
+  .label-reyya-case-study .ry-big { position: absolute; left: 0; top: 0; overflow: hidden; font-size: clamp(200px, 46vh, 460px); font-weight: var(--ms-fw-display, 350); letter-spacing: -.07em; line-height: .86; }
   .label-reyya-case-study .ry-big span { display: block; }
   .label-reyya-case-study .ry-big__l { position: absolute; left: .4em; top: calc(clamp(200px, 46vh, 460px) * .92); white-space: nowrap; font-size: .82rem; color: var(--k2); }
   .label-reyya-case-study .ry-big__l span { position: absolute; left: 0; top: 0; }
-  .label-reyya-case-study .ry-grow__h { position: absolute; left: var(--pad); top: calc(var(--top) + 7vh); width: min(44vw, 680px); z-index: 2; font-size: clamp(38px, 4.2vw, 72px); }
+  .label-reyya-case-study .ry-grow__h { position: absolute; left: var(--pad); top: calc(var(--top) + 7vh); width: min(44vw, 680px); z-index: 2; font-size: clamp(38px, 4.2vw, 72px); font-weight: var(--ms-fw-display, 350); }
   .label-reyya-case-study .ry-grow__nums { position: absolute; left: var(--pad); bottom: 12vh; width: min(40vw, 600px); z-index: 2; gap: 3vw; }
-  .label-reyya-case-study .ry-num__v { font-size: clamp(84px, 9.4vw, 160px); }
+  .label-reyya-case-study .ry-num__v { font-size: clamp(84px, 9.4vw, 160px); font-weight: var(--ms-fw-display, 350); }
   .label-reyya-case-study .ry-grow__cap { position: absolute; left: var(--pad); bottom: 3vh; width: min(44vw, 620px); }
 
   /* voice + next */
@@ -409,4 +410,16 @@
 .label-reyya-case-study.ry--live .ry-season__word b { visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   .label-reyya-case-study *, .label-reyya-case-study *::before, .label-reyya-case-study *::after { transition-duration: .01ms !important; }
+}
+
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.ry-exp__copy .ry-h2,
+.ry-next__name,
+.ry-hero__h--light { --ms-fw-display: 300; }
+
+
+/* phones: text that shrinks below ~24px reads better in Regular */
+@media (max-width: 760px) {
+  .label-reyya-case-study .ry-voice__q blockquote p { font-weight: 400; }
 }

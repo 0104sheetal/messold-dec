@@ -1,10 +1,10 @@
 <!--
-  MESSOLD GLOBAL HEADER (the only copy of the header markup)
+  MESSOLD GLOBAL HEADER (reference copy of the markup inside header.js; header.js is what pages load)
   Loaded into <div data-ms-header> by header.js on every page, or pasted inside that div by a server-side include.
   Edit links here once; every page picks the change up.
   Each nav link carries data-ms-key: a page marks itself active with <div data-ms-header data-ms-page="KEY">.
 -->
-<header class="ms-header" style="background: #000;" data-ms-header-root>
+<header class="ms-header" data-ms-header-root>
   <svg class="ms-header__defs" width="0" height="0" aria-hidden="true" focusable="false">
     <!-- the logo file is white on a black square; this turns its black into transparency so it sits cleanly on any dark surface -->
     <filter id="ms-header-logo-alpha" color-interpolation-filters="sRGB">
@@ -19,12 +19,17 @@
       </span>
     </a>
 
+    <div class="ms-header__actions">
+      <!-- contact call-to-action: long label on wide screens, short on phones (hidden on the contact page) -->
+      <!-- <a class="ms-interaction-btn-split ms-interaction-btn-split--sm ms-header__cta ms-header__cta--long" href="/contact.html" data-ms-header-cta style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Book a Consultation</a> -->
+      <!-- <a class="ms-interaction-btn-split ms-interaction-btn-split--sm ms-header__cta ms-header__cta--short" href="/contact.html" data-ms-header-cta style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Contact Us</a> -->
     <button class="ms-header__trigger" type="button" aria-expanded="false" aria-controls="ms-menu" aria-label="Open menu" data-ms-trigger>
       <span class="ms-header__word" aria-hidden="true">
         <span class="ms-header__word-in"><span>Menu</span><span>Close</span></span>
       </span>
       <span class="ms-header__lines" aria-hidden="true"><span class="ms-header__line ms-header__line--a"></span><span class="ms-header__line ms-header__line--b"></span></span>
     </button>
+    </div>
   </div>
 
   <div class="ms-menu" id="ms-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-ms-menu>
@@ -66,13 +71,13 @@
             <div class="ms-nav__sub" id="ms-nav-products" data-ms-sub>
               <ul class="ms-nav__sub-list">
                 <li class="ms-nav__sub-item" style="--ms-j:0"><a class="ms-nav__sub-link" href="https://parallels.messold.com" data-ms-key="parallels" target="_blank">Parallels</a></li>
-                <li class="ms-nav__sub-item" style="--ms-j:1"><a class="ms-nav__sub-link" href="https://www.gocollab.io" data-ms-key="gocollab" target="_blank">GoCollab</a></li>
+                <li class="ms-nav__sub-item" style="--ms-j:1"><a class="ms-nav__sub-link" href="https://www.gocollab.io/" data-ms-key="gocollab" target="_blank">GoCollab</a></li>
               </ul>
             </div>
           </li>
           <li class="ms-nav__item" style="--ms-i:4">
             <span class="ms-nav__num" aria-hidden="true">05</span>
-            <a class="ms-nav__link" href="/about.html" data-ms-key="about" target="_blank"><span class="ms-nav__mask"><span class="ms-nav__text">About Us</span></span></a>
+            <a class="ms-nav__link" href="https://messold.notion.site/About-Us-08ba52ddd94544cfb3336057c6c6f471?pvs=4" data-ms-key="about" target="_blank"><span class="ms-nav__mask"><span class="ms-nav__text">About Us</span></span></a>
           </li>
           <li class="ms-nav__item" style="--ms-i:5">
             <span class="ms-nav__num" aria-hidden="true">06</span>
@@ -92,10 +97,14 @@
           <span class="ms-menu__contact-label">Start a project</span>
           <span class="ms-menu__contact-value">hello@messold.com</span>
         </a>
+        <div class="ms-menu__ctas ms-interaction-btn-row">
+          <a class="ms-interaction-btn-split" href="/contact.html" style="--ms-ix-fg: #f3f1ec; --ms-ix-bg: #0d0d0c">Book a Consultation</a>
+          <a class="ms-interaction-btn-split" href="/contact.html" style="--ms-ix-fg: #2a2a27; --ms-ix-bg: #f3f1ec">Get a Quote</a>
+        </div>
       </aside>
 
       <div class="ms-menu__foot">
-        <a class="ms-menu__foot-link" href="mailto:hello@messold.com" target="_blank">hello@messold.com</a>
+        <a class="ms-menu__foot-link" href="mailto:hello@messold.com">hello@messold.com</a>
         <a class="ms-menu__foot-link" href="https://in.linkedin.com/company/messold" rel="noopener" target="_blank">LinkedIn<span class="ms-menu__sr"> (opens in a new tab)</span></a>
         <a class="ms-menu__foot-link" href="https://www.instagram.com/messold_official/" rel="noopener" target="_blank">Instagram<span class="ms-menu__sr"> (opens in a new tab)</span></a>
         <p class="ms-menu__copy">© <span data-ms-year>2026</span> Messold Technologies</p>

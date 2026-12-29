@@ -10,11 +10,12 @@
 <meta property="og:url" content="https://messold.com/careers">
 <meta property="og:description" content="Join a high-performance team of marketers, developers, designers, and strategists united by one goal—building exceptional brands through world-class execution.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="careers.css">
+    <link rel="stylesheet" href="cursor-btn.css">
 <style>/* remove if your site's own stylesheet already resets body margin */ body { margin: 0; }</style>
 </head>
-<body>
+<body data-ms-cursor="dot">
 <!-- your site header goes here (unchanged) -->
 <main id="careers-page" class="careers-page" data-careers-page>
   <script>(function(m){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;m.classList.add('careers-pre','careers-motion');setTimeout(function(){if(!m.classList.contains('careers-ready'))m.classList.remove('careers-pre','careers-motion');},3000);})(document.currentScript.parentNode)</script>
@@ -37,7 +38,7 @@
           <p class="careers-hero__concept" data-careers-hero-meta>Ownership over hierarchy. Impact over routine.</p>
           <p class="careers-hero__copy" data-careers-hero-meta>Join a high-performance team of marketers, developers, designers, and strategists united by one goal—building exceptional brands through world-class execution.</p>
           <div class="careers-hero__ctas" data-careers-hero-meta>
-            <a class="careers-btn careers-btn--light" href="#careers-openings" data-careers-scroll><span>View Open Roles</span><span class="careers-btn__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg></span></a>
+            <a class="ms-interaction-btn-split" href="#careers-openings" data-careers-scroll style="--ms-ix-fg: #ffffff; --ms-ix-bg: #111111">View Open Roles</a>
             <a class="careers-textlink careers-textlink--light" href="#careers-team" data-careers-scroll>Meet the Team</a>
           </div>
           <figure class="careers-fig careers-hero__detail"><div class="careers-fig__frame" data-careers-clip><img src="assets/img/hero-udd-900.webp" srcset="assets/img/hero-udd-450.webp 450w, assets/img/hero-udd-900.webp 900w" sizes="(max-width: 760px) 44vw, 22vw" width="900" height="900" alt="A hand-painted saree from Udd Studio" loading="lazy" decoding="async"></div><figcaption class="careers-fig__cap"><span class="careers-fig__no">Fig. 02</span><span>Udd Studio</span></figcaption></figure>
@@ -96,13 +97,13 @@
       </ol>
       <div class="careers-empty" data-careers-empty hidden>
         <p class="careers-empty__title" data-careers-empty-text>No positions match your current filters.</p>
-        <button type="button" class="careers-btn" data-careers-clear data-careers-empty-reset>Reset Filters</button>
-        <button type="button" class="careers-btn" data-careers-retry hidden>Try again</button>
+        <button type="button" class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-careers-clear data-careers-empty-reset>Reset Filters</button>
+        <button type="button" class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-careers-retry hidden>Try again</button>
       </div>
       <div class="careers-none" data-careers-none hidden>
         <p class="careers-none__title">We aren&#x27;t hiring for a specific role right now.</p>
         <p class="careers-none__copy">We&#x27;re still glad to meet good people. Tell us what you do and what you&#x27;d like to build next.</p>
-        <button type="button" class="careers-btn" data-careers-general><span>Submit Your Resume</span><span class="careers-btn__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+        <button type="button" class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-careers-general>Submit Your Resume</button>
       </div>
       <noscript><p class="careers-empty__title">Open positions load with JavaScript. Please enable it to see current roles and apply.</p></noscript>
     </div>
@@ -337,7 +338,7 @@
         <h2 class="careers-final__title" id="careers-final-title" data-careers-lines><span class="careers-line"><span class="careers-line__in">Build the career you&#x27;ll be proud of.</span></span></h2>
         <div class="careers-final__side" data-careers-soft>
           <p class="careers-final__copy">Join a team that values ownership over hierarchy, learning over comfort, and impact over routine. Work with ambitious teammates, solve real business challenges, and help scale India&#x27;s fastest-growing D2C brands.</p>
-          <button type="button" class="careers-btn careers-btn--light" data-careers-general><span>Submit Your Resume</span><span class="careers-btn__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+          <button class="ms-interaction-btn-split" type="button" data-careers-general style="--ms-ix-fg: #ffffff; --ms-ix-bg: #111111">Submit Your Resume</button>
         </div>
         <figure class="careers-fig careers-final__photo" data-careers-fig><div class="careers-fig__frame" data-careers-clip><img src="assets/img/final-udd-1200.webp" srcset="assets/img/final-udd-600.webp 600w, assets/img/final-udd-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 26vw" width="1200" height="825" alt="A hand-painted Udd Studio saree, worn" loading="lazy" decoding="async"></div><figcaption class="careers-fig__cap"><span class="careers-fig__no">Fig. 08</span><span>Udd Studio</span></figcaption></figure>
       </div>
@@ -357,7 +358,7 @@
           <p class="careers-kicker">No longer open</p>
           <h2 class="careers-role__title" id="careers-drawer-title-closed" data-careers-closed-title tabindex="-1">This opening has closed.</h2>
           <p class="careers-role__lede">Thank you for your interest. This role is no longer accepting applications. Take a look at the other open positions, or introduce yourself.</p>
-          <div class="careers-role__actions"><button type="button" class="careers-btn" data-careers-close>See open positions</button><button type="button" class="careers-textlink" data-careers-general>Introduce yourself</button></div>
+          <div class="careers-role__actions"><button type="button" class="careers-btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-careers-close>See open positions</button><button type="button" class="careers-textlink" data-careers-general>Introduce yourself</button></div>
         </div>
         <div class="careers-apply" data-careers-view="form" hidden>
           <button type="button" class="careers-back" data-careers-back-role><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg><span>Back to role details</span></button>
@@ -416,12 +417,12 @@
               <p class="careers-field__err" id="careers-a-intro-err" data-careers-err hidden></p>
             </div>
             <div class="careers-field careers-consent" data-careers-field="consent">
-              <label class="careers-consent__label"><input class="careers-consent__input" type="checkbox" name="consent" aria-describedby="careers-a-consent-err"><span class="careers-consent__box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span>I agree to the processing of my details and resume for recruitment purposes, as described in the <a href="/privacy-policy">Privacy Policy</a>.</span></label>
+              <label class="careers-consent__label"><input class="careers-consent__input" type="checkbox" name="consent" aria-describedby="careers-a-consent-err"><span class="careers-consent__box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><span>I agree to the processing of my details and resume for recruitment purposes, as described in the <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span></label>
               <p class="careers-field__err" id="careers-a-consent-err" data-careers-err hidden></p>
             </div>
             <div class="careers-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
             <div class="careers-alert" role="alert" tabindex="-1" data-careers-alert hidden></div>
-            <button type="submit" class="careers-btn careers-btn--block careers-submit" data-careers-submit><span data-careers-submit-label>Submit application</span><span class="careers-submit__busy" aria-hidden="true"><span></span><span></span><span></span></span><span class="careers-btn__icon careers-submit__arrow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></button>
+            <button type="submit" class="careers-btn careers-btn--block careers-submit ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-careers-submit><span data-careers-submit-label>Submit application</span><span class="careers-submit__busy" aria-hidden="true"><span></span><span></span><span></span></span></button>
           </form>
         </div>
         <div class="careers-done" data-careers-view="done" tabindex="-1" hidden>
@@ -451,5 +452,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="careers.js" defer></script>
+<script src="cursor-btn.js" defer></script>
 </body>
 </html>

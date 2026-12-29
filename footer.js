@@ -108,6 +108,12 @@
       if (!a || !(a.getAttribute('href') || '').trim()) li.parentNode.removeChild(li);
     });
 
+    /* the contact call-to-action is left out on the contact page itself, and on pages that already
+       close with their own contact section (marked data-ms-contact-cta), so the two never stack */
+    if (/\/contact(\.html?)?\/?$/i.test(window.location.pathname) || document.querySelector('[data-ms-contact-cta]')) {
+      Array.prototype.forEach.call(root.querySelectorAll('[data-ms-footer-cta]'), function (el) { el.parentNode.removeChild(el); });
+    }
+
     var year = root.querySelector('[data-ms-footer-year]');
     if (year) year.textContent = String(new Date().getFullYear());
 

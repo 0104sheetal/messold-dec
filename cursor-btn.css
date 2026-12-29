@@ -1,0 +1,179 @@
+/*! cursor-btn.css · Split Text Reveal button (.ms-interaction-btn-split) + Minimal Dot cursor.
+ * Load once per page, in <head>. */
+
+/*! ms-interaction · split button (.ms-interaction-btn-split)
+ * Standalone: no other stylesheet needed. Theme by setting any of these on an ancestor:
+ *   --ms-ix-fg  --ms-ix-bg  --ms-ix-mute  --ms-ix-line  --ms-ix-soft  --ms-ix-font
+ * States: [disabled] / aria-disabled, and data-ms-state="loading|success|error" with aria-busy. */
+/* ---- base: resets only this component, never the host page ---- */
+.ms-interaction-btn-split {
+  --_fg: var(--ms-ix-fg, #111111);
+  --_bg: var(--ms-ix-bg, #FFFFFF);
+  --_mute: var(--ms-ix-mute, #777777);
+  --_line: var(--ms-ix-line, #B5B5B5);
+  --_soft: var(--ms-ix-soft, #E9E9E9);
+  --_sc: currentColor;
+  --_ease: cubic-bezier(.22, .61, .36, 1);
+  --_out: cubic-bezier(.16, 1, .3, 1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: var(--ms-ix-font, "General Sans", "Geist", "Inter", -apple-system, sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .005em;
+  color: var(--_fg);
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  isolation: isolate;
+}
+.ms-interaction-btn-split *, .ms-interaction-btn-split::before, .ms-interaction-btn-split::after { box-sizing: border-box; }
+.ms-interaction-btn-split svg { display: block; flex: none; overflow: visible; }
+.ms-interaction-btn-split:focus { outline: none; }
+.ms-interaction-btn-split:focus-visible { outline: 1.5px solid var(--_fg); outline-offset: 5px; }
+.ms-interaction-btn-split[disabled],
+.ms-interaction-btn-split[aria-disabled="true"]:not([data-ms-state]) { cursor: not-allowed; opacity: .34; pointer-events: none; }
+.ms-interaction-btn-split[data-ms-state] { cursor: progress; pointer-events: none; }
+
+/* ---- states: loading / success / error (set data-ms-state + aria-busy) ---- */
+.ms-interaction-btn-split[data-ms-state] .ms-interaction-btn-split__c { opacity: 0; transition: opacity .16s linear; }
+.ms-interaction-btn-split__status { position: absolute; left: 50%; top: 50%; z-index: 3; width: 16px; height: 16px; margin: -8px 0 0 -8px; color: var(--_sc); opacity: 0; pointer-events: none; }
+.ms-interaction-btn-split__status::before, .ms-interaction-btn-split__status::after { content: ""; position: absolute; }
+.ms-interaction-btn-split[data-ms-state] .ms-interaction-btn-split__status { opacity: 1; }
+.ms-interaction-btn-split[data-ms-state="loading"] .ms-interaction-btn-split__status::before { inset: 1px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ms-interaction-btn-split-spin .75s linear infinite; }
+.ms-interaction-btn-split[data-ms-state="success"] .ms-interaction-btn-split__status::before { left: 5px; top: 1px; width: 6px; height: 11px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); animation: ms-interaction-btn-split-pop .32s var(--_out); }
+.ms-interaction-btn-split[data-ms-state="error"] .ms-interaction-btn-split__status::before,
+.ms-interaction-btn-split[data-ms-state="error"] .ms-interaction-btn-split__status::after { left: 7.25px; top: 1px; width: 1.5px; height: 14px; background: currentColor; transform: rotate(45deg); }
+.ms-interaction-btn-split[data-ms-state="error"] .ms-interaction-btn-split__status::after { transform: rotate(-45deg); }
+@keyframes ms-interaction-btn-split-spin { to { transform: rotate(360deg); } }
+@keyframes ms-interaction-btn-split-pop { from { opacity: 0; transform: rotate(45deg) scale(.5); } }
+@keyframes ms-interaction-btn-split-pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .ms-interaction-btn-split, .ms-interaction-btn-split *, .ms-interaction-btn-split::before, .ms-interaction-btn-split::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .ms-interaction-btn-split[data-ms-state="loading"] .ms-interaction-btn-split__status::before { border-right-color: currentColor; animation: ms-interaction-btn-split-pulse 1.4s ease-in-out infinite !important; }
+}
+
+/* ---- split ---- */
+.ms-interaction-btn-split { --_sc: var(--_bg); height: 48px; padding: 0 28px; background: var(--_fg); color: var(--_bg); font-size: 12.5px; font-weight: 400; letter-spacing: .13em; text-transform: uppercase; transition: scale .15s var(--_ease); }
+.ms-interaction-btn-split__c { position: relative; display: block; height: 1.25em; overflow: hidden; line-height: 1.25; }
+.ms-interaction-btn-split__a, .ms-interaction-btn-split__b { display: block; white-space: nowrap; }
+.ms-interaction-btn-split__b { position: absolute; left: 0; top: 0; }
+.ms-interaction-btn-split__ch { display: inline-block; transition: transform .52s var(--_out); transition-delay: calc(var(--i, 0) * 16ms); }
+.ms-interaction-btn-split__sp { display: inline-block; width: .32em; }
+.ms-interaction-btn-split__b .ms-interaction-btn-split__ch { transform: translateY(110%); }
+.ms-interaction-btn-split:focus-visible .ms-interaction-btn-split__a .ms-interaction-btn-split__ch { transform: translateY(-110%); }
+.ms-interaction-btn-split:focus-visible .ms-interaction-btn-split__b .ms-interaction-btn-split__ch { transform: none; }
+@media (hover: hover) {
+  .ms-interaction-btn-split:hover .ms-interaction-btn-split__a .ms-interaction-btn-split__ch { transform: translateY(-110%); }
+  .ms-interaction-btn-split:hover .ms-interaction-btn-split__b .ms-interaction-btn-split__ch { transform: none; }
+}
+.ms-interaction-btn-split:active { scale: .97; }
+.ms-interaction-btn-split__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+/*! ms-interaction · dot cursor (.ms-interaction-cursor-dot)
+ * Theme with --ms-ix-fg / --ms-ix-bg (or --ms-cursor-ink / --ms-cursor-paper) on the host. */
+/* ---- ms-interaction cursor core: scoped to the host element only ---- */
+.ms-interaction-cursor-host--on,
+.ms-interaction-cursor-host--on * { cursor: none !important; }
+.ms-interaction-cursor-layer {
+  --ms-cursor-ink: var(--ms-ix-fg, #111111);
+  --ms-cursor-paper: var(--ms-ix-bg, #FFFFFF);
+  --ms-cursor-font: var(--ms-ix-font, "General Sans", "Geist", "Inter", -apple-system, sans-serif);
+  --ms-cursor-ease: cubic-bezier(.16, 1, .3, 1);
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  font-family: var(--ms-cursor-font);
+}
+.ms-interaction-cursor-layer * { box-sizing: border-box; pointer-events: none; }
+.ms-interaction-cursor-part { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.ms-interaction-cursor-layer[data-ms-reduced] * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+
+/* ---- dot ----
+ * The dot is drawn at its largest size (36px) and scaled down, so it stays sharp when it grows.
+ * Sizes on screen: normal 8px, text links 14px, drag 17px, images 21px, buttons 36px. */
+.ms-interaction-cursor-dot { mix-blend-mode: difference; }
+.ms-interaction-cursor-dot__dot { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; opacity: 0; transform: scale(.09); transition: transform .38s var(--ms-cursor-ease), opacity .18s linear, scale .14s ease; }
+.ms-interaction-cursor-dot[data-ms-visible="true"] .ms-interaction-cursor-dot__dot { opacity: 1; transform: scale(.2222); }
+.ms-interaction-cursor-dot[data-ms-visible="true"][data-ms-kind="link"] .ms-interaction-cursor-dot__dot { transform: scale(.4); }
+.ms-interaction-cursor-dot[data-ms-visible="true"][data-ms-kind="drag"] .ms-interaction-cursor-dot__dot { transform: scale(.4667); }
+.ms-interaction-cursor-dot[data-ms-visible="true"][data-ms-kind="image"] .ms-interaction-cursor-dot__dot,
+.ms-interaction-cursor-dot[data-ms-visible="true"][data-ms-kind="area"] .ms-interaction-cursor-dot__dot { transform: scale(.5778); }
+/* Buttons: the dot grows to 36px. Change this one number to make it bigger or smaller (1 = 36px, 1.2 = 43px, .8 = 29px). */
+.ms-interaction-cursor-dot[data-ms-visible="true"][data-ms-kind="button"] .ms-interaction-cursor-dot__dot { transform: scale(1); }
+.ms-interaction-cursor-dot[data-ms-pressed="true"] .ms-interaction-cursor-dot__dot { scale: .8; }
+
+/* Whole-page cursor (data-ms-cursor on <body>): keep the dot above fixed headers, menus and modals. */
+body > .ms-interaction-cursor-layer { z-index: 2147483000; }
+/* Native <dialog> popups open in the browser's top layer, above every z-index, so the dot cannot sit on top of them.
+   While one is open: hide the dot and give the normal system cursor back inside it. */
+body:has(dialog[open]) > .ms-interaction-cursor-layer { opacity: 0; }
+.ms-interaction-cursor-host--on dialog[open],
+.ms-interaction-cursor-host--on dialog[open] * { cursor: auto !important; }
+.ms-interaction-cursor-host--on dialog[open] :is(a[href], button, [role="button"], label, select, summary) { cursor: pointer !important; }
+.ms-interaction-cursor-host--on dialog[open] :is(input, textarea) { cursor: text !important; }
+
+
+/*! ms-interaction · contact buttons in the header, menu and footer: small size + side-by-side row */
+.ms-interaction-btn-split.ms-interaction-btn-split--sm { height: 40px; padding: 0 20px; font-size: 11.5px; }
+.ms-interaction-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/*! ms-interaction · split text on a page's own buttons (.ms-st)
+ * Only the letters roll. The button keeps its own background, border, size, colours and arrow.
+ * cursor-btn.js adds this to the buttons listed in its BUTTONS selector, to any element with
+ * data-ms-split-text, and to .ms-interaction-btn-split buttons that contain an icon.
+ * The second row of letters is drawn by ::after, so the button's text (textContent) is unchanged. */
+.ms-st { display: inline; }
+.ms-st__w {
+  position: relative; display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap;
+  box-sizing: content-box; height: 1.25em; height: 1lh; padding-block: .1em; margin-block: -.1em;
+}
+.ms-st__ch { position: relative; display: inline-block; transition: transform .52s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 16ms); }
+.ms-st__ch::after { content: attr(data-c); content: attr(data-c) / ""; position: absolute; left: 0; top: 110%; }
+[data-ms-split-text]:focus-visible .ms-st__ch { transform: translateY(-110%); }
+@media (hover: hover) {
+  [data-ms-split-text]:hover .ms-st__ch { transform: translateY(-110%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-st__ch { transition-duration: .01ms; transition-delay: 0s; }
+}
+
+/*! ms-interaction · one button style everywhere ([data-ms-btn])
+ * The site's own buttons (Careers, Contact, Work, Website Service, Performance Marketing, UGC, Esme)
+ * carry .ms-interaction-btn-split + data-ms-btn. This block makes them look exactly like the split
+ * button above, whatever the page stylesheet says about their old class (kept only as a hook for
+ * scripts and for placement: margins, width, alignment). Colours per button: --ms-ix-fg is the fill,
+ * --ms-ix-bg the text. */
+.ms-interaction-btn-split.ms-interaction-btn-split[data-ms-btn] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-sizing: border-box; height: 48px; min-height: 48px; min-width: 0; max-width: 100%; padding: 0 28px;
+  border: 0; border-radius: 0; box-shadow: none; background: var(--_fg); color: var(--_bg);
+  font-family: var(--ms-ix-font, "General Sans", "Geist", "Inter", -apple-system, sans-serif);
+  font-size: 12.5px; font-weight: 400; font-style: normal; line-height: 1; letter-spacing: .13em;
+  text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.ms-interaction-btn-split.ms-interaction-btn-split[data-ms-btn]::before,
+.ms-interaction-btn-split.ms-interaction-btn-split[data-ms-btn]::after { content: none; }
+.ms-interaction-btn-split.ms-interaction-btn-split[data-ms-btn] > span:not([aria-hidden="true"]) { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }

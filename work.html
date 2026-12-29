@@ -11,24 +11,18 @@
     <!-- PREVIEW WRAPPER ONLY — on your site, load work.css and the three scripts, then paste the <main class="work-page"> block between your header and footer. -->
     <link
       rel="preload"
-      href="assets/fonts/GeneralSans-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="assets/fonts/GeneralSans-Light.woff2"
+      href="assets/fonts/GeneralSans-Variable.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link rel="stylesheet" href="work.css" />
+    <link rel="stylesheet" href="cursor-btn.css">
     <script defer src="assets/vendor/gsap.min.js"></script>
     <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
     <script defer src="work.js"></script>
   </head>
-  <body style="margin: 0">
+  <body data-ms-cursor="dot" style="margin: 0">
     <script src="header.js" data-page="work" defer></script>
 
     <!-- =====================================================================
@@ -37,7 +31,14 @@
      Projects are rendered from projects.json (gen_archive.py). Complete
      without JavaScript: all projects show in the archive layout.
      ===================================================================== -->
-    <main class="work-page" id="work-page">
+    <!-- PROJECT COUNTS ARE HIDDEN FOR NOW (we have 55 projects).
+         The "work-hide-counts" class hides every project number on this page:
+         the hero "50+ Projects", the All / Website / Marketing filter counts,
+         the industry and channel counts, "55 projects", "Showing 12 of 55"
+         and the "01 / 55" counter in the project preview.
+         Once we pass 100 projects, delete "work-hide-counts" below and all
+         of them come back. Nothing else needs changing. -->
+    <main class="work-page work-hide-counts" id="work-page">
       <script>
         (function () {
           var p = document.getElementById("work-page");
@@ -74,7 +75,8 @@
               experiences we&#8217;ve created for ambitious brands.
             </p>
             <p class="work-hero__index" data-work-intro>
-              <span><b>50+</b> Projects</span><span>Website Development</span
+              <!-- project count: hidden while the page has the work-hide-counts class -->
+              <span class="work-count work-hero__total"><b>50+</b> Projects</span><span>Website Development</span
               ><span>Performance Marketing</span>
             </p>
           </div>
@@ -519,6 +521,7 @@
               </div>
             </div>
             <div class="work-filter-status">
+              <!-- "55 projects": hidden while the page has the work-hide-counts class -->
               <p
                 class="work-filter-status__text"
                 aria-live="polite"
@@ -580,7 +583,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-udd-studio">
                     <span>Udd Studio</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -638,7 +640,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-phuljhadi">
                     <span>Phuljhadi</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -696,7 +697,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-theme-my-party">
                     <span>Theme My Party</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -757,7 +757,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-leaf-studios">
                     <span>Leaf Studios</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -815,7 +814,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-powersutra">
                     <span>Powersutra</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -872,7 +870,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-mini-klub">
                     <span>Mini Klub</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -927,7 +924,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-janasya">
                     <span>Janasya</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -982,7 +978,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-harrys">
                     <span>Harry&#x27;s</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1042,7 +1037,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-desi-drama-queen">
                     <span>Desi Drama Queen</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1103,7 +1097,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-rock-your-baby">
                     <span>Rock Your Baby</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1468,7 +1461,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-ritualistic">
                     <span>Ritualistic</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1586,7 +1578,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-kimtrue">
                     <span>KimTrue</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1645,7 +1636,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-label-reyya">
                     <span>Label Reyya</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1767,7 +1757,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-mmt-acoustix">
                     <span>MMT Acoustix</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -1886,7 +1875,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-esme-crystal">
                     <span>Esme Crystal</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -2062,7 +2050,6 @@
                 <div class="work-project-info">
                   <h3 class="work-project-title" id="work-t-classicuir">
                     <span>Classicuir</span
-                    ><span class="work-tag work-tag--case">Case study</span
                     ><span class="work-arrow"
                       ><svg viewBox="0 0 20 20" aria-hidden="true">
                         <path d="M5 15L15 5M7 5h8v8" /></svg
@@ -3858,11 +3845,9 @@
             </button>
           </div>
           <div class="work-load-more" data-work-more-wrap hidden>
+            <!-- "Showing 12 of 55": hidden while the page has the work-hide-counts class -->
             <p class="work-load-more__count" data-work-shown></p>
-            <button type="button" class="work-load-more__btn" data-work-more>
-              <span>Load more projects</span
-              ><span class="work-load-more__plus" aria-hidden="true"></span>
-            </button>
+            <button type="button" class="work-load-more__btn ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #111111; --ms-ix-bg: #ffffff" data-work-more>Load More Projects</button>
           </div>
         </div>
       </section>
@@ -3870,6 +3855,7 @@
       <!-- 03 · CLOSING ======================================================= -->
       <section
         class="work-closing"
+        data-ms-contact-cta
         id="work-closing"
         aria-labelledby="work-closing-title"
       >
@@ -3885,12 +3871,7 @@
             <p class="work-closing__copy" data-work-fade>
               Let&#8217;s create something meaningful for your brand.
             </p>
-            <a class="work-cta" href="/contact.html" target="_blank" data-work-fade
-              ><span class="work-cta__text">Start a Project</span
-              ><span class="work-cta__arrow" aria-hidden="true"
-                ><svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M3 10h13M11 5l5 5-5 5" /></svg></span
-            ></a>
+            <a class="work-cta ms-interaction-btn-split" data-ms-btn style="--ms-ix-fg: #ffffff; --ms-ix-bg: #111111" href="/contact.html" target="_blank" data-work-fade>Start a Project</a>
           </div>
         </div>
       </section>
@@ -3903,6 +3884,7 @@
       >
         <div class="work-preview__panel">
           <div class="work-preview__bar">
+            <!-- "01 / 55": hidden while the page has the work-hide-counts class -->
             <p class="work-preview__count" data-work-pv-count></p>
             <div class="work-preview__nav">
               <button
@@ -3968,5 +3950,6 @@
       </dialog>
     </main>
     <script src="footer.js" defer></script>
-  </body>
+  <script src="cursor-btn.js" defer></script>
+</body>
 </html>

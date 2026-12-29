@@ -1,10 +1,9 @@
 /* =====================================================================
    CONTACT US — behaviour
-   - Project enquiry: three steps (about you, the service, review),
-     inline validation, answers kept while moving between steps (and in
-     sessionStorage across a reload), JSON submission to a Google Apps
-     Script web app. Success is shown only after the endpoint answers
-     {"ok": true}; nothing is faked when it is missing or fails.
+   - Project enquiry: one form (name, email, phone, brand name, service,
+     brand URL). Submit validates and sends it straight away as JSON to a
+     Google Apps Script web app. Success is shown only after the endpoint
+     answers {"ok": true}; nothing is faked when it is missing or fails.
    - Video testimonial carousel + player (same component as About).
    - Light motion with GSAP if present; IntersectionObserver for reveals
      (no pinning, no scroll measuring). Works without GSAP and without
@@ -36,78 +35,42 @@
   };
 
   /* ================================================================== */
-  /* Project enquiry                                                     */
+  /* Project enquiry — one simple form, sent the moment Submit is clicked */
   /* ================================================================== */
   var form = $('[data-contact-form]', page);
   var Enquiry = null;
 
   function makeEnquiry(form) {
     var wrap = $('[data-contact-formwrap]', page);
-    var steps = $$('[data-contact-step]', form);
-    var N = steps.length, cur = 1, maxSeen = 1, sending = false;
     var endpoint = (form.getAttribute('data-contact-endpoint') || '').trim();
-    var KEY = 'contact-enquiry:v2';
     var alertBox = $('[data-contact-alert]', form), submitBtn = $('[data-contact-submit]', form);
-    var submitLabel = $('[data-contact-submit-label]', form), submitText = submitLabel ? submitLabel.textContent : '';
-    var done = $('[data-contact-done]', page);
-    var progress = $('[data-contact-progress]', page);
-    var status = document.createElement('p');
-    status.className = 'contact-sr'; status.setAttribute('aria-live', 'polite'); form.appendChild(status);
-    var say = function (t) { status.textContent = ''; setTimeout(function () { status.textContent = t; }, 30); };
+    var submitLabel = $('[data-contact-submit-label]', form), submitText = submitLabel ? submitLabel.textContent : 'Submit';
+    var done = $('[data-contact-done]', page), sending = false;
+    var fields = $$('[data-contact-field]', form);
 
     form.noValidate = true;
-    if (progress) progress.hidden = false;
-    $$('[data-contact-nav]', form).forEach(function (n) { n.hidden = false; });
     $('[data-contact-sid]', form).value = uuid();
     $('[data-contact-page-url]', form).value = location.href.split('#')[0];
 
-    /* ---------- fields ---------- */
-    function fieldEl(name) { return $('[data-contact-field="' + name + '"]', form); }
-    function inputsOf(f) { return $$('input:not([type=hidden]), select, textarea', f).filter(function (i) { return i.name && i.name.slice(-6) !== '_other' && i.name.slice(-5) !== '_code'; }); }
-    function labelOf(f) { var l = $('.contact-field__label > span', f) || $('.contact-consent__text', f); return l ? l.textContent.trim() : f.getAttribute('data-contact-field'); }
-    function active(f) {
-      // a field counts only if it is not inside a disabled service group or a closed reveal
-      var fs = f.closest('fieldset[disabled]'); if (fs) return false;
-      var rv = f.closest('.contact-reveal'); if (rv && !rv.classList.contains('contact-is-open')) return false;
-      return true;
-    }
-    function value(name) {
-      var els = $$('[name="' + name + '"]', form);
-      if (!els.length) return '';
-      if (els[0].type === 'radio') { var c = els.filter(function (e) { return e.checked; })[0]; return c ? c.value : ''; }
-      if (els[0].type === 'checkbox') return els.filter(function (e) { return e.checked; }).map(function (e) { return e.value; });
-      return els[0].value.trim();
-    }
+    /* ---------- validation ---------- */
     var RX = {
       email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
-      url: /^(https?:\/\/)?[^\s\/?#@]+\.[^\s\/?#@]{2,}(\/[^\s]*)?$/i,
-      handle: /^@[A-Za-z0-9._]{1,30}$/
+      url: /^(https?:\/\/)?[^\s\/?#@]+\.[^\s\/?#@]{2,}(\/[^\s]*)?$/i
     };
+    var REQ_MSG = { full_name: 'Please enter your name.', email: 'Please enter your email.', phone: 'Please enter your phone number.', company: 'Please enter your brand name.', service: 'Please choose a service.' };
     function phoneOk(code, num) {
       if (!/^\d+$/.test(num)) return false;
       if (code === '+91') return /^[6-9]\d{9}$/.test(num);
       return num.length >= 6 && num.length <= 14 && (code.length - 1 + num.length) <= 15;
     }
-    var REQ_MSG = { full_name: 'Please enter your full name.', email: 'Please enter your work email.', phone: 'Please enter your phone number.', company: 'Please enter your company or brand name.', service: 'Please choose what we can help you with.', consent: 'Please agree to the privacy policy so we can reply.' };
-
+    function control(f) { return $('#contact-f-' + f.getAttribute('data-contact-field'), form); }
     function check(f) {
-      var name = f.getAttribute('data-contact-field');
-      var group = f.getAttribute('data-contact-group') || (name === 'service' ? 'radio' : null);
-      var reqd = f.hasAttribute('data-contact-required') || !!$('[data-contact-required]', f);
-      if (name === 'consent') return $('input[name=consent]', f).checked ? '' : REQ_MSG.consent;
-      if (group) {
-        var v = value(name), empty = Array.isArray(v) ? !v.length : !v;
-        if (empty && reqd) return REQ_MSG[name] || (group === 'checkbox' ? 'Please choose at least one option.' : 'Please choose an option.');
-        return '';
-      }
-      var inp = $('#contact-f-' + name, form); if (!inp) return '';
+      var name = f.getAttribute('data-contact-field'), inp = control(f);
+      if (!inp) return '';
       var val = inp.value.trim(), kind = inp.getAttribute('data-contact-kind');
-      if (!val) return reqd ? (REQ_MSG[name] || 'This field is required.') : '';
-      var max = +inp.getAttribute('maxlength') || 0;
-      if (max && val.length > max) return 'Please keep this under ' + max + ' characters.';
-      if (kind === 'email' && !RX.email.test(val)) return 'Please enter a valid email address, like name@company.com.';
-      if (kind === 'url' && !RX.url.test(val)) return 'Please enter a valid website address, like yourbrand.com.';
-      if (kind === 'social' && !RX.url.test(val) && !RX.handle.test(val)) return 'Please enter a profile link or an @handle.';
+      if (!val) return inp.required ? (REQ_MSG[name] || 'This field is required.') : '';
+      if (kind === 'email' && !RX.email.test(val)) return 'Please enter a valid email, like name@brand.com.';
+      if (kind === 'url' && !RX.url.test(val)) return 'Please enter a valid website, like yourbrand.com.';
       if (kind === 'phone') {
         var code = $('[data-contact-code]', f).value, num = val.replace(/[\s\-().]/g, '');
         if (!phoneOk(code, num)) return code === '+91' ? 'Please enter a 10-digit mobile number.' : 'Please enter a valid phone number (digits only).';
@@ -115,210 +78,27 @@
       return '';
     }
     function show(f, msg) {
-      var err = $('[data-contact-err]', f);
+      var err = $('[data-contact-err]', f), inp = control(f);
       f.classList.toggle('contact-is-invalid', !!msg);
       if (err) { err.textContent = msg; err.hidden = !msg; }
-      inputsOf(f).forEach(function (i) { if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
+      if (inp) { if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
     }
-    function validate(f) { var m = active(f) ? check(f) : ''; show(f, m); return !m; }
-    function fieldsIn(scope) { return $$('[data-contact-field]', scope).filter(active); }
+    function validate(f) { var m = check(f); show(f, m); return !m; }
 
-    // validate a text field when leaving it (once touched); clear errors as soon as they are fixed
+    // errors appear after leaving a filled field or on submit, and clear as soon as they are fixed
     on(form, 'focusout', function (e) {
       var f = e.target.closest && e.target.closest('[data-contact-field]');
-      if (!f || f.hasAttribute('data-contact-group') || f.getAttribute('data-contact-field') === 'service') return;
-      if (e.target.value && e.target.value.trim()) { f._touched = true; validate(f); }
+      if (f && e.target.value && e.target.value.trim()) validate(f);
     });
     on(form, 'input', function (e) {
       var f = e.target.closest && e.target.closest('[data-contact-field]');
       if (f && f.classList.contains('contact-is-invalid')) validate(f);
-      save();
     });
     on(form, 'change', function (e) {
       var t = e.target, f = t.closest && t.closest('[data-contact-field]');
-      if (t.name === 'service') applyService(true);
-      if (t.matches('[data-contact-code]')) { $('[data-contact-code-shown]', f).textContent = t.value; if (f._touched) validate(f); }
-      reveals();
-      if (f && (f.hasAttribute('data-contact-group') || f.classList.contains('contact-is-invalid'))) validate(f);
-      groupStatus();
-      save();
+      if (t.matches('[data-contact-code]')) $('[data-contact-code-shown]', f).textContent = t.value;
+      if (f && (t.tagName === 'SELECT' || f.classList.contains('contact-is-invalid'))) validate(f);
     });
-
-    /* ---------- conditional reveals (show_if, "Other — please specify") ---------- */
-    function reveals(instant) {
-      $$('[data-contact-show]', form).forEach(function (r) {
-        var kv = r.getAttribute('data-contact-show').split('='), want = kv.slice(1).join('=');
-        var v = value(kv[0]), open = Array.isArray(v) ? v.indexOf(want) >= 0 : v === want;
-        if (open === r.classList.contains('contact-is-open')) return;
-        r.classList.toggle('contact-is-open', open);
-        r.classList.remove('contact-is-settled');
-        var inner = $('.contact-reveal__in', r);
-        if ('inert' in inner) inner.inert = !open;
-        $$('input, select, textarea', r).forEach(function (i) { i.disabled = !open; });
-        if (open) {
-          // prefill an existing-site URL from step 1 if it was given there
-          $$('[data-contact-prefill]', r).forEach(function (i) { if (!i.value) i.value = value(i.getAttribute('data-contact-prefill')) || ''; });
-          if (instant || reduced) r.classList.add('contact-is-settled');
-          else setTimeout(function () { if (r.classList.contains('contact-is-open')) r.classList.add('contact-is-settled'); }, 480);
-        } else {
-          var f = $('[data-contact-field]', r); if (f) show(f, '');
-        }
-      });
-    }
-
-    /* ---------- service selection ---------- */
-    // The form asks only which service the visitor wants; there are no per-service
-    // questions, so these stay as no-ops for the shared change handler.
-    function applyService() {}
-    function groupStatus() {}
-
-    /* ---------- steps ---------- */
-    function stepOf(el) { var s = el.closest('[data-contact-step]'); return s ? +s.getAttribute('data-contact-step') : 1; }
-    function focusField(f) {
-      var i = f.classList.contains('contact-q') || f.classList.contains('contact-svc-pick') ? $('input', f) : ($('#contact-f-' + f.getAttribute('data-contact-field'), form) || $('input', f));
-      scrollToEl(f, 90);
-      if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, reduced ? 0 : 60);
-    }
-    function validateStep(n) {
-      var bad = fieldsIn(steps[n - 1]).filter(function (f) { return !validate(f); });
-      groupStatus();
-      return bad;
-    }
-    function paintProgress() {
-      $$('[data-contact-progress-item]', page).forEach(function (li, j) {
-        var k = j + 1, b = $('button', li);
-        li.classList.toggle('contact-is-current', k === cur);
-        li.classList.toggle('contact-is-done', k !== cur && (k < cur || k < maxSeen));
-        b.disabled = k > maxSeen || k === cur;
-        if (k === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      });
-      var now = $('[data-contact-step-now]', page), nm = $('[data-contact-step-name]', page), fill = $('[data-contact-progress-fill]', page);
-      if (now) now.textContent = pad2(cur);
-      if (nm) nm.textContent = $$('.contact-progress__name', page)[cur - 1].textContent;
-      if (fill) fill.style.transform = 'scaleX(' + (cur / N) + ')';
-      if (progress) { progress.style.setProperty('--contact-step', cur - 1); progress.style.setProperty('--contact-steps', N); }
-    }
-    function go(n, opts) {
-      opts = opts || {};
-      n = Math.max(1, Math.min(N, n));
-      // moving forward checks every step on the way; stop at the first one that needs answers
-      if (n > cur && !opts.force) {
-        for (var k = cur; k < n; k++) {
-          var bad = validateStep(k);
-          if (bad.length) {
-            if (k !== cur) show1(k, -1);
-            focusField(bad[0]);
-            say(bad.length + (bad.length > 1 ? ' answers need' : ' answer needs') + ' attention before you continue.');
-            return false;
-          }
-        }
-      }
-      show1(n, n > cur ? 1 : -1);
-      if (opts.focus !== false) {
-        var h = $('.contact-step__title', steps[n - 1]);
-        if (wrap.getBoundingClientRect().top < 0 || opts.scroll) scrollToEl(wrap, 24);
-        setTimeout(function () { h.focus({ preventScroll: true }); }, reduced ? 0 : 40);
-      }
-      return true;
-    }
-    function show1(n, dir) {
-      if (n === N) { reveals(true); summary(); }
-      steps.forEach(function (s, j) { s.hidden = j !== n - 1; });
-      var st = steps[n - 1];
-      if (motion && dir) { st.classList.remove('contact-is-entering', 'contact-is-back'); void st.offsetWidth; st.classList.add('contact-is-entering'); if (dir < 0) st.classList.add('contact-is-back'); }
-      cur = n; maxSeen = Math.max(maxSeen, n);
-      paintProgress();
-    }
-    $$('[data-contact-next]', form).forEach(function (b) { on(b, 'click', function () { go(stepOf(b) + 1); }); });
-    $$('[data-contact-back]', form).forEach(function (b) { on(b, 'click', function () { go(stepOf(b) - 1); }); });
-    $$('[data-contact-goto]', page).forEach(function (b) { on(b, 'click', function () { go(+b.getAttribute('data-contact-goto'), { scroll: true }); }); });
-    // Enter in a one-line field moves on instead of submitting half a form
-    on(form, 'keydown', function (e) {
-      if (e.key !== 'Enter' || e.isComposing) return;
-      var t = e.target;
-      if (t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.type === 'checkbox' || t.type === 'radio') return;
-      e.preventDefault();
-      if (cur < N) go(cur + 1);
-    });
-
-    /* ---------- step 4 summary ---------- */
-    function summary() {
-      var box = $('[data-contact-summary]', form); if (!box) return;
-      var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-      var shown = function (f, name) {
-        var v = value(name);
-        if (Array.isArray(v)) v = v.map(function (x) { return displayOf(f, x); }).join(', ');
-        else if (f.hasAttribute('data-contact-group')) v = displayOf(f, v);
-        if (name === 'phone' && v) v = $('[data-contact-code]', f).value + ' ' + v;
-        var oth = $('[name="' + name + '_other"]', form); if (oth && !oth.disabled && oth.value.trim()) v += ': ' + oth.value.trim();
-        if (v.length > 160) v = v.slice(0, 157) + '…';
-        return v;
-      };
-      var rows = function (fs) {
-        return fs.map(function (f) {
-          var name = f.getAttribute('data-contact-field'), v = shown(f, name);
-          if (!v) return '';
-          return '<div class="contact-summary__row"><dt>' + esc(labelOf(f)) + '</dt><dd>' + esc(v) + '</dd></div>';
-        }).join('');
-      };
-      var section = function (n, title, step, html) {
-        return '<section class="contact-summary__group"><header class="contact-summary__head"><p class="contact-summary__title"><span class="contact-summary__n">' + n + '</span>' + esc(title) + '</p><button type="button" class="contact-summary__edit" data-contact-edit="' + step + '">Edit<span class="contact-sr"> ' + esc(title) + '</span></button></header>' +
-          (html ? '<dl class="contact-summary__list">' + html + '</dl>' : '<p class="contact-summary__empty">Nothing added yet.</p>') + '</section>';
-      };
-      var s = value('service'), card = s && $('input[name=service][value="' + s + '"]', form);
-      var svcHtml = '';
-      if (card) {
-        var name = card.closest('label').querySelector('.contact-svc-opt__name').textContent;
-        if (s === 'all') {
-          // "All of the Above": list the services it covers
-          var each = $$('input[name=service]', form).filter(function (i) { return i.value !== 'all'; })
-            .map(function (i) { return i.closest('label').querySelector('.contact-svc-opt__name').textContent; });
-          name += ' (' + each.join(', ') + ')';
-        }
-        svcHtml = '<div class="contact-summary__row"><dt>Service</dt><dd>' + esc(name) + '</dd></div>';
-      }
-      box.innerHTML = section('01', 'Your details', 1, rows(fieldsIn(steps[0]))) +
-        section('02', 'Selected service', 2, svcHtml);
-      box.hidden = false;
-      if (motion) { box.classList.remove('contact-is-revealed'); void box.offsetWidth; box.classList.add('contact-is-revealed'); }
-      $$('[data-contact-edit]', box).forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-contact-edit'), { scroll: true }); }); });
-    }
-    function displayOf(f, v) {
-      if (!v) return v;
-      var i = $('input[value="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]', f);
-      var t = i && i.parentNode.querySelector('.contact-choice__text');
-      return t ? t.textContent : v;
-    }
-
-    /* ---------- keep answers across a reload (this tab only) ---------- */
-    var saveT = null;
-    function save() {
-      clearTimeout(saveT);
-      saveT = setTimeout(function () {
-        try {
-          var data = {};
-          $$('input, select, textarea', form).forEach(function (i) {
-            if (!i.name || i.type === 'hidden' || i.name === 'contact_hp' || i.name === 'consent') return;
-            if (i.type === 'radio' || i.type === 'checkbox') { if (i.checked) (data[i.name] = data[i.name] || []).push(i.value); }
-            else if (i.value) data[i.name] = i.value;
-          });
-          sessionStorage.setItem(KEY, JSON.stringify({ d: data, step: cur, max: maxSeen }));
-        } catch (x) {}
-      }, 250);
-    }
-    function restore() {
-      var raw = null; try { raw = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (x) {}
-      if (!raw || !raw.d) return null;
-      Object.keys(raw.d).forEach(function (name) {
-        var v = raw.d[name], els = $$('[name="' + name + '"]', form);
-        els.forEach(function (i) {
-          if (i.type === 'radio' || i.type === 'checkbox') i.checked = [].concat(v).indexOf(i.value) >= 0;
-          else i.value = v;
-        });
-      });
-      var code = $('[data-contact-code]', form); if (code) $('[data-contact-code-shown]', form).textContent = code.value;
-      return raw;
-    }
 
     /* ---------- submit ---------- */
     function busy(b) {
@@ -328,44 +108,40 @@
       form.setAttribute('aria-busy', b ? 'true' : 'false');
       if (submitLabel) submitLabel.textContent = b ? 'Sending…' : submitText;
     }
-    function fail(msg) {
-      alertBox.innerHTML = msg;
+    function fail(html) {
+      alertBox.innerHTML = html;
       alertBox.hidden = false;
-    }
-    function payload() {
-      var fd = new FormData(form), fields = {};
-      fd.forEach(function (v, k) {
-        if (typeof v !== 'string') return;
-        if (fields.hasOwnProperty(k)) fields[k] = [].concat(fields[k], v);
-        else fields[k] = v;
-      });
-      // checkbox groups always travel as lists
-      $$('[data-contact-group="checkbox"]', form).forEach(function (f) { var n = f.getAttribute('data-contact-field'); if (fields[n] !== undefined) fields[n] = [].concat(fields[n]); });
-      return { submission_id: fields.submission_id, page_url: fields.page_url, fields: fields };
+      alertBox.setAttribute('tabindex', '-1');
+      alertBox.focus({ preventScroll: true });
     }
     var fallback = (function () {
       var m = (form.getAttribute('data-contact-fallback') || '').trim();
-      if (!m) return '';
-      var safe = m.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
-      return /^[^\s@\[]+@[^\s@]+$/.test(m) ? '<a href="mailto:' + safe + '">' + safe + '</a>' : safe;
+      if (!/^[^\s@\[<>"]+@[^\s@<>"]+$/.test(m)) return '';
+      return '<a href="mailto:' + m + '">' + m + '</a>';
     })();
+    function errText() {
+      return alertBox.getAttribute('data-contact-error') + (fallback ? ' You can also email us at ' + fallback + '.' : '');
+    }
+    function payload() {
+      var out = {};
+      new FormData(form).forEach(function (v, k) { if (typeof v === 'string') out[k] = v.trim(); });
+      return { submission_id: out.submission_id, page_url: out.page_url, fields: out };
+    }
+
     on(form, 'submit', function (e) {
       e.preventDefault();
-      if (sending) return;                          // a second click while sending does nothing
+      if (sending) return;                                  // a second click while sending does nothing
       alertBox.hidden = true;
-      for (var k = 1; k <= N; k++) {
-        var bad = validateStep(k);
-        if (bad.length) {
-          if (k !== cur) show1(k, -1);
-          focusField(bad[0]);
-          say(bad.length + (bad.length > 1 ? ' answers need' : ' answer needs') + ' attention.');
-          return;
-        }
+      var bad = fields.filter(function (f) { return !validate(f); });
+      if (bad.length) {
+        var i = control(bad[0]);
+        scrollToEl(bad[0], 110);
+        if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, reduced ? 0 : 60);
+        return;
       }
       if (!endpoint) {
-        fail('This form is not connected yet, so your enquiry was <strong>not sent</strong>.' + (fallback ? ' Please email us at ' + fallback + '.' : ' Please try again later.'));
-        if (window.console) console.warn('Contact form: no endpoint configured. Set content.json → form.endpoint (Apps Script /exec URL) or data-contact-endpoint on the form.');
-        alertBox.focus && alertBox.setAttribute('tabindex', '-1'); alertBox.focus();
+        fail('This form is not connected yet, so your enquiry was <strong>not sent</strong>.' + (fallback ? ' Please email us at ' + fallback + '.' : ''));
+        if (window.console) console.warn('Contact form: no endpoint. Paste the Apps Script /exec URL into data-contact-endpoint on <form id="contact-form">.');
         return;
       }
       busy(true);
@@ -379,10 +155,10 @@
           if (res && res.ok === true) return succeed(res);
           busy(false);
           if (res && res.errors) {
-            var names = Object.keys(res.errors), first = null;
-            names.forEach(function (n) { var f = fieldEl(n); if (f) { show(f, res.errors[n]); if (!first) first = f; } });
-            if (first) { var s = stepOf(first); if (s !== cur) show1(s, -1); focusField(first); }
-            fail('Please check the highlighted ' + (names.length > 1 ? 'answers' : 'answer') + ' and send again.');
+            var first = null;
+            Object.keys(res.errors).forEach(function (n) { var f = $('[data-contact-field="' + n + '"]', form); if (f) { show(f, res.errors[n]); first = first || f; } });
+            if (first) scrollToEl(first, 110);
+            fail('Please check the highlighted details and submit again.');
           } else fail(errText());
         })
         .catch(function (err) {
@@ -391,44 +167,21 @@
           if (window.console) console.warn('Contact form: submission failed', err);
         });
     });
-    function errText() { return $('[data-contact-alert]', form).getAttribute('data-contact-error') || ('We couldn’t send your enquiry. Your answers are still here — please try again' + (fallback ? ', or email us at ' + fallback : '') + '.'); }
+
     function succeed(res) {
-      const note = document.querySelector('[data-contact-note]');
-      if (note && note.getAttribute('data-contact-note-done')) note.textContent = note.getAttribute('data-contact-note-done');
       busy(false);
-      try { sessionStorage.removeItem(KEY); } catch (x) {}
       form.hidden = true;
-      if (progress) {
-        progress.classList.add('contact-is-complete');
-        $$('[data-contact-progress-item]', page).forEach(function (li) { li.classList.remove('contact-is-current'); li.classList.add('contact-is-done'); $('button', li).disabled = true; $('button', li).removeAttribute('aria-current'); });
-        progress.style.setProperty('--contact-step', N - 1);
-      }
       var ref = $('[data-contact-done-ref]', done);
       if (ref) ref.textContent = res.id ? 'Reference: ' + String(res.id).slice(0, 8).toUpperCase() : '';
       done.hidden = false;
       if (motion) done.classList.add('contact-is-new');
-      scrollToEl(wrap, 40);
+      if (wrap.getBoundingClientRect().top < 0) scrollToEl(wrap, 40);
       setTimeout(function () { done.focus({ preventScroll: true }); }, reduced ? 0 : 60);
     }
 
-    /* ---------- start ---------- */
-    var saved = restore();
-    reveals(true);
-    // every reveal starts closed in the markup; make the closed ones inert/disabled now
-    $$('[data-contact-show]', form).forEach(function (r) { if (!r.classList.contains('contact-is-open')) { var inn = $('.contact-reveal__in', r); if ('inert' in inn) inn.inert = true; $$('input, select, textarea', r).forEach(function (i) { i.disabled = true; }); } });
-    steps.forEach(function (s, j) { s.hidden = j !== 0; });
-    if (saved && saved.max > 1) { maxSeen = Math.min(saved.max, N); }
-    paintProgress();
-    if (saved && saved.step > 1) show1(Math.min(saved.step, N), 0);
-
     return {
-      go: function (n) { return go(n); }, step: function () { return cur; },
-      service: function () { return value('service'); },
       endpoint: function (u) { if (u !== undefined) { endpoint = String(u).trim(); form.setAttribute('data-contact-endpoint', endpoint); } return endpoint; },
-      focusCurrent: function () {
-        var st = steps[cur - 1], i = $('input:not([type=hidden]):not([disabled]), select, textarea', st);
-        if (i) i.focus({ preventScroll: true });
-      }
+      focusCurrent: function () { var i = $('#contact-f-full_name', form); if (i && !form.hidden) i.focus({ preventScroll: true }); }
     };
   }
   if (form) Enquiry = makeEnquiry(form);

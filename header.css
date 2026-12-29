@@ -1,15 +1,19 @@
 /* =====================================================================
-   MESSOLD GLOBAL HEADER — header.css (the only copy of the header styles)
+   MESSOLD GLOBAL HEADER — header.css (reference copy of the styles inside header.js; header.js injects them itself)
    Everything is scoped to .ms-header / [data-ms-header]. Nothing here styles
    html, body, global elements or other components.
    ===================================================================== */
 
-/* Same family and files the pages use; identical URLs download once. Paths are relative to this file. */
-@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations"), url("../assets/fonts/GeneralSans-Variable.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 
-/* the mount point takes no space: the header is fixed, so the page never shifts when it arrives */
+/* the header is fixed, so the page never shifts when it arrives; it fades in instead of popping */
 [data-ms-header] { display: contents; }
+/* Big text weight follows the background: Light (300) on dark, 350 on light.
+   General Sans Variable; small text stays 400. */
+.ms-menu__statement,
+.ms-nav__link { --ms-fw-display: 300; }
+@keyframes ms-header-in { from { opacity: 0; } to { opacity: 1; } }
+.ms-header { animation: ms-header-in 0.4s ease both; }
 
 .ms-header {
   --font-editorial: "General Sans", "Geist", "Inter", -apple-system, sans-serif;
@@ -51,7 +55,8 @@
 }
 .ms-header__bar::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: rgba(12, 12, 11, 0.8); border-bottom: 1px solid var(--ms-line);
+  /* the bar's black lives here (not on <header>), so it slides away with the bar when the page scrolls down */
+  background: linear-gradient(rgba(12, 12, 11, 0.8), rgba(12, 12, 11, 0.8)), #000; border-bottom: 1px solid var(--ms-line);
   -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
   transition: opacity 0.4s ease;
 }
@@ -60,6 +65,25 @@
 /* menu open: the overlay is the surface, the bar's own panel steps aside */
 .ms-header.is-open .ms-header__bar::before, .ms-header.is-closing .ms-header__bar::before { opacity: 0; transition-duration: 0.2s; }
 
+.ms-header__actions { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
+.ms-header .ms-header__cta { flex: none; }
+/* page link styles must not recolour the contact buttons */
+.ms-header .ms-interaction-btn-split { color: var(--_bg); background-color: var(--_fg); text-decoration: none; }
+.ms-header .ms-header__cta--short { display: none; }
+@media (max-width: 900px) {
+  .ms-header .ms-header__cta--long { display: none; }
+  .ms-header .ms-header__cta--short { display: inline-flex; height: 36px; padding: 0 14px; font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .ms-header__bar { gap: 10px; }
+  .ms-header__actions { gap: 4px; }
+  .ms-header .ms-header__cta--short { height: 34px; padding: 0 11px; font-size: 10.5px; letter-spacing: .1em; }
+}
+@media (max-width: 374px) { .ms-header .ms-header__cta--short { display: none; } }
+/* menu open: the panel has its own contact buttons, so the bar's one steps aside */
+.ms-header.is-open .ms-header__cta, .ms-header.is-closing .ms-header__cta { opacity: 0; pointer-events: none; }
+.ms-header__cta { transition: opacity .3s ease, scale .15s ease; }
+.ms-menu__ctas { margin-top: 28px; transition-delay: 0.9s !important; }
 .ms-header__logo { display: inline-flex; align-items: center; min-height: 48px; flex: 0 0 auto; }
 .ms-header__logo-crop { position: relative; display: block; height: var(--ms-logo-h); aspect-ratio: 4370 / 1155; overflow: hidden; }
 /* the file is 4500x1445 with black margins; these crop to the drawn logo (4370x1155 at 65,94) without changing its proportions */
@@ -118,7 +142,7 @@
   opacity: 0; transition: opacity 0.6s ease calc(0.5s + var(--ms-i, 0) * 0.055s), color 0.3s ease; }
 .ms-nav__link { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%;
   padding: clamp(5px, 1.05vh, 12px) 0 !important; text-align: left;
-  font-size: clamp(28px, min(3.7vw, 5.1vh), 58px) !important; font-weight: 300 !important; line-height: 1.08; letter-spacing: -0.035em !important;
+  font-size: clamp(28px, min(3.7vw, 5.1vh), 58px) !important; font-weight: var(--ms-fw-display, 350) !important; line-height: 1.08; letter-spacing: -0.035em !important;
   color: var(--ms-fg); transition: color 0.35s ease; }
 .ms-nav__mask { display: block; overflow: hidden; padding: 0.02em 0.08em 0.08em 0; margin-bottom: -0.06em; transition: transform 0.55s var(--ms-out); }
 .ms-nav__text { display: block; transform: translateY(112%); transition: transform 0.8s var(--ms-out) calc(0.3s + var(--ms-i, 0) * 0.055s); }
@@ -151,7 +175,7 @@
 .ms-nav__sub-link { display: inline-flex; align-items: center; gap: 14px; min-height: 42px; padding: clamp(4px, 0.8vh, 8px) 0;
   font-size: clamp(17px, 1.5vw, 22px); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: var(--ms-dim); transition: color 0.3s ease; }
 .ms-nav__sub-link::before { content: ""; flex: 0 0 auto; width: 14px; height: 1px; background: currentColor; opacity: 0.6; transition: width 0.4s var(--ms-out); }
-.ms-nav__sub-link[href^="http"]::after { content: "\2197"; font-size: 0.8em; opacity: 0.55; }
+.ms-nav__sub-link[href^="http"]::after { content: "\\2197"; font-size: 0.8em; opacity: 0.55; }
 .ms-nav__sub-link[aria-current="page"] { color: var(--ms-fg); }
 .ms-nav__sub-link[aria-current="page"]::before { width: 26px; background: var(--ms-amber); opacity: 1; }
 
@@ -175,12 +199,12 @@
 .ms-menu__side > :not(.ms-menu__atmos) { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.9s var(--ms-out); }
 .ms-menu__id { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ms-dim); transition-delay: 0.62s !important; }
 .ms-menu__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ms-amber); }
-.ms-menu__statement { font-size: clamp(30px, 2.8vw, 46px); font-weight: 300; line-height: 1.04; letter-spacing: -0.035em; transition-delay: 0.72s !important; }
+.ms-menu__statement { font-size: clamp(30px, 2.8vw, 46px); font-weight: var(--ms-fw-display, 350); line-height: 1.04; letter-spacing: -0.035em; transition-delay: 0.72s !important; }
 .ms-menu__statement span { display: block; }
 .ms-menu__statement span + span { color: var(--ms-dim); }
 .ms-menu__contact { display: grid; gap: 8px; justify-items: start; transition-delay: 0.82s !important; }
 .ms-menu__contact-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ms-faint); }
-.ms-menu__contact-value { position: relative; padding-bottom: 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 300; }
+.ms-menu__contact-value { position: relative; padding-bottom: 6px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; }
 .ms-menu__contact-value::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.4; transform-origin: 0 50%; transition: transform 0.5s var(--ms-out), opacity 0.3s ease; }
 .ms-menu__contact:hover .ms-menu__contact-value::after { opacity: 1; transform: scaleX(1.06); }
 .ms-header.is-open .ms-menu__side::before { transform: none; }
